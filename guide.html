@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
-<title>비누제조기 Personal 사용 설명서 v3.6 | SOAP Maker</title>
+<title>비누제조기 Personal 사용 설명서 v3.7 | SOAP Maker</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap');
 :root{--bg:#080d1a;--surface:#0f1525;--surface2:#161d30;--border:#1e3050;--accent:#00b4d8;--green:#06d6a0;--text:#e2e8f0;--dim:#64748b;--guri:#0ea5e9;--warn:#f59e0b}
@@ -51,7 +51,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 
 <h1>🧼 <span>비누제조기</span> Personal 사용 설명서</h1>
-<p class="ver">v3.6 · 2026년 12월 2일 · 앱 버전 v50 Personal 기준 · 🌸 Nari 클라우드(PC 중계 불필요) + 🔄 모델·STT 자동 갱신</p>
+<p class="ver">v3.7 · 2026년 12월 2일 · 앱 버전 v51 Personal 기준 · 🌸 Nari 클라우드 + 🩺 의학용어 교정 + 🔊 SOAP 듣기</p>
 
 <div class="toc">
   <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">📋 목차</div>
@@ -105,7 +105,8 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <h3>🎙 실시간 자막 사용</h3>
 <div class="card card-accent">
   <p>🎙 마이크 탭 → <strong>🌸 Nari Fast</strong>(기본) → 준비 줄이 초록 → 큰 버튼 → 말하는 동안 보라색 상자에 자막이 뜹니다 → 다시 누르면 "마지막 문장 마무리 중…" 1~2초 → 텍스트가 입력란으로 → (체크돼 있으면) 바로 SOAP.</p>
-  <p style="margin-top:4px">진료과 의학용어 사전 100개가 Nari에 같이 전달됩니다(약 이름·술기명 오인식 감소). 문장은 Nari 서버 VAD가 0.7초 침묵마다 끊고, 36초 넘는 긴 발화는 자동으로 잘라 이어 붙입니다.</p>
+  <p style="margin-top:4px">진료과 의학용어 사전이 Nari에 같이 전달됩니다(약 이름·술기명 오인식 감소). 문장은 Nari 서버 VAD가 0.7초 침묵마다 끊고, 36초 넘는 긴 발화는 자동으로 잘라 이어 붙입니다.</p>
+  <p style="margin-top:4px"><strong>🆕 v51 — 인식 품질 복구:</strong> v50까지는 말이 멈춘 구간(침묵·잡음)에서 Nari(Qwen3-ASR)가 <strong>의학용어 사전을 그대로 “읽어” 입력란에 쉼표로 줄줄이 붙이는</strong> 현상이 있었습니다(시험에서 오류율 135%). v51은 ① 그런 나열을 자동으로 지우고 ② 녹음 끝의 빈 구간은 인식에 보내지 않으며 ③ 브라우저의 잡음제거·자동음량을 끄고 원음을 16kHz로 정확히 변환해 보냅니다. 끝나면 ④ <strong>🩺 용어 교정</strong>(Gemini 3.8 Flash)이 약 이름·진단명 오인식만 고칩니다 — 문장은 그대로, 약 3초. 마음에 안 들면 <em>↩ 교정 전 원문</em>.</p>
 </div>
 <table>
   <tr><th>엔진</th><th>요금</th><th>5분 1건</th><th>특징</th></tr>
@@ -260,15 +261,20 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 
 <!-- 7 -->
 <h2 id="stt">7. 음성인식(STT) 엔진</h2>
-<p>🎙 마이크 탭과 📁 파일 탭 각각에서 고릅니다. 하나만 고르면 됩니다.</p>
+<p>🎙 마이크 탭과 📁 파일 탭 각각에서 고릅니다. 하나만 고르면 됩니다. <strong>기본은 🌸 Nari Fast + 🩺 용어 교정</strong>입니다.</p>
+<p style="font-size:12px"><strong>v51 시험 결과</strong> (척추 외래 대화 16개, 의사+환자 목소리, 잡음 포함 · 글자 오류율 CER이 낮을수록 좋음): 🌸 Nari Fast + 🩺 교정 <strong>0.9%</strong> (용어 98%) · Gemini 3.8 Flash 전사 1.2% (97%) · ElevenLabs Scribe v2 1.3% · Nari Fast 단독 2.2% · Grok STT 2.7% · Gemini Transcribe 3.0% · OpenRouter Qwen3-ASR 3.0%. 침묵이 섞인 진료에서 v50 방식 Nari는 135%(사전 되읽기) → v51 2.8%.</p>
 <table>
   <tr><th>엔진</th><th>키</th><th>5분 1건</th><th>언제</th></tr>
-  <tr style="background:rgba(6,214,160,.04)"><td><strong>💎 Gemini 3.5 Transcribe</strong></td><td>Gemini</td><td>저가</td><td>⭐ 기본. 진료과별 <strong>의학용어 사전</strong>을 같이 보냄 — 약 이름·술기명 오인식이 줄어듭니다</td></tr>
+  <tr style="background:rgba(232,121,249,.06)"><td><strong>🌸 Nari Fast</strong> + 🩺 교정</td><td>PIN</td><td>≈₩14 + 교정 ≈₩10</td><td>⭐ 기본. 실시간 자막 + 끝나고 용어 교정</td></tr>
+  <tr><td><strong>💎 Gemini 3.8 Flash 전사</strong></td><td>Gemini</td><td>저가</td><td>🆕 녹음이 끝난 뒤 한 번에 · 가장 정확(용어 사전 같이) · 약 10초. 자막은 없음</td></tr>
+  <tr><td>💎 Gemini 3.5 Transcribe</td><td>Gemini</td><td>저가</td><td>백업. v51부터 용어 사전을 보내지 않음(시험에서 문장이 잘려 오히려 나빠짐) — 용어는 🩺 교정이 맡음</td></tr>
   <tr><td>💎 Gemini Transcribe 화자분리</td><td>Gemini</td><td>저가</td><td>"화자1: / 화자2:"로 의사·환자 구분. 대화가 길 때</td></tr>
   <tr><td>🌐 Qwen3-ASR</td><td>OpenRouter</td><td>저가</td><td>OpenRouter 키만 있을 때 (더 보기)</td></tr>
 </table>
 <div class="card card-warn">
-  <p style="font-size:12px"><strong>💡 약 이름이 이상하게 나올 때:</strong> STT가 약 이름을 엉뚱한 음절로 뭉갤 수 있습니다. AI는 <strong>또렷하게 식별되는 약 이름만</strong> 쓰고, 뭉개진 건 "기존 복용 약물 지속 중" 한 줄로 처리합니다. 약 이름이 중요하면 Gemini Transcribe(의학용어 사전)를 쓰고, 녹음할 때 약 이름은 또박또박.</p>
+  <p style="font-size:12px"><strong>💡 약 이름이 이상하게 나올 때:</strong> STT가 약 이름을 엉뚱한 음절로 뭉갤 수 있습니다. AI는 <strong>또렷하게 식별되는 약 이름만</strong> 쓰고, 뭉개진 건 "기존 복용 약물 지속 중" 한 줄로 처리합니다. 약 이름이 중요하면 🩺 용어 교정을 켜 두거나 💎 Gemini 3.8 Flash 전사를 쓰고, 녹음할 때 약 이름은 또박또박.</p>
+  <p style="font-size:12px;margin-top:4px"><strong>💡 🔊 듣기:</strong> SOAP 카드의 🔊 버튼을 누르면 Gemini TTS가 한국어로 읽어 줍니다(눈은 다른 데 두고 확인할 때). Nari TTS는 아직 영어·스페인어 목소리만 있어 쓰지 않습니다.</p>
+  <p style="font-size:12px;margin-top:4px"><strong>💡 마이크 음질:</strong> v51은 브라우저 잡음제거·자동음량·에코제거를 끕니다(인식 엔진은 원음이 더 정확). 스피커폰(Jabra 등)은 자체 처리가 있어 그대로 두면 됩니다.</p>
   <p style="font-size:12px;margin-top:4px"><strong>💡 녹음 파일은 변환 후 즉시 지웁니다.</strong> Gemini Transcribe는 구글 서버에 잠시 올렸다가 결과가 오면 성공·실패 관계없이 삭제 요청을 보냅니다. 이 앱 자체는 어디에도 저장하지 않습니다.</p>
 </div>
 
@@ -361,7 +367,8 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <h2 id="log">13. 변경 이력 (요약)</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>핵심</th></tr>
-  <tr style="background:rgba(232,121,249,.06)"><td><strong>v50 Personal</strong></td><td>12/2</td><td><strong>🌸 Nari 클라우드 — PC 중계 없이 Nari 실시간 자막</strong> · Cloudflare 무료 Worker(soap-nari-relay)가 bridge.py 역할을 대신(Nari 키는 Worker 비밀값에만) · 중계 주소·토큰은 PIN 암호문(keys.enc.js)에 · GitHub 주소+토큰만 허용 · 연결 순서 클라우드 → PC 중계 → Gemini · 파일 전사도 클라우드(4배속) · 배지 “🌸 Nari 클라우드 연결됨”</td></tr>
+  <tr style="background:rgba(232,121,249,.06)"><td><strong>v51 Personal</strong></td><td>12/2</td><td><strong>음성인식 품질 복구·강화</strong> — 원인: Nari(Qwen3-ASR)가 침묵·잡음 구간에서 의학용어 사전을 되읽어 붙임 → 자동 제거 + 빈 구간 미전송(클라우드 중계 v51) · 마이크 원음(잡음제거·자동음량 끔) + 16kHz 정밀 변환 · 🩺 의학용어 교정(Gemini 3.8 Flash, 오류 절반 이하) · 💎 Gemini 3.8 Flash 전사 엔진 추가 · Gemini Transcribe 용어사전 제거 · 🔊 SOAP 듣기(Gemini TTS)</td></tr>
+  <tr><td><strong>v50 Personal</strong></td><td>12/2</td><td><strong>🌸 Nari 클라우드 — PC 중계 없이 Nari 실시간 자막</strong> · Cloudflare 무료 Worker(soap-nari-relay)가 bridge.py 역할을 대신(Nari 키는 Worker 비밀값에만) · 중계 주소·토큰은 PIN 암호문(keys.enc.js)에 · GitHub 주소+토큰만 허용 · 연결 순서 클라우드 → PC 중계 → Gemini · 파일 전사도 클라우드(4배속) · 배지 “🌸 Nari 클라우드 연결됨”</td></tr>
   <tr><td><strong>v49 Personal</strong></td><td>12/2</td><td><strong>최신 모델 + 🔐 PIN 내장 키</strong> — Gemini 4 Neon·3.8 Flash 추가, Grok은 4.7 이상만, DeepSeek V4.1 Flash(1017)·Solar Mini 4.5 등 OpenRouter 추천 교체 · <strong>OpenAI API 완전 제거</strong>(GPT·GPT-Transcribe·Whisper·GPT Image) · Gemini·Grok·OpenRouter 키를 암호문으로 내장(keys.enc.js) — PIN을 입력하면 30분 동안만 메모리에서 쓰이고 그 뒤 다음 사용 때 다시 묻습니다. 직접 입력한 키가 있으면 그 키가 우선.</td></tr>
   <tr><td><strong>v48.1 Personal</strong></td><td>11/18</td><td><strong>GitHub 주소에서 바로 Nari</strong> — 중계(bridge.py v48.1)가 켜져 있으면 GitHub 화면이 직접 연결(토큰은 허용 주소에만) · 중계가 켜질 때 GitHub 최신 index·guide 자동 받기(meds.json은 폴더 것) · 중계 없으면 Gemini로 자동 대신 인식 · 녹음 파일 재전송 중복 과금 방지</td></tr>
   <tr><td><strong>v48 Personal</strong></td><td>11/18</td><td><strong>최신 모델로 교체</strong>(GPT-6.2 Sol/Astra, Claude Sonnet·Haiku 5.5·Fable 5.2, Gemini 4 Hydrogen/Carbon/Argon, Muse Ember/Wonder, NanoBanana 2.1·GPT Image 2.6·Grok Imagine 2.0, OpenRouter Qwen3-ASR 1.7B) · 모델 확인 <strong>접속할 때마다</strong> · 자동 선정 개선(버전 비교·Gemini 4 이름·OpenAI 가성비 유지·OpenRouter STT 목록) · 없어진 모델은 내장 모델로 자동 대체</td></tr>
@@ -376,7 +383,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 </table>
 
 <div class="footer">
-  🧼 비누제조기 Personal v50 · 설명서 v3.6 · 2026-12-02<br>
+  🧼 비누제조기 Personal v51 · 설명서 v3.7 · 2026-12-02<br>
   <a href="https://github.com/schockwave720/soap" style="color:var(--accent)">github.com/schockwave720/soap</a> · <a href="./index.html" style="color:var(--accent)">← 비누제조기로 돌아가기</a>
 </div>
 
