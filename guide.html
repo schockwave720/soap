@@ -51,7 +51,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 
 <h1>🧼 <span>비누제조기</span> Personal 사용 설명서</h1>
-<p class="ver">v3.4 · 2026년 11월 18일 · 앱 버전 v48.1 Personal 기준 · 🌸 Nari 개인판 + 🔄 모델·STT 자동 갱신</p>
+<p class="ver">v3.5 · 2026년 12월 2일 · 앱 버전 v49 Personal 기준 · 🌸 Nari 개인판 + 🔄 모델·STT 자동 갱신</p>
 
 <div class="toc">
   <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">📋 목차</div>
@@ -90,7 +90,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
   <tr style="background:rgba(232,121,249,.06)"><td><strong>① GitHub 주소</strong><br><code>https://schockwave720.github.io/soap/</code></td><td>평소 쓰던 그 페이지 그대로 — API 키·프로필 다시 넣을 필요 없음. 중계가 켜져 있으면 배지가 <span style="color:var(--green)">🌸 Nari 중계 연결됨 (GitHub 화면)</span></td><td>처음 한 번 Chrome·Edge가 <strong>“이 사이트가 이 기기의 다른 앱·서비스에 연결하려고 합니다 / 로컬 네트워크 기기 찾기”</strong> 같은 창을 띄우면 <strong>허용</strong>. 약품목록은 GitHub 쪽 meds.json.</td></tr>
   <tr><td><strong>② 이 PC 주소</strong><br><code>http://127.0.0.1:8765</code></td><td>중계가 자동으로 열어 줌. 권한 창 없음. <strong>폴더의 개인 meds.json</strong> 사용.</td><td>저장소가 GitHub과 달라 처음엔 키·프로필이 비어 있음 → GitHub 화면 🔑 카드 <strong>📤 설정 내보내기</strong> → 여기서 <strong>📥 가져오기</strong> (30초, 1회).</td></tr>
 </table>
-<p><strong>중계를 안 켰거나 꺼졌을 때:</strong> Nari를 골라 놨어도 녹음 버튼을 누르면 <strong>Gemini Transcribe(없으면 OpenAI)로 자동 대신 인식</strong>합니다(토스트로 알려 줌). 키가 하나도 없으면 안내만 뜹니다.</p>
+<p><strong>중계를 안 켰거나 꺼졌을 때:</strong> Nari를 골라 놨어도 녹음 버튼을 누르면 <strong>Gemini Transcribe로 자동 대신 인식</strong>합니다(토스트로 알려 줌). 키가 하나도 없으면 안내만 뜹니다.</p>
 <p style="font-size:11px;color:var(--dim)">권한 창을 실수로 “차단”했으면: 주소창 왼쪽 아이콘 → 사이트 설정 → <em>로컬 네트워크 / 루프백 네트워크(이 기기의 앱)</em>를 <strong>허용</strong> → 새로고침 → 배지 클릭. 중계는 GitHub 주소와 이 PC 주소 두 곳에만 토큰을 주고, 다른 사이트는 Origin 검사로 전부 거절합니다.</p>
 <h3>매일</h3>
 <p><code>start_windows.cmd</code> 더블클릭 → 검은 창 켜 둔 채로 ① GitHub 주소(즐겨찾기) 또는 자동으로 뜬 ② 화면 사용 → 상단 배지가 <span style="color:var(--green)">🌸 Nari 중계 연결됨</span>이면 끝. 배지가 <em>🔌 PC 중계 — 눌러서 연결</em>이면 한 번 클릭. 닫으면 Nari만 멈추고 Gemini 등 다른 STT는 그대로 됩니다.</p>
@@ -146,7 +146,6 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
   <tr><th>키</th><th>발급처</th><th>이걸로 되는 것</th><th>추천</th></tr>
   <tr style="background:rgba(6,214,160,.04)"><td><strong>Gemini</strong></td><td>aistudio.google.com</td><td>SOAP 작성 + 음성인식 + 영상 판독 + 이미지 생성 — <strong>이 하나로 전부 됩니다</strong></td><td><span class="tag tag-rec">⭐ 처음이면 이것부터</span></td></tr>
   <tr><td><strong>DeepSeek</strong></td><td>platform.deepseek.com</td><td>가장 싼 고품질 SOAP (1회 ≈₩1), 영상 판독</td><td><span class="tag tag-rec">⭐ 두 번째</span></td></tr>
-  <tr><td>OpenAI</td><td>platform.openai.com</td><td>GPT + 음성인식 + GPT Image</td><td>쓸 사람만</td></tr>
   <tr><td>Claude · xAI(Grok) · Meta · OpenRouter</td><td colspan="3">쓸 사람만. OpenRouter는 키 하나로 10종 + 무료 의료특화 모델</td></tr>
 </table>
 <div class="card">
@@ -223,7 +222,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 </div>
 
 <p>회사당 2~3개, 싼 것 → 비싼 것 순으로 정리돼 있습니다. 모델 옆 <code>≈₩</code> = SOAP 1회 예상 비용(입력 2,500토큰 + 출력 700토큰, ₩1,380/$ 가정, 2026년 9월 가격). 추론 모델은 숨은 추론 토큰 때문에 실제가 조금 더 나옵니다. <span class="tag tag-vis">👁</span> = 영상·사진 판독 가능.</p>
-<div class="highlight"><strong>처음엔 ⭐ 추천 버튼.</strong> DeepSeek V4.1 Flash + Gemini 3.8 Flash — 키가 있는 것만 체크됩니다. <strong>하루 40명 기준</strong> DeepSeek Flash ≈ 44원/일, Gemini 3.8 Flash ≈ 250원/일, GPT-6 Astra ≈ 3,300원/일. 실사용 비교에서 Flash급이 최상위 모델보다 못 쓰는 경우가 거의 없습니다. 비싼 게 잘 쓰는 게 아닙니다.</div>
+<div class="highlight"><strong>처음엔 ⭐ 추천 버튼.</strong> DeepSeek V4.1 Flash + Gemini 3.8 Flash — 키가 있는 것만 체크됩니다. <strong>하루 40명 기준</strong> DeepSeek Flash ≈ 44원/일, Gemini 3.8 Flash ≈ 250원/일, Claude Sonnet 5.5 ≈ 수천 원/일. 실사용 비교에서 Flash급이 최상위 모델보다 못 쓰는 경우가 거의 없습니다. 비싼 게 잘 쓰는 게 아닙니다.</div>
 <table>
   <tr><th>회사</th><th>모델</th><th>SOAP 1회</th><th>특징</th></tr>
   <tr style="background:rgba(6,214,160,.04)"><td rowspan="2"><strong>💰 DeepSeek</strong></td><td><strong>V4.1 Flash</strong> <span class="tag tag-vis">👁</span></td><td class="price-zero">≈₩1.1</td><td>⭐ 이 가격에 이 품질. 일상 SOAP 1순위</td></tr>
@@ -231,14 +230,11 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
   <tr><td rowspan="3"><strong>💎 Gemini</strong></td><td>3.5 Flash-Lite <span class="tag tag-vis">👁</span></td><td class="price-zero">≈₩0.7</td><td>가장 싸고 빠름</td></tr>
   <tr style="background:rgba(6,214,160,.04)"><td><strong>3.8 Flash</strong> <span class="tag tag-vis">👁</span></td><td>≈₩6</td><td>⭐ 균형형. 키 하나로 STT·이미지까지</td></tr>
   <tr><td>3.1 Pro <span class="tag tag-vis">👁</span></td><td>≈₩19</td><td>최상위 판독·복잡한 케이스</td></tr>
-  <tr><td rowspan="3"><strong>🤖 OpenAI</strong></td><td>GPT-5.6 Luna <span class="tag tag-vis">👁</span></td><td>≈₩2</td><td>OpenAI 최저가</td></tr>
-  <tr><td>GPT-5.6 Terra <span class="tag tag-vis">👁</span></td><td>≈₩19</td><td></td></tr>
-  <tr><td>GPT-6 Astra <span class="tag tag-vis">👁</span></td><td>≈₩83</td><td>최상위. SOAP엔 과분</td></tr>
   <tr><td rowspan="3"><strong>🧠 Claude</strong></td><td>Haiku 4.5 <span class="tag tag-vis">👁</span></td><td>≈₩8</td><td></td></tr>
   <tr><td>Sonnet 5 <span class="tag tag-vis">👁</span></td><td>≈₩17</td><td>문장이 가장 자연스러움</td></tr>
   <tr><td>Fable 5.1 <span class="tag tag-vis">👁</span></td><td>≈₩83</td><td>최상위</td></tr>
   <tr><td rowspan="3"><strong>🤖 xAI Grok</strong></td><td>4.1 Fast <span class="tag tag-vis">👁</span></td><td>≈₩1.2</td><td>비추론 — 일상 SOAP용</td></tr>
-  <tr><td>4.5 · 4.6 <span class="tag tag-vis">👁</span></td><td>≈₩13</td><td>추론 모델. 4.6은 느림(10초 안팎) — 영상 볼 때만</td></tr>
+  <tr><td>4.7 <span class="tag tag-vis">👁</span></td><td>≈₩13</td><td>추론 모델(Grok은 4.7 이상만 사용). 느림(10초 안팎) — 영상 볼 때만</td></tr>
   <tr><td><strong>🟦 Meta</strong></td><td>Muse Spark 1.2 · 1.3 <span class="tag tag-vis">👁</span></td><td>≈₩8</td><td>추론 항상 켜짐</td></tr>
 </table>
 
@@ -246,7 +242,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <p>목록은 접혀 있습니다 — 헤더를 클릭하면 펼쳐집니다. 이름에 붙은 <code>$입력/출력</code>이 1M 토큰당 가격입니다.</p>
 <ul>
   <li><strong>Ling 3.0 Flash Santé</strong> — 의료·헬스 특화, <span class="tag tag-free">무료</span>. 단 OpenRouter 설정에서 "free 모델 학습 허용"을 꺼두세요</li>
-  <li><strong>Solar Pro 4</strong>(한국 업스테이지) · Qwen3.8 Flash · GLM 5.3 Flash · DeepSeek V4.1 Flash · GPT-5.6 Luna — 전부 ₩1 안팎</li>
+  <li><strong>Solar Pro 4</strong>(한국 업스테이지) · Qwen3.8 Flash · GLM 5.3 Flash · DeepSeek V4.1 Flash — 전부 ₩1 안팎</li>
   <li>Gemini 3.8 Flash · Claude Sonnet 5 · Grok 4.6 · Qwen3.8 Max — 상위급. 회사 키 따로 안 만들고 한 곳에서 쓰고 싶을 때</li>
 </ul>
 
@@ -260,9 +256,6 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
   <tr><th>엔진</th><th>키</th><th>5분 1건</th><th>언제</th></tr>
   <tr style="background:rgba(6,214,160,.04)"><td><strong>💎 Gemini 3.5 Transcribe</strong></td><td>Gemini</td><td>저가</td><td>⭐ 기본. 진료과별 <strong>의학용어 사전</strong>을 같이 보냄 — 약 이름·술기명 오인식이 줄어듭니다</td></tr>
   <tr><td>💎 Gemini Transcribe 화자분리</td><td>Gemini</td><td>저가</td><td>"화자1: / 화자2:"로 의사·환자 구분. 대화가 길 때</td></tr>
-  <tr><td>🤖 GPT-Transcribe</td><td>OpenAI</td><td>유료</td><td>OpenAI 최신 STT</td></tr>
-  <tr><td>🤖 GPT-4o Transcribe 화자분리</td><td>OpenAI</td><td>유료</td><td>화자분리 대안 (더 보기)</td></tr>
-  <tr><td>🤖 Whisper-1</td><td>OpenAI</td><td>≈₩41</td><td>구형 백업 (더 보기)</td></tr>
   <tr><td>🌐 Qwen3-ASR</td><td>OpenRouter</td><td>저가</td><td>OpenRouter 키만 있을 때 (더 보기)</td></tr>
 </table>
 <div class="card card-warn">
@@ -277,7 +270,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <ul>
   <li><strong>진료 내용 없이 영상만 올리고 변환</strong>하면 판독 소견만 씁니다 — O: Findings, A: Impression, P: Recommendation. 영상의학과는 이 모드가 기본 사용법입니다</li>
   <li>👁 없는 모델을 체크하면 영상은 무시하고 텍스트만으로 씁니다 (알림이 뜹니다). 영상만 올린 경우엔 그 모델 카드에 오류가 표시됩니다</li>
-  <li>판독 품질: Gemini 3.1 Pro · GPT-5.6 Terra · Claude Sonnet 5가 좋고, 가볍게는 DeepSeek V4.1 Flash · Gemini 3.8 Flash로 충분합니다</li>
+  <li>판독 품질: Gemini 3.1 Pro · Claude Sonnet 5.5 · Gemini 4 가 좋고, 가볍게는 DeepSeek V4.1 Flash · Gemini 3.8 Flash로 충분합니다</li>
 </ul>
 
 <h3>🖼️ 환자 설명용 이미지 (기본: 생성 안 함)</h3>
@@ -285,7 +278,6 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <table>
   <tr><th>엔진</th><th>키</th><th>비고</th></tr>
   <tr><td>🍌 NanoBanana 2</td><td>Gemini</td><td>장당 100원 안팎. 해부 도해에 무난</td></tr>
-  <tr><td>🤖 GPT Image 2.5</td><td>OpenAI</td><td>글자·라벨이 들어간 인포그래픽에 강함</td></tr>
   <tr><td>⚡ Grok Imagine</td><td>xAI</td><td>브라우저 직접 호출 — CORS로 막히면 사용 불가 (키 보호를 위해 프록시를 두지 않았습니다)</td></tr>
 </table>
 
@@ -348,7 +340,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <div class="card"><p><strong>Q: "Your prepayment credits are depleted" / 429 / quota</strong></p><p>선불 크레딧 소진 또는 무료 한도 초과. Gemini는 aistudio → Billing, DeepSeek·OpenAI는 각 사이트에서 충전.</p></div>
 <div class="card"><p><strong>Q: "The model does not exist"</strong></p><p>모델이 폐기된 것. 목록은 2026년 9월 기준이지만 AI 회사들이 자주 갈아치웁니다. ① 카드 아래 "목록에 없는 모델 직접 추가"에 새 ID를 넣어 쓰세요.</p></div>
 <div class="card"><p><strong>Q: 영상만 올렸는데 오류가 나요</strong></p><p>👁 없는 모델(DeepSeek V4 Pro 등)을 체크한 경우입니다. 👁 표시된 모델을 고르세요. 영상 파일이 DICOM이면 캡처해서 png/jpg로.</p></div>
-<div class="card"><p><strong>Q: 마이크 상태줄에 "키 없음"이 떠요</strong></p><p>고른 음성인식 엔진의 키가 없는 것입니다. Gemini 엔진이면 Gemini 키, GPT 엔진이면 OpenAI 키를 🔑 카드에 넣으세요.</p></div>
+<div class="card"><p><strong>Q: 마이크 상태줄에 "키 없음"이 떠요</strong></p><p>고른 음성인식 엔진의 키가 없는 것입니다. Gemini 엔진이면 Gemini 키, OpenRouter 엔진이면 OpenRouter 키가 필요합니다. 🔐 내장 키는 PIN을 넣어야 쓸 수 있습니다.</p></div>
 <div class="card"><p><strong>Q: 환자 목소리가 안 잡혀요</strong></p><p>거의 항상 Windows 기본 입력 장치가 노트북 내장 마이크로 잡혀 있는 경우입니다. 9장 체크리스트 3번.</p></div>
 <div class="card"><p><strong>Q: 환자 데이터가 저장되나요?</strong></p><p>아니요. 이 앱은 아무것도 저장하지 않습니다 (11장). 다만 어느 AI 회사에 보내는지는 본인이 고르는 것이니 병원 정책에 맞는 회사만 체크하세요.</p></div>
 <div class="card"><p><strong>Q: 다른 선생님에게 주소를 알려주면 내 API 키가 새나요?</strong></p><p>아닙니다. 키는 각자 PC 브라우저에만 저장됩니다. 서버가 없으니 어디로도 전송되지 않습니다. 단, 같은 PC·같은 브라우저를 공유하면 키도 공유되니 Chrome 프로필을 나누세요.</p></div>
@@ -360,7 +352,8 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <h2 id="log">13. 변경 이력 (요약)</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>핵심</th></tr>
-  <tr style="background:rgba(232,121,249,.06)"><td><strong>v48.1 Personal</strong></td><td>11/18</td><td><strong>GitHub 주소에서 바로 Nari</strong> — 중계(bridge.py v48.1)가 켜져 있으면 GitHub 화면이 직접 연결(토큰은 허용 주소에만) · 중계가 켜질 때 GitHub 최신 index·guide 자동 받기(meds.json은 폴더 것) · 중계 없으면 Gemini/OpenAI로 자동 대신 인식 · 녹음 파일 재전송 중복 과금 방지</td></tr>
+  <tr style="background:rgba(232,121,249,.06)"><td><strong>v49 Personal</strong></td><td>12/2</td><td><strong>최신 모델 + 🔐 PIN 내장 키</strong> — Gemini 4 Neon·3.8 Flash 추가, Grok은 4.7 이상만, DeepSeek V4.1 Flash(1017)·Solar Mini 4.5 등 OpenRouter 추천 교체 · <strong>OpenAI API 완전 제거</strong>(GPT·GPT-Transcribe·Whisper·GPT Image) · Gemini·Grok·OpenRouter 키를 암호문으로 내장(keys.enc.js) — PIN을 입력하면 30분 동안만 메모리에서 쓰이고 그 뒤 다음 사용 때 다시 묻습니다. 직접 입력한 키가 있으면 그 키가 우선.</td></tr>
+  <tr><td><strong>v48.1 Personal</strong></td><td>11/18</td><td><strong>GitHub 주소에서 바로 Nari</strong> — 중계(bridge.py v48.1)가 켜져 있으면 GitHub 화면이 직접 연결(토큰은 허용 주소에만) · 중계가 켜질 때 GitHub 최신 index·guide 자동 받기(meds.json은 폴더 것) · 중계 없으면 Gemini로 자동 대신 인식 · 녹음 파일 재전송 중복 과금 방지</td></tr>
   <tr><td><strong>v48 Personal</strong></td><td>11/18</td><td><strong>최신 모델로 교체</strong>(GPT-6.2 Sol/Astra, Claude Sonnet·Haiku 5.5·Fable 5.2, Gemini 4 Hydrogen/Carbon/Argon, Muse Ember/Wonder, NanoBanana 2.1·GPT Image 2.6·Grok Imagine 2.0, OpenRouter Qwen3-ASR 1.7B) · 모델 확인 <strong>접속할 때마다</strong> · 자동 선정 개선(버전 비교·Gemini 4 이름·OpenAI 가성비 유지·OpenRouter STT 목록) · 없어진 모델은 내장 모델로 자동 대체</td></tr>
   <tr><td><strong>v47 Personal</strong></td><td>10/7</td><td><strong>STT 자동 갱신</strong>(OpenAI Transcribe·화자분리, Gemini Transcribe, OpenRouter ASR 최신 ID로) · 환자 설명 TTS 제거(단순화) · 공용판 v47과 모델 갱신 코드 공유</td></tr>
   <tr><td><strong>v46 Personal</strong></td><td>10/7</td><td><strong>🔄 모델 자동 갱신.</strong> 각 회사 /models + OpenRouter 카탈로그로 ★🔥⚡ 3종 자동 선정, 24시간마다 자동, NEW·퇴출 표시, 실패 회사는 직전 목록 유지. ⭐ 추천 버튼 동적화. 서버 오류·파라미터 거부 시 최소 요청 자동 재시도(Muse Spark 500 대응). GPT-5+/Grok 5+ reasoning 옵션 범위 확장.</td></tr>
@@ -373,7 +366,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 </table>
 
 <div class="footer">
-  🧼 비누제조기 Personal v48.1 · 설명서 v3.4 · 2026-11-18<br>
+  🧼 비누제조기 Personal v49 · 설명서 v3.5 · 2026-12-02<br>
   <a href="https://github.com/schockwave720/soap" style="color:var(--accent)">github.com/schockwave720/soap</a> · <a href="./index.html" style="color:var(--accent)">← 비누제조기로 돌아가기</a>
 </div>
 

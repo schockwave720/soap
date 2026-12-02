@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 Personal v48.1 · Nari | SOAP Maker</title>
+<title>비누제조기 Personal v49 · Nari | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -12,7 +12,7 @@
   --accent:#00b4d8;--green:#06d6a0;--text:#e2e8f0;--dim:#64748b;
   --s:#60a5fa;--o:#34d399;--a:#f59e0b;--p:#f472b6;
   --gemini:#4285f4;
-  --deepseek:#0066ff;--xai:#1da1f2;--openai:#10a37f;--anthropic:#d97706;--openrouter:#6366f1;--meta:#0866ff;
+  --deepseek:#0066ff;--xai:#1da1f2;--anthropic:#d97706;--openrouter:#6366f1;--meta:#0866ff;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
@@ -37,6 +37,16 @@ details.card>summary::-webkit-details-marker{display:none}
 .api-row{display:flex;gap:4px;align-items:center}
 .api-inp{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:5px 8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:10px;outline:none}
 .api-inp:focus{border-color:var(--accent)}
+.pin-modal{position:fixed;inset:0;background:rgba(2,6,16,.82);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px}
+.pin-box{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:18px 18px 14px;width:100%;max-width:320px;text-align:center}
+.pin-box h3{font-size:15px;color:var(--accent);margin-bottom:4px}
+.pin-box p{font-size:11px;color:var(--dim);line-height:1.5;margin-bottom:10px}
+.pin-box input{width:100%;font-size:22px;letter-spacing:8px;text-align:center;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+.pin-msg{min-height:16px;font-size:11px;color:#f87171;margin:6px 0}
+.pin-btns{display:flex;gap:8px;justify-content:center}
+.pin-btns button{padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer}
+.pin-btns button.ok{background:var(--accent);color:#04121a;font-weight:700;border-color:var(--accent)}
+.vault-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:10px;margin-bottom:8px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2)}
 .api-st{font-size:9px;padding:2px 6px;border-radius:3px;white-space:nowrap}
 .ok{background:rgba(6,214,160,.1);color:var(--green)}
 .no{background:rgba(245,158,11,.1);color:#f59e0b}
@@ -51,7 +61,6 @@ details.card>summary::-webkit-details-marker{display:none}
 .prov-gemini .prov-hdr{background:linear-gradient(135deg,#4285f4,#34a853)}
 .prov-deepseek .prov-hdr{background:linear-gradient(135deg,#0066ff,#00d4ff)}
 .prov-xai .prov-hdr{background:linear-gradient(135deg,#1da1f2,#0d8ecf)}
-.prov-openai .prov-hdr{background:linear-gradient(135deg,#10a37f,#1a7f64)}
 .prov-anthropic .prov-hdr{background:linear-gradient(135deg,#d97706,#b45309)}
 .prov-openrouter .prov-hdr{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
 .prov-meta .prov-hdr{background:linear-gradient(135deg,#0866ff,#00c2ff)}
@@ -218,16 +227,18 @@ textarea::placeholder{color:var(--dim)}
 .detail-opt.sel small{color:var(--green);opacity:.8}
 .ai-notice{font-size:10px;color:#fbbf24;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:6px;padding:6px 10px;text-align:center}
 </style>
+<script src="./keys.enc.js?v=49"></script>
+<script>if(!window.SOAP_VAULT&&location.hostname!=='schockwave720.github.io'){document.write('<script src="https://schockwave720.github.io/soap/keys.enc.js?v=49"><\/script>');}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="hdr">
-  <h1>🧼 <span>비누제조기</span> Personal <span style="font-size:11px;color:var(--dim);font-weight:400">v48.1 · 🌸 Nari · 🔄 자동 갱신</span></h1>
+  <h1>🧼 <span>비누제조기</span> Personal <span style="font-size:11px;color:var(--dim);font-weight:400">v49 · 🌸 Nari · 🔄 자동 갱신 · 🔐 PIN</span></h1>
   <p class="sub">신경외과 개인용 · 🌸 Nari 실시간 자막 STT · <span id="bridgeBadge" class="nari-badge off">중계 확인 중…</span></p>
   <div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
     <button id="newPatientBtn" class="btn-new" title="이전 환자의 입력·영상·결과를 지우고 다음 환자 준비 (API 키·프로필은 유지)">🆕 새 환자</button>
-    <a href="./guide.html?v=48.1" class="btn-link">📖 사용 설명서</a>
+    <a href="./guide.html?v=49" class="btn-link">📖 사용 설명서</a>
   </div>
 </div>
 
@@ -239,10 +250,11 @@ textarea::placeholder{color:var(--dim)}
   </summary>
   <div class="card-body">
     <div class="info-box">
-      💡 <b>API 키</b>는 AI 회사가 발급하는 비밀번호입니다. 회사 홈페이지에서 발급받아 붙여넣으면 이 브라우저에만 저장됩니다.<br>
+      💡 <b>API 키</b>는 AI 회사가 발급하는 비밀번호입니다. <b>🔐 내장 키(Gemini · Grok · OpenRouter)</b>는 PIN을 넣으면 쓸 수 있고, 30분이 지나면 다음에 쓸 때 PIN을 다시 묻습니다. 아래 칸에 직접 붙여넣은 키가 있으면 그 키가 우선입니다(이 브라우저에만 저장).<br>
       <span style="color:var(--green)">✓ <b>Gemini 키 하나</b>면 SOAP 작성 + 음성인식 + 이미지 생성이 전부 됩니다. 처음이면 Gemini 하나로 시작하세요.</span><br>
-      <span style="color:var(--dim)">• 🌸 <b>Nari 키는 여기 넣지 않습니다</b> — 중계 프로그램(bridge.py)이 PC 안에서만 보관 · GitHub 주소에서도 중계가 켜져 있으면 자동 연결 · Gemini/OpenAI STT는 백업용 · 발급 방법은 📖 설명서 2장</span>
+      <span style="color:var(--dim)">• 🌸 <b>Nari 키는 여기 넣지 않습니다</b> — 중계 프로그램(bridge.py)이 PC 안에서만 보관 · GitHub 주소에서도 중계가 켜져 있으면 자동 연결 · Gemini STT는 백업용 · 발급 방법은 📖 설명서 2장</span>
     </div>
+    <div class="vault-bar" id="vaultBar"></div>
     <div class="api-wrap" id="apiWrap"></div>
     <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;align-items:center">
       <button class="btn-sm" onclick="exportSettings()">📤 설정 내보내기</button>
@@ -345,7 +357,6 @@ textarea::placeholder{color:var(--dim)}
       <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:6px">
         <select class="api-inp" id="customProvider" style="width:90px;font-size:9px;padding:4px">
           <option value="gemini">Gemini</option>
-          <option value="openai">OpenAI</option>
           <option value="deepseek">DeepSeek</option>
           <option value="anthropic">Claude</option>
           <option value="xai">xAI</option>
@@ -368,7 +379,6 @@ textarea::placeholder{color:var(--dim)}
     <div class="img-model-grid">
       <label class="detail-opt sel"><input type="radio" name="imgEng" value="none" checked> 🚫 생성 안 함</label>
       <label class="detail-opt"><input type="radio" name="imgEng" value="nanobana2"> 🍌 NanoBanana 2.1 <small>Gemini 키</small></label>
-      <label class="detail-opt"><input type="radio" name="imgEng" value="gpt"> 🤖 GPT Image 2.6 <small>OpenAI 키</small></label>
       <label class="detail-opt"><input type="radio" name="imgEng" value="grok"> ⚡ Grok Imagine <small>xAI 키</small></label>
     </div>
   </div>
@@ -406,16 +416,12 @@ textarea::placeholder{color:var(--dim)}
       </div>
       <div class="stt-pick" id="sttPickMore" style="display:none">
         <label class="stt-chip" data-eng="gemini-tx-dia" title="화자1/화자2로 의사·환자 구분">💎 Gemini <small>화자분리</small></label>
-        <label class="stt-chip" data-eng="gpt-tx" title="OpenAI 최신 STT">🤖 GPT-Transcribe</label>
-        <label class="stt-chip" data-eng="gpt4o-dia" title="OpenAI 화자분리 (gpt-4o-transcribe-diarize · OpenAI 공지: 2027-02-26 종료 예정)">🤖 GPT <small>화자분리</small></label>
-        <label class="stt-chip" data-eng="openai" title="구형 백업 (whisper-1 · OpenAI 공지: 2027-02-26 종료 예정)">🤖 Whisper-1</label>
         <label class="stt-chip" data-eng="or-asr" title="OpenRouter 키 필요 · Qwen3-ASR 1.7B">🌐 Qwen3-ASR <small>OpenRouter</small></label>
       </div>
       <select id="sttEngine" style="display:none">
         <option value="nari-fast" selected>Nari Fast</option><option value="nari">Nari 표준</option>
         <option value="gemini-tx">Gemini</option><option value="gemini-tx-dia">Gemini 화자분리</option>
-        <option value="gpt-tx">GPT-Transcribe</option><option value="gpt4o-dia">GPT-4o 화자분리</option>
-        <option value="openai">Whisper-1</option><option value="or-asr">OpenRouter ASR</option>
+        <option value="or-asr">OpenRouter ASR</option>
       </select>
       <div class="rec-status" id="recStatus"><span class="led"></span><span id="recStatusTxt">준비 확인 중…</span></div>
       <div class="rec-zone">
@@ -435,7 +441,7 @@ textarea::placeholder{color:var(--dim)}
         <button class="btn-sm" id="reSttBtn" style="display:none;font-size:9px" onclick="reTranscribe()" title="방금 녹음(백업 파일)을 지금 고른 엔진으로 다시 인식">🔁 방금 녹음 다시 인식</button>
         <span id="recMimeInfo" style="display:none"></span>
       </div>
-      <div style="font-size:9px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.6">🎧 권장 마이크: <b>Jabra Speak2 55</b> 같은 360° 스피커폰을 의사·환자 사이 책상 위에 (일반 마이크는 의사 목소리만 잡힘)<br>녹음 전 환자에게 구두로 알리세요 · 자세한 세팅은 <a href="./guide.html?v=48.1#mic" style="color:var(--accent)">📖 설명서 9장</a></div>
+      <div style="font-size:9px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.6">🎧 권장 마이크: <b>Jabra Speak2 55</b> 같은 360° 스피커폰을 의사·환자 사이 책상 위에 (일반 마이크는 의사 목소리만 잡힘)<br>녹음 전 환자에게 구두로 알리세요 · 자세한 세팅은 <a href="./guide.html?v=49#mic" style="color:var(--accent)">📖 설명서 9장</a></div>
       <div class="stt-pipeline" id="sttPipe1">
         <div class="stt-step" id="stt1a"><div class="stt-dot"></div>음성인식 중...</div>
         <div class="stt-step" id="stt1b"><div class="stt-dot"></div>텍스트 변환 완료</div>
@@ -450,9 +456,6 @@ textarea::placeholder{color:var(--dim)}
           <option value="nari">🌸 Nari Qwen3-ASR 표준 (PC 중계 · 반값)</option>
           <option value="gemini-tx">💎 Gemini Transcribe (의학용어 사전)</option>
           <option value="gemini-tx-dia">💎 Gemini Transcribe (화자분리)</option>
-          <option value="gpt-tx">🤖 GPT-Transcribe (OpenAI)</option>
-          <option value="gpt4o-dia">🤖 GPT Transcribe (화자분리)</option>
-          <option value="openai">🤖 OpenAI Whisper-1</option>
           <option value="or-asr">🌐 OpenRouter Qwen3-ASR</option>
         </select>
       </div>
@@ -523,20 +526,16 @@ textarea::placeholder{color:var(--dim)}
 <div class="toast" id="toast"></div>
 
 <script>
-// ===== PROVIDERS (2026-11-18 기준 모델 ID · 각 회사 공식 문서로 확인 · 싼 것 → 비싼 것 순) =====
+// ===== PROVIDERS (2026-12-02 기준 모델 ID · 각 회사 공식 문서로 확인 · 싼 것 → 비싼 것 순) =====
 // vis:true = 영상·사진 판독 가능(👁). p = $/1M 토큰 [입력, 출력]. tag 없는 모델 = 신상/대안(⭐추천 대상 아님)
 const PROVIDERS = {
   gemini:{name:'💎 Gemini',color:'gemini',apiType:'gemini',baseUrl:'https://generativelanguage.googleapis.com/v1beta',keyId:'gemini',models:[
     {id:'gem35fl',name:'Gemini 3.5 Flash-Lite',m:'gemini-3.5-flash-lite',tag:'fast',vis:true,p:[0.3,2.5]},
+    {id:'gem38f',name:'Gemini 3.8 Flash',m:'gemini-3.8-flash',tag:'',vis:true},
     {id:'gem4h',name:'Gemini 4 Hydrogen',m:'gemini-4-hydrogen',tag:'hot',vis:true,p:[1.5,7.5]},
+    {id:'gem4n',name:'Gemini 4 Neon',m:'gemini-4-neon',tag:'',vis:true,p:[3,15]},
     {id:'gem4c',name:'Gemini 4 Carbon',m:'gemini-4-carbon',tag:'best',vis:true,p:[4,20]},
     {id:'gem4a',name:'Gemini 4 Argon',m:'gemini-4-argon',tag:'',vis:true,p:[4,20]},
-  ]},
-  openai:{name:'🤖 OpenAI',color:'openai',apiType:'openai',baseUrl:'https://api.openai.com/v1',keyId:'openai',models:[
-    {id:'oai-6l',name:'GPT-6 Luna',m:'gpt-6-luna',tag:'fast',vis:true,p:[0.1,0.5]},
-    {id:'oai-62s',name:'GPT-6.2 Sol',m:'gpt-6.2-sol',tag:'hot',vis:true,p:[2,10]},
-    {id:'oai-62a',name:'GPT-6.2 Astra',m:'gpt-6.2-astra',tag:'best',vis:true,p:[8,40]},
-    {id:'oai-61t',name:'GPT-6.1 Terra',m:'gpt-6.1-terra',tag:'',vis:true,p:[1,5]},
   ]},
   deepseek:{name:'💰 DeepSeek',color:'deepseek',apiType:'openai',baseUrl:'https://api.deepseek.com/v1',keyId:'deepseek',models:[
     {id:'ds-flash',name:'V4.1 Flash (1017)',m:'deepseek-flash',tag:'best',vis:true,p:[0.15,0.6]},
@@ -548,8 +547,7 @@ const PROVIDERS = {
     {id:'ant-o55',name:'Opus 5.5',m:'claude-opus-5-5',tag:'best',vis:true,p:[4,20]},
     {id:'ant-f52',name:'Fable 5.2',m:'claude-fable-5-2',tag:'',vis:true,p:[8,40]},
   ]},
-  xai:{name:'🤖 xAI (Grok)',color:'xai',apiType:'openai',baseUrl:'https://api.x.ai/v1',keyId:'xai',models:[
-    {id:'grk46',name:'Grok 4.6',m:'grok-4.6',tag:'hot',vis:true,p:[2,6]},
+  xai:{name:'🤖 xAI (Grok 4.7+)',color:'xai',apiType:'openai',baseUrl:'https://api.x.ai/v1',keyId:'xai',models:[
     {id:'grk47',name:'Grok 4.7',m:'grok-4.7',tag:'best',vis:true,p:[2,6]},
   ]},
   meta:{name:'🟦 Meta Muse',color:'meta',apiType:'openai',baseUrl:'https://api.meta.ai/v1',keyId:'meta',models:[
@@ -559,15 +557,15 @@ const PROVIDERS = {
   ]},
 };
 
-// OpenRouter — 키 하나로 쓰는 추천 10종 (2026-11-18 카탈로그 확인분). 이름의 $입력/출력 = 1M 토큰당
+// OpenRouter — 키 하나로 쓰는 추천 10종 (2026-12-02 카탈로그 확인분, 전부 실호출 확인). 이름의 $입력/출력 = 1M 토큰당
 PROVIDERS.openrouter={name:'🌐 OpenRouter (추천 10종 · 클릭해서 펼치기)',collapsed:true,color:'openrouter',apiType:'openai',baseUrl:'https://openrouter.ai/api/v1',keyId:'openrouter',models:[
-  {id:'or-dsv41f',name:'DeepSeek V4.1 Flash $0.051/0.567',m:'deepseek/deepseek-v4.1-flash',tag:'best',vis:true,re:true},
-  {id:'or-ling32f',name:'Ling 3.2 Flash 무료',m:'inclusionai/ling-3.2-flash:free',tag:'free',vis:true},
+  {id:'or-dsv41f',name:'DeepSeek V4.1 Flash (1017) $0.02/0.2',m:'deepseek/deepseek-v4.1-flash-1017',tag:'best',vis:true,re:true},
+  {id:'or-solarm45',name:'Upstage Solar Mini 4.5 한국산 $0.01/0.04',m:'upstage/solar-mini-4-5',tag:'fast'},
   {id:'or-solar4',name:'Upstage Solar Pro 4 한국산 $0.15/0.6',m:'upstage/solar-pro4',tag:'fast'},
   {id:'or-qw38f',name:'Qwen3.8 Flash $0.15/0.47',m:'qwen/qwen3.8-flash',tag:'fast',vis:true},
-  {id:'or-glm53f',name:'GLM 5.3 Flash $0.04/0.078',m:'z-ai/glm-5.3-flash',tag:'fast',vis:true,re:true},
-  {id:'or-luna',name:'GPT-6 Luna $0.1/0.5',m:'openai/gpt-6-luna',tag:'fast',vis:true,re:true},
+  {id:'or-glm53f',name:'GLM 5.3 Flash $0.15/0.5',m:'z-ai/glm-5.3-flash',tag:'fast',vis:true,re:true},
   {id:'or-gem4h',name:'Gemini 4 Hydrogen $1.5/7.5',m:'google/gemini-4-hydrogen',tag:'hot',vis:true,re:true},
+  {id:'or-gem4n',name:'Gemini 4 Neon $3/15',m:'google/gemini-4-neon',tag:'hot',vis:true,re:true},
   {id:'or-son55',name:'Claude Sonnet 5.5 $2/10',m:'anthropic/claude-sonnet-5.5',tag:'hot',vis:true,re:true},
   {id:'or-grk47',name:'Grok 4.7 $2/6',m:'x-ai/grok-4.7',tag:'best',vis:true,re:true},
   {id:'or-qw4max',name:'Qwen4 Max $1.425/4.275',m:'qwen/qwen4-max',tag:'best',vis:true,re:true},
@@ -583,16 +581,106 @@ function costTag(m){const w=estCost(m);if(w===null)return '';if(w===0)return '<s
 
 const API_KEYS_CONFIG = [
   {id:'gemini',label:'💎 Gemini — ⭐ 이것 하나로 SOAP + 음성인식 + 이미지',placeholder:'AIza...'},
-  {id:'openai',label:'🤖 OpenAI — GPT + 음성인식 + GPT Image',placeholder:'sk-...'},
   {id:'deepseek',label:'💰 DeepSeek — 가장 싼 고품질 SOAP',placeholder:'sk-...'},
   {id:'anthropic',label:'🧠 Claude',placeholder:'sk-ant-...'},
   {id:'xai',label:'🤖 xAI (Grok) — 텍스트 + Grok Imagine',placeholder:'xai-...'},
   {id:'meta',label:'🟦 Meta Muse (Ember·Spark·Wonder, api.meta.ai)',placeholder:'meta_...'},
-  {id:'openrouter',label:'🌐 OpenRouter — 키 하나로 10종 + Qwen3-ASR 음성인식',placeholder:'sk-or-...'},
+  {id:'openrouter',label:'🌐 OpenRouter — 키 하나로 10종 + Qwen3-ASR 음성인식 (Claude·DeepSeek·Qwen 등)',placeholder:'sk-or-...'},
 ];
 
 const apiKeys = {};
-function getKey(id){ return apiKeys[id] || localStorage.getItem('soap_key_'+id) || ''; }
+function manualKey(id){ return apiKeys[id] || localStorage.getItem('soap_key_'+id) || ''; }
+
+// ===== 🔐 내장 키 금고 (v49) =====
+// keys.enc.js 에는 암호문만 있음 (PBKDF2-SHA256 31만 회 + AES-GCM-256). PIN으로 풀면 키는 이 탭의 메모리에만 있고
+// 풀고 30분이 지나면 폐기 → 키가 필요한 다음 동작에서 PIN을 다시 묻는다. 직접 입력한 키(soap_key_*)는 그대로 우선.
+const VAULT_TTL=30*60*1000;
+const VAULT={tok:String(window.SOAP_VAULT||''),ids:Array.isArray(window.SOAP_VAULT_IDS)?window.SOAP_VAULT_IDS:[],keys:null,at:0,fails:0,wait:null,timer:null};
+const VAULT_ITERS=310000;
+function b64uDec(t){const pad=t.length%4===2?'==':t.length%4===3?'=':'';return Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')+pad),c=>c.charCodeAt(0));}
+async function vaultOpen(tok,pin){
+  const u=b64uDec(tok);if(u[0]!==1)throw new Error('형식 오류');
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u.slice(1,17),iterations:VAULT_ITERS,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(17,29)},k,u.slice(29));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function vaultLive(){return !!VAULT.keys&&Date.now()-VAULT.at<VAULT_TTL;}
+function vaultLock(){clearTimeout(VAULT.timer);VAULT.timer=null;VAULT.keys=null;VAULT.at=0;paintVault();}
+function vaultHas(id){return VAULT.ids.includes(id);}
+function hasKey(id){return !!(manualKey(id)||vaultHas(id));}                         // 키가 "있는가" (잠겨 있어도 true) — 화면 표시용
+function getKey(id){                                                                 // 지금 "쓸 수 있는" 키 — 잠겼으면 ''
+  const m=manualKey(id);if(m)return m;
+  if(VAULT.keys){if(vaultLive())return VAULT.keys[id]||'';vaultLock();}
+  return '';
+}
+function vaultLeftMin(){return Math.max(0,Math.ceil((VAULT_TTL-(Date.now()-VAULT.at))/60000));}
+function paintVault(){
+  const bar=document.getElementById('vaultBar');
+  if(bar){
+    if(!VAULT.tok){bar.style.display='none';}
+    else{
+      bar.style.display='flex';bar.replaceChildren();
+      const live=vaultLive();
+      bar.appendChild(el('span','',live?`🔓 내장 키 사용 가능 · ${vaultLeftMin()}분 뒤 자동 잠금`:'🔐 내장 키 잠김 — 키가 필요한 동작을 하면 PIN을 묻습니다'));
+      const b=el('button','btn-sm',live?'🔒 지금 잠그기':'🔓 PIN 입력');b.id='vaultBtn';
+      b.addEventListener('click',()=>{if(live)vaultLock();else ensureKeys();});bar.appendChild(b);
+    }
+  }
+  if(typeof API_KEYS_CONFIG!=='undefined')API_KEYS_CONFIG.forEach(c=>paintKeyStatus(c.id));
+  if(typeof updateApiSummary==='function')updateApiSummary();
+  if(typeof refreshRecStatus==='function')setTimeout(refreshRecStatus,0);
+}
+function paintKeyStatus(id){
+  const st=document.getElementById('st_'+id);if(!st)return;
+  if(manualKey(id)){st.textContent='✓';st.className='api-st ok';}
+  else if(vaultHas(id)){st.textContent=vaultLive()?'🔓 내장':'🔐 내장(PIN)';st.className='api-st ok';}
+  else{st.textContent='미입력';st.className='api-st no';}
+}
+// 키 id 하나가 필요한 동작 앞에서 호출 — 직접 입력 키가 있거나 내장 키가 아니면 바로 통과, 잠겼으면 PIN 창
+async function ensureKeyFor(id){
+  if(!id||id==='nari'||manualKey(id)||!vaultHas(id))return true;
+  return ensureKeys();
+}
+function ensureKeys(){
+  if(!VAULT.tok)return Promise.resolve(false);
+  if(vaultLive())return Promise.resolve(true);
+  if(VAULT.keys)vaultLock();
+  if(!VAULT.wait)VAULT.wait=vaultPrompt().finally(()=>{VAULT.wait=null;});
+  return VAULT.wait;
+}
+function vaultPrompt(){
+  return new Promise(resolve=>{
+    const old=document.getElementById('pinModal');if(old)old.remove();
+    const m=el('div','pin-modal');m.id='pinModal';
+    const box=el('div','pin-box');
+    box.appendChild(el('h3','','🔐 PIN 입력'));
+    box.appendChild(el('p','','내장 API 키를 풉니다. 푼 뒤 30분 동안만 쓰이고, 그 뒤 다음 사용 때 다시 묻습니다.'));
+    const inp=document.createElement('input');inp.type='password';inp.id='pinIn';inp.inputMode='numeric';inp.autocomplete='off';inp.maxLength=12;inp.placeholder='••••';
+    const msg=el('div','pin-msg');msg.id='pinMsg';
+    const btns=el('div','pin-btns');const no=el('button','','취소');no.id='pinCancel';const ok=el('button','ok','확인');ok.id='pinOk';btns.append(no,ok);
+    box.append(inp,msg,btns);m.appendChild(box);document.body.appendChild(m);
+    let busy=false;
+    const done=v=>{m.remove();resolve(v);};
+    const submit=async()=>{
+      if(busy)return;const pin=inp.value.trim();if(!pin)return;
+      if(VAULT.fails>=5){const wait=Math.min(30,2**(VAULT.fails-5));msg.textContent='너무 많이 틀렸어요 — '+wait+'초 뒤 다시 시도';busy=true;ok.disabled=true;setTimeout(()=>{busy=false;ok.disabled=false;msg.textContent='';},wait*1000);return;}
+      busy=true;ok.disabled=true;msg.style.color='var(--dim)';msg.textContent='확인 중…';
+      try{
+        const keys=await vaultOpen(VAULT.tok,pin);
+        VAULT.keys=keys;VAULT.at=Date.now();VAULT.fails=0;
+        clearTimeout(VAULT.timer);VAULT.timer=setTimeout(vaultLock,VAULT_TTL+500);
+        paintVault();showToast('🔓 PIN 확인 — 30분간 내장 키 사용');done(true);
+      }catch(e){
+        VAULT.fails++;busy=false;ok.disabled=false;msg.style.color='#f87171';msg.textContent='PIN이 맞지 않아요'+(VAULT.fails>=5?' (잠시 대기가 걸립니다)':'');inp.value='';inp.focus();
+      }
+    };
+    ok.addEventListener('click',submit);no.addEventListener('click',()=>done(false));
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit();if(e.key==='Escape')done(false);});
+    setTimeout(()=>inp.focus(),50);
+  });
+}
+setInterval(()=>{if(VAULT.keys&&!vaultLive())vaultLock();else if(vaultLive())paintVault();},30000);
 
 // 모든 SOAP 프롬프트 최상단에 붙는 대헌법. 입력에 없는 사실은 만들지 않는다.
 const SOURCE_OF_TRUTH=`SOURCE-OF-TRUTH RULE (overrides every rule below):
@@ -783,7 +871,7 @@ function setInputPlaceholder(){
 
 // ===== STT 의학용어 사전 (진료과별) =====
 // Gemini Transcribe: custom_vocabulary 배열로 전체 전달 (최대 100개 권장)
-// Whisper 계열(OpenAI): prompt 문자열 ~244토큰 제한이라 앞부분만 잘라서 전달
+// prompt 문자열 계열 STT: 앞부분만 잘라서 전달
 const STT_VOCAB = {
   common:['VAS','MRI','CT','X-ray','EMG','고혈압','당뇨','골다공증','물리치료','도수치료','체외충격파','프롤로테라피','비급여','수술','재활','통증','저림','마비'],
   '신경외과':['척추관협착증','추간판탈출증','디스크','협착증','방사통','신경인성 파행','간헐적 파행','신경차단술','경막외 차단술','신경근','후관절','MBB','요추','경추','흉추','천추','L4-5','L5-S1','C5-6','SLR','Spurling','미세현미경','내시경','유합술','TLIF','PLIF','ACDF','후궁절제술','압박골절','척추전방전위증','척추측만증','좌골신경통','하지근력','감각저하','배뇨장애','가바펜틴','프레가발린','트라마돌','세레콕시브','리리카','뉴론틴','울트라셋','케토락','덱사메타손','뇌종양','뇌출혈','두부외상'],
@@ -802,16 +890,16 @@ function getSttVocab(){
   const extra=(document.getElementById('pf-patients')?.value||'').split(/[,、·\s]+/).filter(w=>w.length>1&&w.length<15);
   return [...new Set([...list,...extra])].slice(0,100);
 }
-// Whisper 계열 prompt: 엔진별 글자수 제한 (한글 1자 ≈ 2~3토큰) — GPT-Transcribe는 넉넉, Whisper-1은 ~244토큰
+// STT prompt 글자수 제한
 function buildSttPrompt(sttEng){
-  const limit=sttEng==='gpt-tx'?600:120;
+  const limit=120;
   let s='',out=[];
   for(const w of getSttVocab()){ if((s+w).length>limit)break; out.push(w); s+=w+', '; }
   return out.join(', ');
 }
 
 // ===== 녹음 탭 UX: 칩 선택 · 준비 LED · 진행 흐름 =====
-const STT_NEEDS={ 'nari-fast':'nari','nari':'nari','gemini-tx':'gemini','gemini-tx-dia':'gemini','gpt-tx':'openai','gpt4o-dia':'openai','openai':'openai','or-asr':'openrouter' };
+const STT_NEEDS={ 'nari-fast':'nari','nari':'nari','gemini-tx':'gemini','gemini-tx-dia':'gemini','or-asr':'openrouter' };
 function initSttChips(){
   const sel=document.getElementById('sttEngine');if(!sel)return;
   const saved=localStorage.getItem('soap_stt_engine');if(saved&&[...sel.options].some(o=>o.value===saved))sel.value=saved;
@@ -843,7 +931,7 @@ async function refreshRecStatus(user){
     return;
   }
   const label=STT_KEY_LABEL[need]||need;
-  if(getKey(need))setRecStatus('ok',label+' 키 확인 — 녹음하면 됩니다');
+  if(hasKey(need))setRecStatus('ok',label+(vaultHas(need)&&!manualKey(need)&&!vaultLive()?' 내장 키 — 녹음하면 PIN을 묻습니다':' 키 확인 — 녹음하면 됩니다'));
   else setRecStatus('bad',label+' API 키가 없습니다 — 위 🔑 카드에 입력하세요');
 }
 function recFlow(stage){ // 0 idle,1 recording,2 stt,3 soap,4 done
@@ -874,8 +962,10 @@ async function importSettings(e){
 
 // ===== 구버전 잔재 청소 (v42 이하: Cerebras·Groq·NovelAI 키, 삭제된 회사의 커스텀 모델) =====
 function purgeLegacy(){
-  ['cerebras','groq','novelai'].forEach(k=>localStorage.removeItem('soap_key_'+k));
+  ['cerebras','groq','novelai','openai'].forEach(k=>localStorage.removeItem('soap_key_'+k));
   localStorage.removeItem('soap_models_live'); // v47 이하 모델 캐시
+  localStorage.removeItem('soap_models_live_v48'); // v48 캐시(옛 Grok 4.6·GPT 목록 포함) 버림
+  if(localStorage.getItem('soap_stt_engine')&&/^(gpt|openai)/.test(localStorage.getItem('soap_stt_engine')))localStorage.removeItem('soap_stt_engine');
   const before=customModelList.length;
   customModelList=customModelList.filter(cm=>cm&&PROVIDERS[cm.provider]);
   if(customModelList.length!==before)localStorage.setItem('soap_custom_models',JSON.stringify(customModelList));
@@ -884,7 +974,7 @@ function purgeLegacy(){
 // ===== INIT =====
 function init() {
   purgeLegacy();
-  renderApiKeys(); applyLiveModels(); renderModels(); renderCustomModels(); loadProfile();
+  renderApiKeys(); paintVault(); applyLiveModels(); renderModels(); renderCustomModels(); loadProfile();
   setTimeout(()=>{const live=loadLive();if(!live||Date.now()-live.ts>5*60*1000)refreshModels(false);},1500); // v48: 접속할 때마다 (5분 안에 새로고침한 경우만 생략)
   document.querySelectorAll('.detail-opt').forEach(opt => {
     opt.addEventListener('click', e => {
@@ -921,7 +1011,7 @@ function init() {
   initSttChips();
   document.getElementById('sttEngine2')?.addEventListener('change',e=>{const sel=document.getElementById('sttEngine');if(sel){sel.value=e.target.value;localStorage.setItem('soap_stt_engine',sel.value);document.querySelectorAll('.stt-chip').forEach(c=>c.classList.toggle('sel',c.dataset.eng===sel.value));refreshRecStatus();}});
   // 설정이 이미 돼 있으면 위 두 카드는 접어서 진료 화면을 바로 보여줌
-  if(Object.keys(apiKeys).length)document.getElementById('apiCard')?.removeAttribute('open');
+  if(Object.keys(apiKeys).length||VAULT.tok)document.getElementById('apiCard')?.removeAttribute('open');
   if(localStorage.getItem('soap_profile'))document.getElementById('profileCard')?.removeAttribute('open');
 }
 
@@ -940,7 +1030,7 @@ function renderApiKeys() {
 // 접힌 🔑 카드 헤더에 어떤 키가 있는지 표시
 function updateApiSummary(){
   const s=document.getElementById('apiSummary');if(!s)return;
-  const names=API_KEYS_CONFIG.filter(c=>getKey(c.id)).map(c=>c.label.split(' ')[1]||c.id);
+  const names=API_KEYS_CONFIG.filter(c=>hasKey(c.id)).map(c=>(vaultHas(c.id)&&!manualKey(c.id)?'🔐':'')+(c.label.split(' ')[1]||c.id));
   s.textContent=names.length?'✓ '+names.join(' · '):'처음 1회만 입력 · 자동 저장됨';
   s.style.color=names.length?'var(--green)':'var(--dim)';
 }
@@ -949,7 +1039,7 @@ function saveKey(id,val){setTimeout(refreshRecStatus,50);
   val=val.replace(/[\s\u200b\u200c\u200d\ufeff\u00a0]/g,'').trim();
   if(val.length>5){apiKeys[id]=val;localStorage.setItem('soap_key_'+id,val);document.getElementById('key_'+id).value=val;document.getElementById('st_'+id).textContent='✓';document.getElementById('st_'+id).className='api-st ok';}
   else{delete apiKeys[id];localStorage.removeItem('soap_key_'+id);document.getElementById('st_'+id).textContent='미입력';document.getElementById('st_'+id).className='api-st no';}
-  updateApiSummary();
+  paintKeyStatus(id);updateApiSummary();
 }
 
 function renderModels(){
@@ -961,11 +1051,11 @@ function renderModels(){
 
 function toggleProv(h){const b=h.nextElementSibling,open=b.style.display==='none';b.style.display=open?'flex':'none';h.querySelector('.arrow').textContent=open?'▾':'▸';}
 function updCount(){document.getElementById('selCnt').textContent=document.querySelectorAll('.model-cb input:checked').length;}
-function hasKeyFor(l){const p=PROVIDERS[l.dataset.pid];return !!(p&&getKey(p.keyId));}
+function hasKeyFor(l){const p=PROVIDERS[l.dataset.pid];return !!(p&&hasKey(p.keyId));}
 // ⭐ 추천: 키 있는 회사마다 가성비 1개(⚡fast, 없으면 🔥hot) — 갱신된 목록에서 자동으로 고름 (OpenRouter 제외)
 function selRec(){selNone();let n=0;
   for(const [pid,p] of Object.entries(PROVIDERS)){
-    if(pid==='openrouter'||!getKey(p.keyId))continue;
+    if(pid==='openrouter'||!hasKey(p.keyId))continue;
     const m=p.models.find(x=>x.tag==='fast')||p.models.find(x=>x.tag==='hot')||p.models[0];if(!m)continue;
     const l=document.querySelector(`.model-cb[data-mid="${m.id}"]`);if(!l)continue;l.querySelector('input').checked=true;n++;
   }
@@ -1145,7 +1235,9 @@ async function fetchWithTimeout(url,opts,ms,signal,retry=1){
 
 // ===== API CALL =====
 async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,override){
-  const prov=PROVIDERS[provKey],key=getKey(prov.keyId);
+  const prov=PROVIDERS[provKey];
+  if(!(await ensureKeyFor(prov.keyId)))throw new Error('🔐 PIN 입력이 취소되어 내장 키를 쓸 수 없음');
+  const key=getKey(prov.keyId);
   if(!key)throw new Error(`${prov.name} API 키 없음`);
   const langInst=langMode==='bilingual'?'\n언어: S는 한글, O는 영어 전용, A/P는 영어 위주에 필요 시 한글 병기':'\n언어: S는 한글, O·A·P는 영어 의학용어';
   const profileCtx=getProfileContext();
@@ -1191,11 +1283,11 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
     return txt;
 
   } else {
-    // OpenAI-compatible: GPT / Grok / DeepSeek / Meta / OpenRouter
+    // OpenAI-compatible 형식: Grok / DeepSeek / Meta / OpenRouter (OpenAI 회사 API는 v49에서 제거)
     const hdrs={'Content-Type':'application/json','Authorization':`Bearer ${key}`};
     const userContent=[];
-    // 비전 지원: openai, xai 전체 / deepseek은 vision 모델만
-    const supportsVision=['openai','xai'].includes(provKey)||!!modelInfo.vis;
+    // 비전 지원: xai 전체 / 그 외는 vision 모델만
+    const supportsVision=provKey==='xai'||!!modelInfo.vis;
     if(provKey==='openrouter'){hdrs['HTTP-Referer']='https://guricentral.github.io/soap/';hdrs['X-Title']='SOAP Maker';}
     if(useImg && supportsVision){
       medImages.forEach(img=>{userContent.push({type:'image_url',image_url:{url:`data:${img.mimeType};base64,${img.base64}`,detail:'high'}});});
@@ -1205,14 +1297,7 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
     if(userContent.length){messages.push({role:'user',content:userContent});}
     else{messages.push({role:'user',content:userMsg});}
     const body={model:modelInfo.m,messages};
-    if(provKey==='openai'){
-      // GPT-6 / GPT-5.x: max_completion_tokens 필수, reasoning 토큰까지 포함되므로 넉넉히
-      body.max_completion_tokens=8000;
-      // GPT-6 Astra는 최소 'low' (none·minimal 미지원). Luna/Sol은 none 가능하지만 low가 SOAP 품질/속도 균형점
-      if(/^gpt-[5-9]/.test(modelInfo.m))body.reasoning_effort='low';
-    } else {
-      body.max_tokens=2000;
-    }
+    body.max_tokens=2000;
     // DeepSeek V4/V4.1: 기본이 thinking(high) → 2000토큰을 추론에 다 씀. SOAP은 non-thinking으로 충분·빠름·저렴
     if(provKey==='deepseek'){
       body.thinking={type:'disabled'}; // 공식 스위치. reasoning_effort는 low/high/max만 받으므로 보내지 않음
@@ -1292,11 +1377,12 @@ function renderError(container,msg){container.replaceChildren(el('div','err-box'
 // 모델이 영상·사진을 읽을 수 있는가 (👁)
 function modelHasVision(pid,model){
   const p=PROVIDERS[pid];if(!p)return false;
-  return p.apiType==='anthropic'||p.apiType==='gemini'||['openai','xai'].includes(pid)||!!model.vis;
+  return p.apiType==='anthropic'||p.apiType==='gemini'||pid==='xai'||!!model.vis;
 }
 function getImgEngine(){return document.querySelector('input[name="imgEng"]:checked')?.value||'none';}
 
 // ===== MAIN RUN =====
+let pinGate=false;
 async function runAll(){
   if(isRunning){showToast('⏳ 이미 변환 중 — 완료 후 다시 누르세요');return;}
   let inputText=document.getElementById('inputTxt').value.trim();
@@ -1323,6 +1409,9 @@ async function runAll(){
   if(!selected.length){showToast('⚠️ ① AI 모델을 선택하세요 (⭐ 추천 버튼)');return;}
   if(medImages.length&&!imageOnly){const blind=selected.filter(x=>!modelHasVision(x.pid,x.model));if(blind.length)showToast('👁 없는 모델은 영상을 못 봅니다: '+blind.map(x=>x.model.name).join(', '));}
 
+  // v49: 내장 키가 잠겨 있으면 여기서 한 번만 PIN을 묻고 시작 (모델마다 묻지 않음)
+  if(pinGate)return;pinGate=true;
+  try{for(const id of [...new Set(selected.map(x=>x.prov.keyId))]){if(!(await ensureKeyFor(id))){showToast('🔐 PIN을 입력해야 내장 키로 변환할 수 있어요');return;}}}finally{pinGate=false;}
   // 실행 상태 잠금: 이 runId가 아닌 응답은 전부 버린다
   isRunning=true;const runId=++currentRunId;runAbort=new AbortController();const signal=runAbort.signal;
   const btn=document.getElementById('goBtn');btn.disabled=true;btn.textContent=`⏳ ${selected.length}개 AI 비누 제조 중...`;
@@ -1427,9 +1516,9 @@ function buildImagePrompt(){
   document.getElementById('imgPrompt').value=`medical illustration, anatomical diagram, ${(p.A||'').trim()}, patient symptoms: ${(p.S||'').trim()}, clean medical textbook style, labeled anatomy, professional healthcare infographic, white background, high detail, educational, landscape orientation, wide format`.substring(0,800);
 }
 
-const IMG_LABELS={nanobana2:'🍌 NanoBanana 2.1',gpt:'🤖 GPT Image 2.6',grok:'⚡ Grok Imagine 2.0'};
+const IMG_LABELS={nanobana2:'🍌 NanoBanana 2.1',grok:'⚡ Grok Imagine 2.0'};
 // v48: 최신 이미지 모델 우선 → 실패(404·권한·파라미터)하면 직전 모델로 1회 재시도. 키 오류는 재시도 안 함
-const IMG_MODELS={nanobana2:['gemini-nano-banana-2.1','gemini-3.1-flash-image'],gpt:['gpt-image-2.6-flare','gpt-image-2.5-flare'],grok:['grok-imagine-image-2.0','grok-imagine-image']};
+const IMG_MODELS={nanobana2:['gemini-nano-banana-2.1','gemini-3.1-flash-image'],grok:['grok-imagine-image-2.0','grok-imagine-image']};
 async function genImgWithFallback(fn,list,prompt){let last;for(const m of list){try{return await fn(prompt,m);}catch(e){last=e;if(/키 필요|API key|api_key|401|unauthor|incorrect|invalid.*key|CORS/i.test(e.message))throw e;console.warn('[img] '+m+' 실패 → 다음 모델',e.message);}}throw last;}
 
 async function genImages(){
@@ -1444,7 +1533,6 @@ async function genImages(){
   try{
     let url;
     if(eng==='nanobana2')url=await genImgWithFallback(genGeminiImage,IMG_MODELS.nanobana2,prompt);
-    else if(eng==='gpt')url=await genImgWithFallback(genGPTImg,IMG_MODELS.gpt,prompt);
     else url=await genImgWithFallback(genGrokImg,IMG_MODELS.grok,prompt);
     if(!/^(data:image\/|blob:|https:\/\/)/.test(url))throw new Error('잘못된 이미지 URL');
     box.className='img-result';
@@ -1458,7 +1546,7 @@ async function genImages(){
 
 // Gemini Image (NanoBanana 시리즈 공용)
 async function genGeminiImage(prompt,model){
-  const key=getKey('gemini');if(!key)throw new Error('Gemini API 키 필요');
+  await ensureKeyFor('gemini');const key=getKey('gemini');if(!key)throw new Error('Gemini API 키 필요');
   if(!model)model=IMG_MODELS.nanobana2[0];
   const cleanPrompt=prompt.replace(/[{}\[\]<>]/g,'').substring(0,1800);
   const body={
@@ -1479,21 +1567,9 @@ async function genGeminiImage(prompt,model){
   throw new Error('Gemini: 이미지 없음');
 }
 
-// GPT Image 2.6 / 2.5 (flare / sunburst 공용)
-async function genGPTImg(prompt,model){
-  const key=getKey('openai');if(!key)throw new Error('OpenAI 키 필요');
-  model=model||IMG_MODELS.gpt[0];
-  const r=await fetchWithTimeout('https://api.openai.com/v1/images/generations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model,prompt:prompt.substring(0,4000),n:1,size:'1536x1024',quality:'medium'})},TIMEOUT.image);
-  const d=await r.json();if(d.error)throw new Error(d.error.message);
-  const b64=d?.data?.[0]?.b64_json;
-  if(b64)return `data:image/png;base64,${b64}`;
-  const url=d?.data?.[0]?.url;if(url)return url;
-  throw new Error('GPT Image: 결과 없음');
-}
-
 // Grok Image — 직접 호출만. 공개 CORS 프록시(corsproxy.*)는 API 키가 제3자 서버를 지나가므로 제거함.
 async function genGrokImg(prompt,model){
-  const key=getKey('xai');if(!key)throw new Error('xAI 키 필요');
+  await ensureKeyFor('xai');const key=getKey('xai');if(!key)throw new Error('xAI 키 필요');
   model=model||IMG_MODELS.grok[0];
   const payload=JSON.stringify({model,prompt:prompt.substring(0,4000),n:1,aspect_ratio:'16:9',response_format:'b64_json'});
   let r;
@@ -1575,8 +1651,8 @@ function updateRecTimer(){
 }
 
 // STT 엔진 → 필요한 키
-function sttKeyFor(eng){ return eng.startsWith('nari')?'nari':eng.startsWith('gemini')?'gemini':eng.startsWith('or-')?'openrouter':'openai'; }
-const STT_KEY_LABEL={nari:'Nari 중계',gemini:'Gemini',openai:'OpenAI',openrouter:'OpenRouter'};
+function sttKeyFor(eng){ return eng.startsWith('nari')?'nari':eng.startsWith('gemini')?'gemini':eng.startsWith('or-')?'openrouter':'gemini'; }
+const STT_KEY_LABEL={nari:'Nari 중계',gemini:'Gemini',openrouter:'OpenRouter'};
 
 async function toggleRecord(){if(isRecording)stopRecording();else startRecording();}
 async function startRecording(){
@@ -1587,7 +1663,8 @@ async function startRecording(){
   }
   const useEng=sttEng;
   const needKey=sttKeyFor(sttEng);
-  if(!getKey(needKey)){showToast('⚠️ '+STT_KEY_LABEL[needKey]+' API 키 필요 — 위 🔑 카드에 입력');return;}
+  if(!hasKey(needKey)){showToast('⚠️ '+STT_KEY_LABEL[needKey]+' API 키 필요 — 위 🔑 카드에 입력');return;}
+  if(!await ensureKeyFor(needKey)){showToast('🔐 PIN을 입력해야 녹음 후 음성인식을 할 수 있어요');return;}
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:{sampleRate:16000,channelCount:1,echoCancellation:true,noiseSuppression:true}});
     const mimes=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4','audio/mpeg'];
@@ -1641,7 +1718,8 @@ async function handleAnyFile(e){
   if(sttEng.startsWith('nari')){try{sttEng=await resolveSttEngine(sttEng);}catch(err){showToast('⚠️ '+err.message);reset();return;}}
   const needKey=sttKeyFor(sttEng);
   if(needKey==='nari'){/* 위에서 중계 확인됨 */}
-  else if(!getKey(needKey)){showToast('⚠️ '+STT_KEY_LABEL[needKey]+' 키 필요 — 위 🔑 카드에 입력');reset();return;}
+  else if(!hasKey(needKey)){showToast('⚠️ '+STT_KEY_LABEL[needKey]+' 키 필요 — 위 🔑 카드에 입력');reset();return;}
+  else if(!await ensureKeyFor(needKey)){showToast('🔐 PIN 입력이 필요해요');reset();return;}
   if(file.size>25*1024*1024){showToast('⚠️ 25MB 초과');reset();return;}
   box.classList.add('processing');txt.textContent='음성인식 중: '+file.name;
   await runWhisper(file,file.name,'sttPipe2','stt2a','stt2b',sttEng);
@@ -1694,21 +1772,20 @@ const STT_CONFIG={
   'nari':{label:'Nari Qwen3-ASR',nari:true,model:'qwen3-asr'},
   'gemini-tx':{label:'Gemini Transcribe',gemini:true,diarize:false},
   'gemini-tx-dia':{label:'Gemini Transcribe 화자분리',gemini:true,diarize:true},
-  'gpt-tx':{url:'https://api.openai.com/v1/audio/transcriptions',model:'gpt-transcribe',label:'GPT-Transcribe',fmt:'json'},
-  'gpt4o-dia':{url:'https://api.openai.com/v1/audio/transcriptions',model:'gpt-4o-transcribe-diarize',label:'GPT-4o Transcribe 화자분리',fmt:'diarized_json'},
-  'openai':{url:'https://api.openai.com/v1/audio/transcriptions',model:'whisper-1',label:'OpenAI Whisper',fmt:'text'},
   'or-asr':{label:'OpenRouter Qwen3-ASR',openrouter:true,model:'qwen/qwen3-asr-1.7b'},
 };
 
 async function runWhisper(blob,filename,pipeId,s1Id,s2Id,sttEng,autoSoap){
   sttEng=sttEng||'nari-fast';
   const cfg=STT_CONFIG[sttEng]||STT_CONFIG['nari-fast'];
+  if(!cfg.nari)await ensureKeyFor(sttKeyFor(sttEng));
   const key=cfg.nari?'':getKey(sttKeyFor(sttEng));
   const pipe=document.getElementById(pipeId),s1=document.getElementById(s1Id),s2=document.getElementById(s2Id);
   pipe.classList.add('show');s1.className='stt-step active';s2.className='stt-step';
   s1.querySelector('.stt-dot').nextSibling.textContent=cfg.label+' 처리 중...';
   try{
     let transcript='';
+    if(!cfg.nari&&!key)throw new Error(cfg.label+': PIN 입력이 필요하거나 키가 없음');
     if(cfg.nari){
       transcript=await runNariBridge(blob,cfg.model);
     } else if(cfg.gemini){
@@ -1893,8 +1970,8 @@ async function _ensureNariBridge(opts){
   if(!d.key_configured)throw new Error('중계 실행창에 Nari 키를 넣어주세요');
   NARI.status=d;NARI.ok=true;setBridgeBadge(true);return d;
 }
-// 중계가 없을 때 대신 쓸 STT (조용히 백업) — Gemini → OpenAI 순. 키가 하나도 없으면 null
-function sttFallbackEngine(){return getKey('gemini')?'gemini-tx':getKey('openai')?'gpt-tx':null;}
+// 중계가 없을 때 대신 쓸 STT (조용히 백업) — Gemini. 키가 없으면 null (v49: OpenAI API 제거)
+function sttFallbackEngine(){return hasKey('gemini')?'gemini-tx':null;}
 async function resolveSttEngine(eng){
   if(!String(eng).startsWith('nari'))return eng;
   try{await ensureNariBridge({user:true});return eng;}
@@ -2035,9 +2112,9 @@ function finishLive(text,note){
 // 각 회사 /models 로 "지금 실제로 있는 모델"을 받고, OpenRouter 카탈로그(키 불필요)로 가격·출시일·비전·추론 여부를 붙인 뒤
 // 회사마다 ★best(최상위) 🔥hot(중간) ⚡fast(경량) 3종을 자동으로 고른다. 실패한 회사는 이전 목록 유지.
 const STATIC_PROVIDERS=JSON.parse(JSON.stringify(PROVIDERS));
-const LIVE_KEY='soap_models_live_v48';                         // v48: v47까지의 캐시(옛 선정 규칙 결과)는 버리고 새 규칙으로 다시 고름
+const LIVE_KEY='soap_models_live_v49';                         // v48: v47까지의 캐시(옛 선정 규칙 결과)는 버리고 새 규칙으로 다시 고름
 const NOT_CHAT=/(realtime|audio|tts|transcri|whisper|embed|rerank|moderation|image|imagen|veo|sora|video|vision-only|search|codex|computer|robotic|guard|learnlm|gemma|instruct|distill|live|native|batch|deep-research|dall|omni|banana|cyber|rosalind|mythos|multi-agent|customtools|contributor|voice|stt|asr)/i;
-const OR_PINNED=['inclusionai/ling-3.0-flash-sante:free','inclusionai/ling-3.2-flash:free'];   // 카탈로그에 남아 있으면 항상 포함 (sante는 2026-11 카탈로그에서 빠짐 → 있으면 자동 복귀)
+const OR_PINNED=['inclusionai/ling-3.0-flash-sante:free'];   // 카탈로그에 남아 있으면 항상 포함 (sante는 2026-11 카탈로그에서 빠짐 → 있으면 자동 복귀)
 const BAD_KEY='soap_models_bad';                               // 실제 호출에서 404/권한없음 난 모델 → 다음 갱신 때 제외
 function loadBad(){try{return JSON.parse(localStorage.getItem(BAD_KEY)||'{}');}catch(e){return {};}}
 function markBad(pid,m){const b=loadBad();b[pid+'|'+m]=Date.now();localStorage.setItem(BAD_KEY,JSON.stringify(b));}
@@ -2103,11 +2180,11 @@ const MODEL_FETCHERS={
     try{const t=await getJSON('https://openrouter.ai/api/v1/models?output_modalities=transcription');OR_STT=(t.data||[]);}catch(e){OR_STT=null;}
     const now=Date.now()/1000,all=Object.values(OR_CATALOG);
     const ok=e=>{const a=e.architecture||{};const im=a.input_modalities||[],om=a.output_modalities||[];
-      return im.includes('text')&&(!om.length||om.includes('text'))&&!NOT_CHAT.test(e.id.replace(/:free$/,''))&&!/preview|exp\b|-exp-|\d{4}-\d{2}-\d{2}|(:(?!free)[a-z]+)$/i.test(e.id)&&(e.context_length||0)>=32000;};
+      return im.includes('text')&&(!om.length||om.includes('text'))&&!NOT_CHAT.test(e.id.replace(/:free$/,''))&&!/^scaledown\//.test(e.id)&&!/preview|exp\b|-exp-|\d{4}-\d{2}-\d{2}|(:(?!free)[a-z]+)$/i.test(e.id)&&(e.context_length||0)>=32000;};
     // v48: 아무 회사의 최신작이 아니라(1.7B 소형·생소한 회사가 섞였음) 검증된 회사 위주 + 소형(<20B) 제외 + 출력 $10/M 이하
-    const TRUSTED=/^(openai|google|anthropic|x-ai|deepseek|qwen|z-ai|moonshotai|upstage|meta|mistralai|minimax|kt|inclusionai|lgai|naver)$/;
+    const TRUSTED=/^(google|anthropic|x-ai|deepseek|qwen|z-ai|moonshotai|upstage|meta|mistralai|minimax|kt|inclusionai|lgai|naver)$/;
     const big=e=>{const z=sizeOf(e.id);return !z||z>=20;};
-    const paid=all.filter(e=>ok(e)&&TRUSTED.test(e.id.split('/')[0])&&big(e)&&!isBad('openrouter',e.id)&&!/^~|^openrouter\/|-\d{4}$|-legal|-code/.test(e.id)&&!(/-pro$/.test(e.id)&&OR_CATALOG[e.id.replace(/-pro$/,'')])&&priceOf(e)&&priceOf(e)[1]>0&&priceOf(e)[1]<=10&&now-(e.created||0)<150*86400).sort((a,b)=>(b.created||0)-(a.created||0));
+    const paid=all.filter(e=>ok(e)&&TRUSTED.test(e.id.split('/')[0])&&!(/^x-ai\//.test(e.id)&&cmpVer(e.id,'x-ai/grok-4.7')<0)&&big(e)&&!isBad('openrouter',e.id)&&!/^~|^openrouter\/|-\d{4}$|-legal|-code/.test(e.id)&&!(/-pro$/.test(e.id)&&OR_CATALOG[e.id.replace(/-pro$/,'')])&&priceOf(e)&&priceOf(e)[1]>0&&priceOf(e)[1]<=10&&now-(e.created||0)<150*86400).sort((a,b)=>(b.created||0)-(a.created||0));
     const byVendor={};paid.forEach(e=>{const v=e.id.split('/')[0];if(!byVendor[v])byVendor[v]=e;});
     const top=Object.values(byVendor).slice(0,8);
     const free=all.filter(e=>ok(e)&&/:free$/.test(e.id)&&big(e)&&now-(e.created||0)<200*86400).sort((a,b)=>(TRUSTED.test(b.id.split('/')[0])?1:0)-(TRUSTED.test(a.id.split('/')[0])?1:0)||(b.context_length||0)-(a.context_length||0)).slice(0,2);
@@ -2118,18 +2195,6 @@ const MODEL_FETCHERS={
     // 상위 3개에 가격 기준 태그
     const paidOnly=list.filter(x=>!x.p||x.p[1]>0);if(paidOnly.length>=3){const srt=[...paidOnly].sort((a,b)=>b.p[1]-a.p[1]);srt[0].tag='best';srt[Math.floor(srt.length/2)].tag='hot';srt[srt.length-1].tag='fast';}
     return list;
-  },
-  async openai(key){
-    const j=await getJSON('https://api.openai.com/v1/models',{'Authorization':'Bearer '+key});RAW.openai=j;
-    // v48: 예전엔 '최고 버전 숫자'만 남겨서 GPT-6.2(Sol/Astra)가 나오면 6.0 Luna(가성비)가 사라졌음 → 계열별 최신 1개씩
-    const ids=(j.data||[]).filter(e=>/^gpt-\d/.test(e.id)&&!NOT_CHAT.test(e.id)&&!/-\d{4}-\d{2}-\d{2}$|chat-latest|preview|-pro$|oss/.test(e.id)&&!isBad('openai',e.id)).map(e=>({m:e.id,created:e.created||0}));
-    const topMajor=Math.max(...ids.map(e=>verParts(e.m)[0]));
-    const fam={};ids.filter(e=>verParts(e.m)[0]>=topMajor-0).forEach(e=>{const f=famOf(e.m);if(!fam[f]||newer(e,fam[f])<0)fam[f]=e;});
-    const TIER={luna:'fast',nano:'fast',mini:'fast',sol:'hot',astra:'best'};
-    const sel=Object.values(fam).map(e=>{const w=(famOf(e.m).match(/(luna|nano|mini|terra|sol|astra)$/)||[])[1];return {...e,vis:true,tag:w?(TIER[w]||''):undefined};});
-    if(!sel.some(x=>x.tag)){return pick3(decorate('openai',['openai'],sel.map(x=>({m:x.m,created:x.created,vis:true}))),m=>/-nano$/.test(m)?'fast':/-pro$/.test(m)?'best':null);}
-    const list=decorate('openai',['openai'],sel.map(x=>({m:x.m,created:x.created,vis:true,tag:x.tag||''})));
-    return list.sort((a,b)=>['fast','hot','best',''].indexOf(a.tag)-['fast','hot','best',''].indexOf(b.tag)).slice(0,5);
   },
   async anthropic(key){
     const j=await getJSON('https://api.anthropic.com/v1/models?limit=100',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'});
@@ -2155,7 +2220,7 @@ const MODEL_FETCHERS={
   },
   async xai(key){
     const j=await getJSON('https://api.x.ai/v1/models',{'Authorization':'Bearer '+key});
-    const rows=(j.data||[]).filter(e=>/^grok-\d/.test(e.id)&&!NOT_CHAT.test(e.id)&&!/imagine|-\d{4}$/.test(e.id)&&!isBad('xai',e.id)).map(e=>({m:e.id,created:e.created||(orInfo(['x-ai'],e.id)||{}).created||0}));
+    const rows=(j.data||[]).filter(e=>/^grok-\d/.test(e.id)&&cmpVer(e.id,'grok-4.7')>=0&&!NOT_CHAT.test(e.id)&&!/imagine|-\d{4}$/.test(e.id)&&!isBad('xai',e.id)).map(e=>({m:e.id,created:e.created||(orInfo(['x-ai'],e.id)||{}).created||0}));
     const main=rows.filter(r=>!/fast|mini/.test(r.m)).sort(newer).map(r=>r.m),fast=rows.filter(r=>/fast|mini/.test(r.m)).sort(newer).map(r=>r.m);
     const sel=[];if(fast[0])sel.push({m:fast[0],tag:'fast'});if(main[1])sel.push({m:main[1],tag:'hot'});if(main[0])sel.push({m:main[0],tag:'best'});
     if(!sel.some(x=>x.tag==='hot')&&!sel.some(x=>x.tag==='fast')&&main[0])sel.unshift({m:main[0],tag:'hot'});
@@ -2186,12 +2251,6 @@ const MODEL_FETCHERS={
 function sizeOf(id){const m=String(id).match(/(\d+(?:\.\d+)?)b\b/i);return m?parseFloat(m[1]):0;}
 function pickStt(){
   const out={};
-  if(RAW.openai){
-    const ids=(RAW.openai.data||[]).map(e=>({id:e.id,c:e.created||0})).filter(e=>!/preview|realtime|latest/.test(e.id));
-    const tx=ids.filter(e=>/transcribe(-\d+(\.\d+)?)?$/.test(e.id)&&!/mini|nano|live/.test(e.id)).sort((a,b)=>b.c-a.c||cmpVer(b.id.replace(/^gpt-\d+o?/,''),a.id.replace(/^gpt-\d+o?/,''))||a.id.length-b.id.length);
-    const dia=ids.filter(e=>/transcribe(-\d+(\.\d+)?)?-diarize$/.test(e.id)).sort((a,b)=>b.c-a.c||a.id.length-b.id.length);
-    if(tx[0])out['gpt-tx']=tx[0].id;if(dia[0])out['gpt4o-dia']=dia[0].id;
-  }
   if(RAW.gemini){
     const ids=(RAW.gemini.models||[]).map(e=>String(e.name||'').replace(/^models\//,'')).filter(id=>/^gemini-[\d.]+-transcribe/.test(id)&&!/exp|live/.test(id));
     const best=ids.sort((a,b)=>cmpVer(b,a)||(/preview/.test(a)?1:0)-(/preview/.test(b)?1:0)||a.length-b.length)[0];
@@ -2204,14 +2263,12 @@ function pickStt(){
   }
   return out;
 }
-const STT_BASE_LABEL={'gpt-tx':'GPT-Transcribe','gpt4o-dia':'GPT Transcribe 화자분리','or-asr':'OpenRouter ASR','gemini-tx':'Gemini Transcribe','gemini-tx-dia':'Gemini Transcribe 화자분리'};
+const STT_BASE_LABEL={'or-asr':'OpenRouter ASR','gemini-tx':'Gemini Transcribe','gemini-tx-dia':'Gemini Transcribe 화자분리'};
 function applyLiveStt(){
   const st=loadLive()?.stt||{};
-  if(st['gpt-tx']&&STT_CONFIG['gpt-tx'])STT_CONFIG['gpt-tx'].model=st['gpt-tx'];
-  if(st['gpt4o-dia']&&STT_CONFIG['gpt4o-dia'])STT_CONFIG['gpt4o-dia'].model=st['gpt4o-dia'];
   if(st['or-asr']&&STT_CONFIG['or-asr'])STT_CONFIG['or-asr'].model=st['or-asr'];
   if(st['gemini-tx'])STT_GEMINI_MODEL=st['gemini-tx'];
-  const cur={'gpt-tx':STT_CONFIG['gpt-tx']?.model,'gpt4o-dia':STT_CONFIG['gpt4o-dia']?.model,'or-asr':STT_CONFIG['or-asr']?.model,'gemini-tx':STT_GEMINI_MODEL,'gemini-tx-dia':STT_GEMINI_MODEL};
+  const cur={'or-asr':STT_CONFIG['or-asr']?.model,'gemini-tx':STT_GEMINI_MODEL,'gemini-tx-dia':STT_GEMINI_MODEL};
   Object.entries(cur).forEach(([k,v])=>{if(!v)return;const short=String(v).replace(/^.*\//,'');
     if(STT_CONFIG[k])STT_CONFIG[k].label=STT_BASE_LABEL[k]+' ('+short+')';
     document.querySelectorAll(`.stt-chip[data-eng="${k}"]`).forEach(c=>{if(!c.dataset.t0)c.dataset.t0=c.title||'';c.title=(c.dataset.t0?c.dataset.t0+' · ':'')+'모델: '+short;});
@@ -2219,6 +2276,7 @@ function applyLiveStt(){
   return cur;
 }
 async function refreshModels(manual){
+  if(manual&&VAULT.tok&&!vaultLive())await ensureKeys();   // 취소해도 공개 목록(OpenRouter)은 갱신됨
   const btn=document.getElementById('refreshModelsBtn'),info=document.getElementById('modelRefreshInfo');
   if(btn){btn.textContent='⏳ 갱신 중';btn.style.pointerEvents='none';}
   const prev=loadLive()||{providers:{}};const prevIds={};Object.entries(PROVIDERS).forEach(([pid,p])=>prevIds[pid]=p.models.map(m=>m.m));
@@ -2258,10 +2316,10 @@ function applyLiveModels(){
   Object.keys(PROVIDERS).forEach(pid=>{const r=live?.providers?.[pid];PROVIDERS[pid].models=(r&&r.ok&&r.models?.length)?r.models:JSON.parse(JSON.stringify(STATIC_PROVIDERS[pid].models));});
   if(live&&OR_CATALOG===null&&live.providers?.openrouter?.ok)OR_CATALOG=OR_CATALOG||{}; // 캐시 플래그
   if(!info)return;
-  if(!live){applyLiveStt();info.textContent='모델 목록: 내장(2026-11-18 기준) · 🔄 모델 갱신을 누르면 각 회사 최신 목록으로 바뀝니다';return;}
+  if(!live){applyLiveStt();info.textContent='모델 목록: 내장(2026-12-02 기준) · 🔄 모델 갱신을 누르면 각 회사 최신 목록으로 바뀝니다';return;}
   const d=new Date(live.ts),when=`${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   const okN=Object.values(live.providers||{}).filter(r=>r.ok).length;
-  const cur=applyLiveStt();const sttTxt=[cur['gpt-tx'],cur['gemini-tx'],cur['or-asr']].filter(Boolean).map(x=>String(x).replace(/^.*\//,'')).join(' · ');
+  const cur=applyLiveStt();const sttTxt=[cur['gemini-tx'],cur['or-asr']].filter(Boolean).map(x=>String(x).replace(/^.*\//,'')).join(' · ');
   info.textContent=`갱신 ${when} · ${okN}개 회사 최신 · STT ${sttTxt} · 접속할 때마다 자동`+(live.errors?.length?` · ⚠️ ${live.errors.join(' / ')}`:'');
   info.style.color=live.errors?.length?'#f59e0b':'var(--dim)';
 }
