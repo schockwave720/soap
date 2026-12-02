@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
-<title>비누제조기 Personal 사용 설명서 v3.7 | SOAP Maker</title>
+<title>비누제조기 Personal 사용 설명서 v3.8 | SOAP Maker</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap');
 :root{--bg:#080d1a;--surface:#0f1525;--surface2:#161d30;--border:#1e3050;--accent:#00b4d8;--green:#06d6a0;--text:#e2e8f0;--dim:#64748b;--guri:#0ea5e9;--warn:#f59e0b}
@@ -51,11 +51,12 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 
 <h1>🧼 <span>비누제조기</span> Personal 사용 설명서</h1>
-<p class="ver">v3.7 · 2026년 12월 2일 · 앱 버전 v51 Personal 기준 · 🌸 Nari 클라우드 + 🩺 의학용어 교정 + 🔊 SOAP 듣기</p>
+<p class="ver">v3.8 · 2026년 12월 2일 · 앱 버전 v52 Personal 기준 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
 
 <div class="toc">
   <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">📋 목차</div>
   <a href="#nari" style="color:#e879f9;font-weight:700">0. 🌸 Personal — Nari 실시간 자막</a>
+  <a href="#foreign" style="color:#fbbf24;font-weight:700">🌐 외국인 환자 · 🗣️ 환자에게 말하기 (v52)</a>
   <a href="#what">1. 비누제조기가 뭔가요?</a>
   <a href="#start">2. 시작하기 (처음 1회, 5분)</a>
   <a href="#flow">3. 진료실 흐름 — 입력에서 EMR까지</a>
@@ -69,6 +70,35 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
   <a href="#privacy">11. 개인정보 · 면책 · 반드시 지킬 것</a>
   <a href="#faq">12. 자주 묻는 질문</a>
   <a href="#log">13. 변경 이력</a>
+</div>
+
+<h2 id="foreign" style="border-color:#fbbf24">🌐 외국인 환자 · 🗣️ 환자에게 말하기 (v52)</h2>
+<div class="card">
+  <p><strong>① 🌐 환자 언어</strong> — ② 진료 입력 카드 맨 위에서 고릅니다: 한국어(기본) · 외국어(자동 감지) · 러시아어 · 중국어 · 영어 · 베트남어 · 몽골어 · 우즈베크어 · 일본어. 🆕 새 환자를 누르면 한국어로 돌아갑니다.</p>
+  <p>외국어를 고르면 이렇게 바뀝니다:</p>
+  <ul>
+    <li>기본 엔진 = <strong>💎 Gemini 3.8 Flash 전사</strong> — 의사의 한국어는 한국어로, 환자의 외국어는 <strong>번역하지 않고 원문 그대로</strong> 받아 적습니다 (녹음이 끝난 뒤 약 5~10초, 제한 180초).</li>
+    <li>🌸 Nari는 <strong>표준 모델 + 언어 자동</strong>, 한국어 용어 사전은 보내지 않습니다. 한국어로 설정하면 Nari가 외국어를 엉터리 한국어로 '번역'해 버렸기 때문입니다 (예: 허리 → 엉덩이).</li>
+    <li>💎 Gemini Transcribe는 숨깁니다 (섞인 대화에서 환자의 외국어 문장을 통째로 빠뜨림). 🌐 OpenRouter Qwen3-ASR은 그대로 쓸 수 있습니다.</li>
+    <li>SOAP은 지금처럼 한국어/영어로 씁니다. AI가 외국어를 이해해서 옮기고, 약 이름·용량·숫자·척추 레벨·좌우를 원문과 대조합니다.</li>
+  </ul>
+  <p style="font-size:12px"><strong>시험 결과</strong> (척추 외래 6개: 한국인 의사 + 러시아어/중국어 환자, 실제 화면에서 · 글자 오류율 CER):</p>
+  <table>
+    <tr><th>엔진</th><th>러시아어</th><th>중국어</th></tr>
+    <tr><td>v51 기본 (Nari Fast · 한국어 고정)</td><td>97% ❌ 번역·반복</td><td>39% ❌</td></tr>
+    <tr><td><strong>v52 💎 Gemini Flash 원문 전사 (기본)</strong></td><td><strong>3.8%</strong></td><td><strong>4.1%</strong></td></tr>
+    <tr><td>v52 🌐 OpenRouter Qwen3-ASR</td><td>1.0%</td><td>5.7%</td></tr>
+    <tr><td>v52 🌸 Nari 표준 · 언어 자동</td><td>14.8%</td><td>9.0%</td></tr>
+  </table>
+  <p style="margin-top:8px"><strong>② 🗣️ 환자에게 말하기</strong> — 결과 아래 카드를 펼치세요.</p>
+  <ol>
+    <li>치료 계획·검사 계획·주의사항을 <strong>한국어로 입력</strong>합니다. <strong>📋 SOAP Plan 가져오기</strong>를 누르면 P 단락이 들어오니, 환자에게 할 말로 다듬으세요.</li>
+    <li><strong>🌐 번역</strong> — 환자 언어로 쉽고 정확하게 옮깁니다. 약은 그 나라 이름 + (영문 성분명), 용량·숫자는 그대로 둡니다. 아래 <strong>↩ 역번역(한국어)</strong>으로 뜻이 맞는지 확인하세요. 원문의 숫자가 번역문에 없으면 ⚠️ 경고가 뜹니다.</li>
+    <li><strong>🔊 말하기</strong>로 원어민 목소리(Gemini TTS)가 읽어 줍니다 · ⏹ 멈춤 · 🔁 다시 · 속도(느리게~조금 빠르게) · 여성/남성 목소리 · 💾 음성 저장.</li>
+    <li><strong>⛶ 크게 보기</strong> — 번역문을 화면 가득 큰 글씨로 띄워 환자가 직접 읽게 합니다 (화면을 누르면 닫힘).</li>
+  </ol>
+  <p style="font-size:12px">시험: 치료 계획 3개 × 러시아어·중국어 — 약·용량·숫자·지시사항 70개 중 <strong>번역 70개 모두 정확</strong>. 음성을 다시 받아 적어 보니 66/70 일치 (나머지 4개는 받아 적기 쪽에서 약 이름 철자가 흔들린 것). 번역 + 음성까지 한 번에 약 11~13초.</p>
+  <p style="font-size:12px;color:var(--dim)">⚠️ AI 번역입니다. 수술 동의·위험 설명처럼 중요한 내용은 의료 통역사를 함께 쓰세요. 몽골어·우즈베크어는 음성 품질이 떨어질 수 있습니다 (글자 보여주기는 됨).</p>
 </div>
 
 <!-- 0 Personal -->
@@ -367,6 +397,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <h2 id="log">13. 변경 이력 (요약)</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>핵심</th></tr>
+  <tr style="background:rgba(251,191,36,.08)"><td><strong>v52 Personal</strong></td><td>12/2</td><td><strong>🌐 외국인 환자 모드</strong> (언어 선택 · Gemini Flash 원문 전사 기본 · Nari 표준+언어 자동 · Gemini Transcribe 숨김 · 러시아어 CER 97%→3.8%, 중국어 39%→4.1%) · <strong>반복 문장 제거</strong> (같은 말 3번 이상 반복 → 1번, 앱+클라우드 중계) · SOAP에 약·용량·숫자·레벨 원문 대조 지시 · <strong>🗣️ 환자에게 말하기</strong> (번역 + 역번역 확인 + 원어민 음성 + 큰 글씨) · Qwen3.8 Flash 빈 응답 수정</td></tr>
   <tr style="background:rgba(232,121,249,.06)"><td><strong>v51 Personal</strong></td><td>12/2</td><td><strong>음성인식 품질 복구·강화</strong> — 원인: Nari(Qwen3-ASR)가 침묵·잡음 구간에서 의학용어 사전을 되읽어 붙임 → 자동 제거 + 빈 구간 미전송(클라우드 중계 v51) · 마이크 원음(잡음제거·자동음량 끔) + 16kHz 정밀 변환 · 🩺 의학용어 교정(Gemini 3.8 Flash, 오류 절반 이하) · 💎 Gemini 3.8 Flash 전사 엔진 추가 · Gemini Transcribe 용어사전 제거 · 🔊 SOAP 듣기(Gemini TTS)</td></tr>
   <tr><td><strong>v50 Personal</strong></td><td>12/2</td><td><strong>🌸 Nari 클라우드 — PC 중계 없이 Nari 실시간 자막</strong> · Cloudflare 무료 Worker(soap-nari-relay)가 bridge.py 역할을 대신(Nari 키는 Worker 비밀값에만) · 중계 주소·토큰은 PIN 암호문(keys.enc.js)에 · GitHub 주소+토큰만 허용 · 연결 순서 클라우드 → PC 중계 → Gemini · 파일 전사도 클라우드(4배속) · 배지 “🌸 Nari 클라우드 연결됨”</td></tr>
   <tr><td><strong>v49 Personal</strong></td><td>12/2</td><td><strong>최신 모델 + 🔐 PIN 내장 키</strong> — Gemini 4 Neon·3.8 Flash 추가, Grok은 4.7 이상만, DeepSeek V4.1 Flash(1017)·Solar Mini 4.5 등 OpenRouter 추천 교체 · <strong>OpenAI API 완전 제거</strong>(GPT·GPT-Transcribe·Whisper·GPT Image) · Gemini·Grok·OpenRouter 키를 암호문으로 내장(keys.enc.js) — PIN을 입력하면 30분 동안만 메모리에서 쓰이고 그 뒤 다음 사용 때 다시 묻습니다. 직접 입력한 키가 있으면 그 키가 우선.</td></tr>
@@ -383,7 +414,7 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 </table>
 
 <div class="footer">
-  🧼 비누제조기 Personal v51 · 설명서 v3.7 · 2026-12-02<br>
+  🧼 비누제조기 Personal v52 · 설명서 v3.8 · 2026-12-02<br>
   <a href="https://github.com/schockwave720/soap" style="color:var(--accent)">github.com/schockwave720/soap</a> · <a href="./index.html" style="color:var(--accent)">← 비누제조기로 돌아가기</a>
 </div>
 
