@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 Personal v49 · Nari | SOAP Maker</title>
+<title>비누제조기 Personal v50 · Nari | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -227,18 +227,18 @@ textarea::placeholder{color:var(--dim)}
 .detail-opt.sel small{color:var(--green);opacity:.8}
 .ai-notice{font-size:10px;color:#fbbf24;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:6px;padding:6px 10px;text-align:center}
 </style>
-<script src="./keys.enc.js?v=49"></script>
-<script>if(!window.SOAP_VAULT&&location.hostname!=='schockwave720.github.io'){document.write('<script src="https://schockwave720.github.io/soap/keys.enc.js?v=49"><\/script>');}</script>
+<script src="./keys.enc.js?v=50"></script>
+<script>if(!window.SOAP_VAULT&&location.hostname!=='schockwave720.github.io'){document.write('<script src="https://schockwave720.github.io/soap/keys.enc.js?v=50"><\/script>');}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="hdr">
-  <h1>🧼 <span>비누제조기</span> Personal <span style="font-size:11px;color:var(--dim);font-weight:400">v49 · 🌸 Nari · 🔄 자동 갱신 · 🔐 PIN</span></h1>
-  <p class="sub">신경외과 개인용 · 🌸 Nari 실시간 자막 STT · <span id="bridgeBadge" class="nari-badge off">중계 확인 중…</span></p>
+  <h1>🧼 <span>비누제조기</span> Personal <span style="font-size:11px;color:var(--dim);font-weight:400">v50 · 🌸 Nari 클라우드 · 🔄 자동 갱신 · 🔐 PIN</span></h1>
+  <p class="sub">신경외과 개인용 · 🌸 Nari 실시간 자막 STT · <span id="bridgeBadge" class="nari-badge off">Nari 확인 중…</span></p>
   <div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
     <button id="newPatientBtn" class="btn-new" title="이전 환자의 입력·영상·결과를 지우고 다음 환자 준비 (API 키·프로필은 유지)">🆕 새 환자</button>
-    <a href="./guide.html?v=49" class="btn-link">📖 사용 설명서</a>
+    <a href="./guide.html?v=50" class="btn-link">📖 사용 설명서</a>
   </div>
 </div>
 
@@ -252,7 +252,7 @@ textarea::placeholder{color:var(--dim)}
     <div class="info-box">
       💡 <b>API 키</b>는 AI 회사가 발급하는 비밀번호입니다. <b>🔐 내장 키(Gemini · Grok · OpenRouter)</b>는 PIN을 넣으면 쓸 수 있고, 30분이 지나면 다음에 쓸 때 PIN을 다시 묻습니다. 아래 칸에 직접 붙여넣은 키가 있으면 그 키가 우선입니다(이 브라우저에만 저장).<br>
       <span style="color:var(--green)">✓ <b>Gemini 키 하나</b>면 SOAP 작성 + 음성인식 + 이미지 생성이 전부 됩니다. 처음이면 Gemini 하나로 시작하세요.</span><br>
-      <span style="color:var(--dim)">• 🌸 <b>Nari 키는 여기 넣지 않습니다</b> — 중계 프로그램(bridge.py)이 PC 안에서만 보관 · GitHub 주소에서도 중계가 켜져 있으면 자동 연결 · Gemini STT는 백업용 · 발급 방법은 📖 설명서 2장</span>
+      <span style="color:var(--dim)">• 🌸 <b>Nari 키는 여기 넣지 않습니다</b> — v50부터 <b>클라우드 중계</b>(Cloudflare)가 키를 보관하고, 🔐 PIN만 넣으면 PC 프로그램 없이 바로 연결 · 진료실 PC의 bridge.py도 그대로 동작(백업) · Gemini STT는 백업용 · 발급 방법은 📖 설명서 2장</span>
     </div>
     <div class="vault-bar" id="vaultBar"></div>
     <div class="api-wrap" id="apiWrap"></div>
@@ -441,7 +441,7 @@ textarea::placeholder{color:var(--dim)}
         <button class="btn-sm" id="reSttBtn" style="display:none;font-size:9px" onclick="reTranscribe()" title="방금 녹음(백업 파일)을 지금 고른 엔진으로 다시 인식">🔁 방금 녹음 다시 인식</button>
         <span id="recMimeInfo" style="display:none"></span>
       </div>
-      <div style="font-size:9px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.6">🎧 권장 마이크: <b>Jabra Speak2 55</b> 같은 360° 스피커폰을 의사·환자 사이 책상 위에 (일반 마이크는 의사 목소리만 잡힘)<br>녹음 전 환자에게 구두로 알리세요 · 자세한 세팅은 <a href="./guide.html?v=49#mic" style="color:var(--accent)">📖 설명서 9장</a></div>
+      <div style="font-size:9px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.6">🎧 권장 마이크: <b>Jabra Speak2 55</b> 같은 360° 스피커폰을 의사·환자 사이 책상 위에 (일반 마이크는 의사 목소리만 잡힘)<br>녹음 전 환자에게 구두로 알리세요 · 자세한 세팅은 <a href="./guide.html?v=50#mic" style="color:var(--accent)">📖 설명서 9장</a></div>
       <div class="stt-pipeline" id="sttPipe1">
         <div class="stt-step" id="stt1a"><div class="stt-dot"></div>음성인식 중...</div>
         <div class="stt-step" id="stt1b"><div class="stt-dot"></div>텍스트 변환 완료</div>
@@ -452,8 +452,8 @@ textarea::placeholder{color:var(--dim)}
       <div style="display:flex;align-items:center;gap:4px;justify-content:center;margin-bottom:6px;flex-wrap:wrap">
         <span style="font-size:10px;color:var(--dim)">🎤 음성파일 인식 엔진:</span>
         <select class="api-inp" id="sttEngine2" style="width:auto;font-size:10px;padding:4px 8px">
-          <option value="nari-fast" selected>🌸 Nari Qwen3-ASR Fast (PC 중계)</option>
-          <option value="nari">🌸 Nari Qwen3-ASR 표준 (PC 중계 · 반값)</option>
+          <option value="nari-fast" selected>🌸 Nari Qwen3-ASR Fast (클라우드/PC 중계)</option>
+          <option value="nari">🌸 Nari Qwen3-ASR 표준 (클라우드/PC 중계 · 반값)</option>
           <option value="gemini-tx">💎 Gemini Transcribe (의학용어 사전)</option>
           <option value="gemini-tx-dia">💎 Gemini Transcribe (화자분리)</option>
           <option value="or-asr">🌐 OpenRouter Qwen3-ASR</option>
@@ -920,9 +920,10 @@ async function refreshRecStatus(user){
   const eng=document.getElementById('sttEngine')?.value||'nari-fast';
   const need=STT_NEEDS[eng]||'gemini';
   if(need==='nari'){
-    setRecStatus('wait','🌸 Nari 중계 확인 중…');
-    try{await ensureNariBridge({user:user===true});setRecStatus('ok','🌸 Nari 중계 연결됨 — 녹음하면 실시간 자막이 뜹니다');}
+    setRecStatus('wait','🌸 Nari 확인 중…');
+    try{await ensureNariBridge({user:user===true});setRecStatus('ok','🌸 Nari '+(NARI.cloud?'클라우드':'중계')+' 연결됨 — 녹음하면 실시간 자막이 뜹니다');}
     catch(e){
+      if(e.code==='NEED_PIN'){setBridgeBadge(false,'🌸 Nari 클라우드 · 🔐 PIN 후 연결');setRecStatus('ok',e.message);return;}
       NARI.ok=false;setBridgeBadge(false,e.code==='NEED_CLICK'?'🔌 PC 중계 — 눌러서 연결':'중계 없음 — 켜고 나서 클릭');
       const fb=sttFallbackEngine();
       if(fb)setRecStatus('ok','중계 없음 → 녹음하면 '+STT_CONFIG[fb].label+'로 대신 인식 · 🌸 Nari는 중계 켜고 여기 클릭');
@@ -1652,7 +1653,7 @@ function updateRecTimer(){
 
 // STT 엔진 → 필요한 키
 function sttKeyFor(eng){ return eng.startsWith('nari')?'nari':eng.startsWith('gemini')?'gemini':eng.startsWith('or-')?'openrouter':'gemini'; }
-const STT_KEY_LABEL={nari:'Nari 중계',gemini:'Gemini',openrouter:'OpenRouter'};
+const STT_KEY_LABEL={nari:'Nari 클라우드/중계',gemini:'Gemini',openrouter:'OpenRouter'};
 
 async function toggleRecord(){if(isRecording)stopRecording();else startRecording();}
 async function startRecording(){
@@ -1928,12 +1929,35 @@ async function convertToWav(blob){
 // ===== 🌸 Nari 중계 (Personal v45 → v48.1: GitHub 주소에서도 PC 중계에 직접 연결) =====
 // 두 가지로 열 수 있음 ① http://127.0.0.1:8765 (중계가 서빙 + 토큰 meta 주입)  ② https://schockwave720.github.io/soap/ (중계에 /api/nari/pair 로 토큰 받기)
 const NARI_BRIDGE='http://127.0.0.1:8765';
-const NARI={token:null,wsPort:8766,status:null,ok:false,base:'',paired:false,lastTry:0,lastErr:''};
+const NARI={token:null,wsPort:8766,status:null,ok:false,base:'',paired:false,lastTry:0,lastErr:'',cloud:false};
+// v50: ☁️ 클라우드 중계 (Cloudflare Worker) — 주소·토큰은 keys.enc.js 금고 안(PIN). 우선순위: 클라우드 > PC 중계 > Gemini 대신 인식
+// (중계가 연 화면 127.0.0.1:8765 에서는 PIN 없이 되는 PC 중계를 먼저, 실패하면 클라우드)
+function nariCloudAvail(){return vaultHas('nari_relay')&&vaultHas('nari_relay_token');}
+async function nariCloud(opts){
+  opts=opts||{};
+  if(!vaultLive()){
+    if(!opts.user)throw Object.assign(new Error('🌸 Nari 클라우드 준비 — 녹음을 누르면 PIN 확인 후 연결'),{code:'NEED_PIN'});
+    if(!(await ensureKeys()))throw Object.assign(new Error('PIN 입력 취소 — 클라우드 중계를 쓰지 않음'),{code:'PIN_CANCEL'});
+  }
+  const base=String(getKey('nari_relay')||'').replace(/\/+$/,''),tok=getKey('nari_relay_token');
+  if(!/^https:\/\//.test(base)||!tok)throw new Error('클라우드 중계 정보가 없습니다');
+  let r;try{r=await fetchWithTimeout(base+'/api/status',{cache:'no-store',headers:{'X-Bridge-Token':tok}},8000,null,0);}
+  catch(e){throw new Error('Nari 클라우드 중계에 연결하지 못했습니다 — 인터넷 확인');}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!String(d.service||'').startsWith('soap-nari-cloud'))throw new Error(r.status===403?'클라우드 중계가 이 주소를 허용하지 않습니다':r.status===401?'클라우드 중계 토큰 불일치':'클라우드 중계 응답 오류 ('+r.status+')');
+  if(!d.key_configured)throw new Error('클라우드 중계에 Nari 키가 없습니다');
+  NARI.cloud=true;NARI.base=base;NARI.token=tok;NARI.status=d;NARI.ok=true;setBridgeBadge(true);return d;
+}
+function nariWsUrl(){return NARI.cloud?NARI.base.replace(/^http/,'ws')+'/ws/live?token='+encodeURIComponent(NARI.token):'ws://127.0.0.1:'+NARI.wsPort+'/ws/live?token='+encodeURIComponent(NARI.token);}
+function pcmB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function nariAppendMsg(u8){return '{"type":"input_audio_buffer.append","audio":"'+pcmB64(u8)+'"}';}
+const NARI_CHUNK=3200; // Nari 실시간: append 1회 최대 3200바이트(100ms) — 넘으면 AUDIO_CHUNK_TOO_LARGE
+function nariSendPcm(ws,u8){for(let i=0;i<u8.length&&ws.readyState===1;i+=NARI_CHUNK){let c=u8.subarray(i,i+NARI_CHUNK);if(c.length&1)c=c.subarray(0,c.length-1);if(c.length)ws.send(nariAppendMsg(c));}} // 클라우드: 브라우저에서 base64 → Worker는 그대로 전달 (무료 플랜 CPU 절약)
 let live=null,lastRec=null,liveDoneTimer=null;
 function nariHere(){return location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8765';}
 function nariMeta(){const t=document.querySelector('meta[name="nari-bridge-token"]')?.content||null;if(!t)return false;NARI.token=t;NARI.base='';NARI.wsPort=parseInt(document.querySelector('meta[name="nari-bridge-ws"]')?.content||'8766');return true;}
 function nariUrl(p){return (NARI.base||'')+p;}
-function nariFetchOpts(o){o=o||{};if(NARI.base)o.targetAddressSpace='loopback';return o;} // Chrome 로컬 네트워크 접근(LNA): GitHub(https) → 127.0.0.1 임을 미리 알림
+function nariFetchOpts(o){o=o||{};if(NARI.base&&!NARI.cloud)o.targetAddressSpace='loopback';return o;} // Chrome 로컬 네트워크 접근(LNA): GitHub(https) → 127.0.0.1 임을 미리 알림
 async function nariLoopbackPerm(){ // 'granted' | 'prompt' | 'denied' | 'unknown'
   try{const r=await navigator.permissions.query({name:'loopback-network'});return r.state;}catch(e){return 'unknown';}
 }
@@ -1955,6 +1979,11 @@ function ensureNariBridge(opts){
 }
 async function _ensureNariBridge(opts){
   opts=opts||{};
+  if(nariCloudAvail()&&!nariHere()){
+    try{return await nariCloud(opts);}
+    catch(e){NARI.cloud=false;NARI.ok=false;NARI.lastErr=e.message;if(e.code==='NEED_PIN')throw e;/* 사용자 동작: PC 중계로 이어서 시도 */}
+  }
+  NARI.cloud=false;
   if(nariHere()&&nariMeta()){/* ① 중계가 연 화면 */}
   else{
     const perm=await nariLoopbackPerm();
@@ -1964,7 +1993,7 @@ async function _ensureNariBridge(opts){
     catch(e){if(perm==='denied')throw Object.assign(new Error('PC 중계가 꺼져 있거나 Chrome “로컬 네트워크/루프백” 권한이 차단됨 — 중계 실행 확인 · 주소창 왼쪽 아이콘 → 사이트 설정에서 허용'),{code:'DENIED'});throw e;}
   }
   let r;try{r=await fetchWithTimeout(nariUrl('/api/status'),nariFetchOpts({cache:'no-store'}),5000,null,0);}
-  catch(e){NARI.ok=false;NARI.paired=false;throw new Error('PC 중계에 연결되지 않습니다 — 검은 실행창이 살아 있는지 확인');}
+  catch(e){NARI.ok=false;NARI.paired=false;if(nariHere()&&nariCloudAvail())return nariCloud(opts);throw new Error('PC 중계에 연결되지 않습니다 — 검은 실행창이 살아 있는지 확인');}
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!String(d.service||'').startsWith('soap-nari-personal'))throw new Error('중계 프로그램 버전이 다릅니다 — v48.1 bridge.py 인지 확인');
   if(!d.key_configured)throw new Error('중계 실행창에 Nari 키를 넣어주세요');
@@ -1977,12 +2006,12 @@ async function resolveSttEngine(eng){
   try{await ensureNariBridge({user:true});return eng;}
   catch(e){const fb=sttFallbackEngine();if(fb){NARI.lastErr=e.message;setBridgeBadge(false,'중계 없음 → '+STT_CONFIG[fb].label+' 대신 사용');showToast('🌸 중계 없음 → '+STT_CONFIG[fb].label+'로 대신 인식');return fb;}throw e;}
 }
-function setBridgeBadge(ok,msg){const b=document.getElementById('bridgeBadge');if(!b)return;b.className='nari-badge '+(ok?'on':'off');b.textContent=ok?'🌸 Nari 중계 연결됨'+(NARI.base?' (GitHub 화면)':''):(msg||'중계 없음 — GitHub Pages 모드');}
+function setBridgeBadge(ok,msg){const b=document.getElementById('bridgeBadge');if(!b)return;b.className='nari-badge '+(ok?'on':'off');b.textContent=ok?(NARI.cloud?'🌸 Nari 클라우드 연결됨':'🌸 Nari 중계 연결됨'+(NARI.base?' (GitHub 화면)':'')):(msg||'중계 없음 — GitHub Pages 모드');}
 async function initNari(){
   const b=document.getElementById('bridgeBadge');if(b)b.addEventListener('click',()=>{NARI.paired=false;refreshRecStatus(true);});
   document.getElementById('recStatus')?.addEventListener('click',()=>refreshRecStatus(true));
   try{await ensureNariBridge();}
-  catch(e){NARI.ok=false;setBridgeBadge(false,e.code==='NEED_CLICK'?'🔌 PC 중계 — 눌러서 연결':nariHere()?'중계 연결 안 됨 — 클릭해서 재확인':'중계 없음 — 켜고 나서 클릭');}
+  catch(e){NARI.ok=false;setBridgeBadge(false,e.code==='NEED_PIN'?'🌸 Nari 클라우드 · 🔐 PIN 후 연결':e.code==='NEED_CLICK'?'🔌 PC 중계 — 눌러서 연결':nariHere()?'중계 연결 안 됨 — 클릭해서 재확인':'중계 없음 — 켜고 나서 클릭');}
 }
 function nariHdr(extra){return Object.assign({'X-Bridge-Token':NARI.token||''},extra||{});}
 
@@ -1992,6 +2021,7 @@ async function runNariBridge(blob,model){
   let wav;try{wav=await convertToWav(blob);}catch(e){throw new Error('브라우저가 이 오디오를 변환하지 못했습니다 — WAV·MP3·M4A로 다시 시도');}
   if(wav.size>30*60*32000+44)throw new Error('Nari 파일 전사는 최대 30분');
   const prompt=getSttVocab().join(', ');
+  if(NARI.cloud)return runNariCloudFile(wav,model,prompt);
   let r;try{r=await fetchWithTimeout(nariUrl('/api/nari/transcribe?model='+encodeURIComponent(model)+'&prompt='+encodeURIComponent(prompt)),nariFetchOpts({method:'POST',headers:nariHdr({'Content-Type':'audio/wav'}),body:wav}),20*60*1000,null,0);}
   catch(e){throw new Error('Nari 연결이 끊겼거나 시간이 초과됐습니다 — 중계 창 확인');}
   const d=await r.json().catch(()=>({}));
@@ -2000,6 +2030,29 @@ async function runNariBridge(blob,model){
     throw new Error(nariErrMsg(d.error,d.message)+(d.partial_text?' · 완료된 일부만 보존됨':''));
   }
   return d.text||'';
+}
+// v50: 클라우드 파일 전사 — 16k WAV 의 PCM 을 실시간 소켓으로 4배속 전송(0.5초 조각 · 125ms 간격) → done 텍스트
+function wavPcm(buf){const dv=new DataView(buf);let p=12;while(p+8<=buf.byteLength){const id=String.fromCharCode(dv.getUint8(p),dv.getUint8(p+1),dv.getUint8(p+2),dv.getUint8(p+3)),sz=dv.getUint32(p+4,true);if(id==='data')return new Uint8Array(buf,p+8,Math.min(sz,buf.byteLength-p-8));p+=8+sz+(sz&1);}throw new Error('WAV 구조 오류');}
+async function runNariCloudFile(wav,model,prompt){
+  const pcm=wavPcm(await wav.arrayBuffer());const sec=pcm.length/32000;
+  if(pcm.length<3200)throw new Error('녹음이 너무 짧습니다');
+  const ws=new WebSocket(nariWsUrl());const finals=[];
+  return await new Promise((resolve,reject)=>{
+    let settled=false;const end=(f,v)=>{if(settled)return;settled=true;clearTimeout(to);try{ws.close();}catch(e){}f(v);};
+    const to=setTimeout(()=>{const t=finals.join('\n').trim();if(t){document.getElementById('inputTxt').value=t;}end(reject,new Error('Nari 응답 시간 초과'+(t?' · 완료된 일부만 보존됨':'')));},Math.max(90,sec*0.4+90)*1000);
+    ws.onopen=()=>ws.send(JSON.stringify({type:'start',model,prompt,silence_ms:700}));
+    ws.onerror=()=>end(reject,new Error('클라우드 중계 소켓 연결 실패'));
+    ws.onclose=()=>{const t=finals.join('\n').trim();if(t)end(resolve,t);else end(reject,new Error('클라우드 중계 소켓이 닫혔습니다'));};
+    ws.onmessage=async e=>{let m={};try{m=JSON.parse(e.data);}catch(x){return;}
+      if(m.type==='ready'){
+        const step=16000;
+        for(let i=0;i<pcm.length&&ws.readyState===1;i+=step){let c=pcm.subarray(i,i+step);if(c.length&1)c=c.subarray(0,c.length-1);nariSendPcm(ws,c);await new Promise(r=>setTimeout(r,125));}
+        if(ws.readyState===1)ws.send(JSON.stringify({type:'stop'}));
+      }else if(m.type==='final'){if(m.text)finals.push(m.text);}
+      else if(m.type==='error'){const t=finals.join('\n').trim();if(t)document.getElementById('inputTxt').value=t;end(reject,new Error(nariErrMsg(m.code,m.message)+(t?' · 완료된 일부만 보존됨':'')));}
+      else if(m.type==='done'){end(resolve,(m.text||finals.join('\n')).trim());}
+    };
+  });
 }
 function nariErrMsg(code,msg){
   const m={INVALID_API_KEY:'Nari 키 인증 실패 — 중계 창의 키 확인',INSUFFICIENT_CREDITS:'Nari 크레딧 부족 — app.narilabs.com 에서 충전',FORBIDDEN:'Nari 계정 권한 확인',RATE_LIMITED:'Nari 호출 한도 초과 — 잠시 후',LOCAL_TIMEOUT:'Nari 응답 시간 초과',CONNECTION_CLOSED:'Nari 연결 끊김',CONNECT_FAILED:'Nari 서버 연결 실패 — 인터넷 확인',INVALID_WAV:'오디오 형식 오류',UNAUTHORIZED:'중계 토큰 불일치 — 새로고침',NO_SESSION:'Nari 세션 시작 실패'};
@@ -2014,7 +2067,7 @@ async function reTranscribe(){
   await runWhisper(lastRec.blob,lastRec.name,'sttPipe1','stt1a','stt1b',eng,false);
 }
 
-// ── 실시간: 마이크 PCM16 16k → ws://127.0.0.1:8766 → Nari → 자막 ──
+// ── 실시간: 마이크 PCM16 16k → (클라우드 wss 또는 ws://127.0.0.1:8766) → Nari → 자막 ──
 function floatToPCM16(f32,inRate){
   const ratio=inRate/16000;if(Math.abs(ratio-1)<1e-6){const o=new Int16Array(f32.length);for(let i=0;i<f32.length;i++){const s=Math.max(-1,Math.min(1,f32[i]));o[i]=s<0?s*32768:s*32767;}return o;}
   const n=Math.floor(f32.length/ratio),o=new Int16Array(n);
@@ -2036,13 +2089,13 @@ async function startLiveNari(model){
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
   catch(e){showToast('⚠️ 마이크 접근 실패 — 주소창의 마이크 권한을 허용하세요');return;}
-  const ws=new WebSocket('ws://127.0.0.1:'+NARI.wsPort+'/ws/live?token='+encodeURIComponent(NARI.token));ws.binaryType='arraybuffer';
+  const ws=new WebSocket(nariWsUrl());ws.binaryType='arraybuffer';
   live={ws,stream,model,finals:[],partial:'',ready:false,stopping:false,ctx:null,node:null,rec:null,chunks:[]};
   try{
     await new Promise((res,rej)=>{
       const to=setTimeout(()=>rej(new Error('Nari 세션 시작 시간 초과')),20000);
       ws.onopen=()=>ws.send(JSON.stringify({type:'start',model,prompt:getSttVocab().join(', '),silence_ms:700}));
-      ws.onerror=()=>{clearTimeout(to);rej(new Error('실시간 소켓 연결 실패 — 중계 창 확인'));};
+      ws.onerror=()=>{clearTimeout(to);rej(new Error(NARI.cloud?'실시간 소켓 연결 실패 — 클라우드 중계 확인':'실시간 소켓 연결 실패 — 중계 창 확인'));};
       ws.onclose=()=>{clearTimeout(to);rej(new Error('실시간 소켓이 닫혔습니다'));};
       ws.onmessage=e=>{let m={};try{m=JSON.parse(e.data);}catch(x){}if(m.type==='ready'){clearTimeout(to);res();}else if(m.type==='error'){clearTimeout(to);rej(new Error(nariErrMsg(m.code,m.message)));}};
     });
@@ -2054,7 +2107,11 @@ async function startLiveNari(model){
   // 오디오 캡처
   const ctx=new (window.AudioContext||window.webkitAudioContext)();live.ctx=ctx;
   const src=ctx.createMediaStreamSource(stream);const rate=ctx.sampleRate;
-  const push=f32=>{if(ws.readyState===1&&!live.stopping){const p=floatToPCM16(f32,rate);ws.send(p.buffer);}};
+  // 클라우드: 100ms(1600샘플=3200바이트)씩 모아 base64 텍스트로 · PC 중계: 지금처럼 바이너리
+  const acc=[];let accN=0;const cloud=NARI.cloud;
+  const flush=()=>{if(!accN||ws.readyState!==1)return;const o=new Int16Array(accN);let k=0;for(const a of acc){o.set(a,k);k+=a.length;}acc.length=0;accN=0;nariSendPcm(ws,new Uint8Array(o.buffer));};
+  live.flush=cloud?flush:null;
+  const push=f32=>{if(ws.readyState===1&&!live.stopping){const p=floatToPCM16(f32,rate);if(!cloud){ws.send(p.buffer);return;}acc.push(p);accN+=p.length;if(accN>=1600)flush();}};
   let node=null;
   try{
     const code="class P extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(!c)return true;this.b.push(new Float32Array(c));this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let k=0;for(const a of this.b){o.set(a,k);k+=a.length}this.port.postMessage(o.buffer,[o.buffer]);this.b=[];this.n=0}return true}}registerProcessor('pcm-tap',P)";
@@ -2083,6 +2140,7 @@ function handleLiveMsg(m){
 }
 function stopLiveNari(){
   if(!live||live.stopping)return;
+  try{live.flush&&live.flush();}catch(e){}
   live.stopping=true;isRecording=false;clearInterval(recInterval);
   document.getElementById('recBtn').classList.remove('recording');document.getElementById('recBtn').classList.add('processing');
   document.getElementById('recLabel').textContent='마지막 문장 마무리 중…';document.getElementById('recTimer').classList.remove('show');recFlow(2);
