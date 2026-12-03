@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 Personal v53 · 실시간 통역 | SOAP Maker</title>
+<title>비누제조기 Personal v54 · 대화 통역 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -204,6 +204,23 @@ textarea::placeholder{color:var(--dim)}
 #rtFullTxt{white-space:pre-wrap;flex:1;word-break:keep-all}
 #rtFullSub{font-size:16px;color:#666;white-space:pre-wrap;margin-top:12px}
 #rtFull .rt-ptt{flex:none;min-height:70px;margin-top:14px;background:#fef3c7;color:#111;border-color:#f59e0b}
+/* v54 💬 자연 대화 통역 */
+.cv-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;margin-bottom:6px}
+.cv-main{width:100%;min-height:64px;border-radius:14px;border:2px solid #22c55e;background:rgba(34,197,94,.12);color:var(--text);font-size:18px;font-weight:700;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.cv-main.on{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.cv-main.talk{box-shadow:0 0 0 4px rgba(239,68,68,.35)}
+.cv-main small{display:block;font-size:10.5px;font-weight:400;color:var(--dim);margin-top:2px}
+.cv-b .main{font-size:20px}
+.cv-b.doc .ko{font-size:12px;color:var(--dim);margin-bottom:3px;white-space:pre-wrap}
+.cv-b.pat .main{color:#fde68a}
+.cv-b.plan{align-self:stretch;max-width:100%;border-left:4px solid #a78bfa}
+.cv-b .lit{font-size:11.5px;color:var(--dim);margin-top:4px;white-space:pre-wrap;display:none}
+.cv-showlit .cv-b .lit{display:block}
+.cv-b .cut{font-size:10px;color:#f87171;margin-top:3px}
+.cv-b .acts{margin-top:4px}
+.cv-b .acts button{font-size:10px;padding:2px 6px}
+.cv-plan{border:1px dashed var(--border);border-radius:10px;padding:8px;margin-top:8px}
+.cv-plan textarea{width:100%;min-height:60px}
 .rec-btn{width:100px;height:100px;border-radius:50%;border:3px solid var(--accent);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 0 20px rgba(0,180,216,.15)}
 .rec-btn:hover{border-color:#fff;box-shadow:0 0 28px rgba(0,180,216,.35)}
 .rec-btn.recording{border-color:#ef4444;box-shadow:0 0 32px rgba(239,68,68,.4);animation:recPulse 1.5s ease-in-out infinite}
@@ -273,7 +290,7 @@ textarea::placeholder{color:var(--dim)}
 <body>
 <div class="wrap">
 <div class="hdr">
-  <h1>🧼 <span>비누제조기</span> Personal <span style="font-size:11px;color:var(--dim);font-weight:400">v53 · 🎙️ 실시간 통역 · 🌐 외국인 환자 · 🗣️ 환자에게 말하기 · 🌸 Nari · 🔐 PIN</span></h1>
+  <h1>🧼 <span>비누제조기</span> Personal <span style="font-size:11px;color:var(--dim);font-weight:400">v54 · 💬 대화 통역 · 🌐 외국인 환자 · 🗣️ 환자에게 말하기 · 🌸 Nari · 🔐 PIN</span></h1>
   <p class="sub">신경외과 개인용 · 🌸 Nari 실시간 자막 STT · <span id="bridgeBadge" class="nari-badge off">Nari 확인 중…</span></p>
   <div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
     <button id="newPatientBtn" class="btn-new" title="이전 환자의 입력·영상·결과를 지우고 다음 환자 준비 (API 키·프로필은 유지)">🆕 새 환자</button>
@@ -554,62 +571,39 @@ textarea::placeholder{color:var(--dim)}
       <span style="font-size:10px">체크한 AI가 동시에 SOAP을 씁니다. 마음에 드는 결과를 단락별로 복사하세요.<br>AI 결과는 초안입니다 — 검토·수정 후 EMR에 입력하세요.</span>
     </div>
   </div>
-  <!-- v53 🎙️ 실시간 통역 -->
-  <details class="card" id="rtCard" open style="margin-top:10px">
-    <summary class="card-hdr" style="cursor:pointer"><span class="card-title">🎙️ 실시간 통역 — 의사 ↔ 외국인 환자</span><span style="font-size:10px;color:var(--dim)" id="rtSum">💲 0원</span></summary>
+  <!-- v54 💬 자연 대화 통역 -->
+  <details class="card" id="cvCard" open style="margin-top:10px">
+    <summary class="card-hdr" style="cursor:pointer"><span class="card-title">💬 대화 통역 — 의사 ↔ 외국인 환자 (자연 대화)</span><span style="font-size:10px;color:var(--dim)" id="cvSum">💲 0원</span></summary>
     <div class="card-body">
-      <div class="say-row">환자 언어 <select class="api-inp" id="rtLang"></select>
-        방식 <select class="api-inp" id="rtPreset"></select>
-        <span id="rtAdvTog" style="cursor:pointer;color:var(--accent)">⚙️ 세부</span></div>
-      <div class="say-row" id="rtAdv" style="display:none">
-        자막 모델 <select class="api-inp" id="rtTm"><option value="lite">Gemini 3.5 Flash-Lite (가장 쌈·빠름)</option><option value="flash">Gemini 3.8 Flash</option></select>
-        번역 목소리 <select class="api-inp" id="rtVoice"><option value="">자동(말한 사람 목소리 복제)</option><option value="Sulafat">여성 Sulafat</option><option value="Charon">남성 Charon</option></select>
-        유휴 시 연결 종료 <select class="api-inp" id="rtIdle"><option value="30">30초</option><option value="90" selected>90초</option><option value="300">5분</option></select></div>
-      <div class="rt-btns">
-        <button class="rt-ptt doc" id="rtDocBtn">🩺 의사 말하기<small>한국어 → 환자 언어 · 누르고 있는 동안</small></button>
-        <button class="rt-ptt pat" id="rtPatBtn">🧑 환자 말하기<small>환자 언어 → 한국어 · 누르고 있는 동안</small></button>
-      </div>
-      <div class="rt-lvl" id="rtLvl"></div>
-      <div class="rt-status" id="rtStatus">버튼을 누르고 말하세요. 짧게 탭하면 계속 듣다가 다시 탭하면 끝납니다.</div>
-      <div class="rt-log" id="rtLog"></div>
+      <div class="cv-top">환자 언어 <select class="api-inp" id="cvLang"></select>
+        방식 <select class="api-inp" id="cvPreset"><option value="live">🎙 실시간 음성 (Gemini Live 1세션 · 추천)</option><option value="text">🪙 자막만 (가장 쌈 · 브라우저 음성)</option></select>
+        듣기 <select class="api-inp" id="cvMode"><option value="hands">🖐 자동 (말하면 알아서)</option><option value="ptt">👆 누르고 말하기</option></select>
+        <span id="cvAdvTog" style="cursor:pointer;color:var(--accent)">⚙️</span></div>
+      <div class="cv-top" id="cvAdv" style="display:none">
+        목소리 <select class="api-inp" id="cvVoice"><option value="">기본</option><option value="Sulafat">여성 Sulafat</option><option value="Charon">남성 Charon</option></select>
+        말 끝 인식 <select class="api-inp" id="cvHang"><option value="600">0.6초(빠름)</option><option value="800" selected>0.8초</option><option value="1200">1.2초(천천히 말할 때)</option></select>
+        유휴 시 연결 종료 <select class="api-inp" id="cvIdle"><option value="60">1분</option><option value="180" selected>3분</option><option value="600">10분</option></select>
+        <label><input type="checkbox" id="cvLitTog"> 환자 직역·원문 보기</label></div>
+      <button class="cv-main" id="cvBtn">▶ 대화 시작<small>의사는 한국어, 환자는 모국어로 그냥 말하세요 — 누가 말하는지는 언어로 자동 구분</small></button>
+      <div class="rt-lvl" id="cvLvl"></div>
+      <div class="rt-status" id="cvStatus">▶ 대화 시작을 누르면 마이크가 켜집니다. 말이 끝나면 바로 통역됩니다. 통역 중에 말을 끊으면 멈추고 새 말을 전달합니다.</div>
+      <div class="rt-log" id="cvLog"></div>
+      <details class="cv-plan" id="cvPlanBox"><summary style="cursor:pointer;font-size:11.5px">📋 치료 계획 설명 — 말하거나 붙여넣기 → 환자 언어로 음성 + 큰 자막</summary>
+        <textarea id="cvPlan" rows="3" placeholder="예) 내일 오전 허리 MRI. 프레가발린 75mg 하루 두 번 2주. 2주 뒤 재진. 다리 힘이 빠지거나 소변이 어려우면 바로 오세요."></textarea>
+        <div class="say-btns"><button class="btn-sm" onclick="cvPlanFromSoap()">📋 SOAP P 가져오기</button><button class="btn-sm" onclick="cvPlanSay()">🗣 환자에게 설명</button>
+        <span style="font-size:9.5px;color:var(--dim)">쓴 내용만 그대로 쉬운 말로 옮깁니다 — 내용 추가·변경 없음</span></div></details>
       <div class="say-btns">
-        <button class="btn-sm" onclick="rtFullOpen()">⛶ 환자 화면(크게)</button>
-        <button class="btn-sm" onclick="rtToSoap(false)">📝 SOAP 입력창에 넣기</button>
-        <button class="btn-sm" onclick="rtToSoap(true)">🧼 넣고 SOAP 변환</button>
-        <button class="btn-sm" onclick="rtCloseAll('수동')">⏹ 연결 닫기</button>
-        <button class="btn-sm" onclick="rtClearLog()">🗑 대화 지우기</button>
-        <label style="font-size:10.5px"><input type="checkbox" id="rtInclSrc"> 환자 원문도 포함</label>
+        <button class="btn-sm" onclick="cvFullOpen()">⛶ 환자 화면(크게)</button>
+        <button class="btn-sm" onclick="cvToSoap(false)">📝 SOAP 입력창에 넣기</button>
+        <button class="btn-sm" onclick="cvToSoap(true)">🧼 넣고 SOAP 변환</button>
+        <button class="btn-sm" onclick="cvClear()">🗑 대화 지우기</button>
+        <label style="font-size:10.5px"><input type="checkbox" id="cvInclLit" checked> SOAP에 환자 직역도 포함</label>
       </div>
-      <div class="rt-warn">⚠️ AI 통역은 틀릴 수 있어요. 의료통역사를 대신하지 않습니다 — 약 이름·용량·숫자·알레르기는 반드시 눈으로 다시 확인하세요. 기록 보조용이며 AI가 진단·치료방침을 정하지 않습니다.<br>
-      🔑 Gemini 키는 이 브라우저에만 저장됩니다. 말한 소리는 Google(Gemini API)로 직접 전송되고, 대화 기록은 화면 메모리에만 있다가 🆕 새 환자 또는 🗑에서 지워집니다. 시연할 땐 가상 문장만 쓰세요(실제 환자 정보 금지).</div>
+      <div class="rt-warn">⚠️ 통역·용어 정리는 AI가 하며 틀릴 수 있어요. 의료통역사를 대신하지 않습니다. 의사 말은 <b>말투만</b> 다듬고 뜻은 그대로 옮기며, 환자 말은 <b>들은 내용만</b> 의학용어로 정리합니다 — AI가 진단·처방·조언을 만들지 않습니다. 약 이름·용량·숫자는 반드시 다시 확인하세요. 기록 보조용입니다.<br>
+      🔑 Gemini 키는 이 브라우저에만 저장됩니다. 소리는 Google(Gemini API)로 직접 전송되고, 대화는 화면 메모리에만 있다가 🆕 새 환자 또는 🗑에서 지워집니다. 시연할 땐 가상 문장만 쓰세요.</div>
     </div>
   </details>
-  <div id="rtFull"><span class="x" onclick="rtFullClose()">✕ 닫기</span><div id="rtFullTxt"></div><div id="rtFullSub"></div><button class="rt-ptt pat" id="rtFullPatBtn">🧑 Speak · 말하기<small>hold · 누르고 있기</small></button></div>
-  <!-- v52 🗣️ 환자에게 말하기 -->
-  <details class="card" id="sayCard" style="margin-top:10px">
-    <summary class="card-hdr" style="cursor:pointer"><span class="card-title">🗣️ 환자에게 말하기 — 번역 + 음성</span><span style="font-size:9px;color:var(--dim)">외국인 환자용</span></summary>
-    <div class="card-body">
-      <div class="say-row">언어 <select class="api-inp" id="sayLang"></select>
-        목소리 <select class="api-inp" id="sayVoice"><option value="f">여성</option><option value="m">남성</option></select>
-        속도 <select class="api-inp" id="sayRate"><option value="0.8">느리게</option><option value="0.9">조금 느리게</option><option value="1" selected>보통</option><option value="1.15">조금 빠르게</option></select>
-      </div>
-      <textarea id="sayKo" rows="4" placeholder="환자에게 전할 치료 계획 · 검사 계획 · 주의사항을 한국어로 입력하세요 (예: 내일 MRI를 찍습니다. 프레가발린 75mg을 하루 두 번 드세요.)"></textarea>
-      <div class="say-btns">
-        <button class="btn-sm" onclick="sayFromPlan()" title="SOAP 결과의 P(Plan) 단락을 가져옴">📋 SOAP Plan 가져오기</button>
-        <button class="btn-sm" id="sayTrBtn" onclick="sayTranslate()">🌐 번역</button>
-        <button class="btn-sm" id="sayPlayBtn" onclick="sayPlay()">🔊 말하기</button>
-        <button class="btn-sm" onclick="sayStop()">⏹ 멈춤</button>
-        <button class="btn-sm" onclick="sayReplay()">🔁 다시</button>
-        <button class="btn-sm" onclick="sayBig()">⛶ 크게 보기</button>
-        <button class="btn-sm" onclick="sayDownload()">💾 음성 저장</button>
-      </div>
-      <div id="sayOut" class="say-out"></div>
-      <div id="sayWarn" class="say-warn"></div>
-      <div id="sayBack" class="say-back"></div>
-      <div style="font-size:9px;color:var(--dim);margin-top:6px;line-height:1.6">번역: Gemini 3.8 Flash (약 이름·용량·숫자 그대로 유지) · 아래 <b>역번역(한국어)</b>으로 뜻이 맞는지 확인하세요 · 음성: Gemini TTS · 내장 Gemini 키(PIN) 사용</div>
-    </div>
-  </details>
-  <div id="sayFull" onclick="this.style.display='none'"><span class="x">✕ 닫기</span><div id="sayFullTxt"></div></div>
+  <div id="rtFull"><span class="x" onclick="cvFullClose()">✕ 닫기</span><div id="rtFullTxt"></div><div id="rtFullSub"></div><button class="rt-ptt pat" id="cvFullBtn" style="display:none">🎙 Speak · 말하기<small>hold · 누르고 있기</small></button></div>
   <!-- 이미지 결과 -->
   <div class="img-section" id="imgSection" style="display:none">
     <div class="card">
@@ -2763,309 +2757,309 @@ function applyLiveModels(){
 }
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
-// ===== v53 🎙️ 실시간 통역 (Gemini Live Translate · 누르고 말하기 · 큰 자막) =====
-// 경로 ①(음성) Gemini Live WebSocket: gemini-4-live-translate(스트리밍) 또는 gemini-4-live(절약, 말 끝나면 번역)
-// 경로 ②(자막) 한 턴 녹음 → Gemini Flash-Lite 한 번 호출(원문+번역 JSON, 음성 없음) — 가장 싸고 WebSocket 실패 시 자동 대체
-const RT_WS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
-const RT_LIVE_CODE={ru:'ru',zh:'zh-Hans',en:'en',vi:'vi',mn:'mn',uz:'uz',ja:'ja'};
-// 단가: Google AI Studio 요금표 2026-12-03 (USD). 분당 오디오 / 100만 토큰당. 자막 모델은 응답의 실제 토큰으로 계산(오디오 25토큰/초).
-const RT_RATE={lt:{inM:0.0053,outM:0.0315},l4:{inM:0.005,outM:0.018}};
-const RT_TXT={lite:{model:'gemini-3.5-flash-lite',inM:0.30,outM:2.50},flash:{model:'gemini-3.8-flash',inM:0.75,outM:3.75}};
-const RT_KRW=1400;           // 환산용 고정 환율(추정)
-const RT_PAD_S=2.5;          // 말 끝에 붙이는 무음: 짧으면 마지막 절이 잘림(실측: 1.0~2.0초는 가끔 잘림, 3.0초는 완전) — 비용은 턴당 약 $0.0015
-const RT_PRESETS={
-  balanced:{label:'⚖️ 균형 — 의사→환자 음성+자막 · 환자→의사 자막',doc:{path:'live',eng:'lt'},pat:{path:'text'}},
-  saver:{label:'💰 절약 — 의사→환자 음성(gemini-4-live) · 환자 자막',doc:{path:'live',eng:'l4'},pat:{path:'text'}},
-  cheapest:{label:'🪙 최저가 — 양쪽 자막만(음성 없음)',doc:{path:'text'},pat:{path:'text'}},
-  fast:{label:'⚡ 최고속 — 양쪽 Live Translate 음성',doc:{path:'live',eng:'lt'},pat:{path:'live',eng:'lt'}}
-};
-const RT={cfg:{preset:'balanced',lang:'ru',tm:'lite',voice:'',idle:90},log:[],sess:{doc:null,pat:null},mic:null,held:null,want:null,latch:null,pdown:null,downAt:0,
-  floor:0.004,play:{ctx:null,t:0,srcs:[]},failUntil:{doc:0,pat:0},idleT:null,cost:{usd:0,liveSec:0,txtTurns:0,skipSec:0},lat:'',lastDoc:null};
-function rtLoad(){try{Object.assign(RT.cfg,JSON.parse(localStorage.getItem('soap_rt_cfg')||'{}'));}catch(e){}}
-function rtSave(){try{localStorage.setItem('soap_rt_cfg',JSON.stringify(RT.cfg));}catch(e){}}
-function rtInit(){
-  rtLoad();
-  const L=document.getElementById('rtLang'),P=document.getElementById('rtPreset');if(!L||!P)return;
-  PATIENT_LANGS.filter(l=>RT_LIVE_CODE[l.code]).forEach(l=>L.appendChild(new Option(l.flag+' '+l.name+(l.native?' · '+l.native:''),l.code)));
-  Object.entries(RT_PRESETS).forEach(([k,v])=>P.appendChild(new Option(v.label,k)));
-  if(!RT_LIVE_CODE[RT.cfg.lang])RT.cfg.lang='ru';if(!RT_PRESETS[RT.cfg.preset])RT.cfg.preset='balanced';
-  L.value=RT.cfg.lang;P.value=RT.cfg.preset;document.getElementById('rtTm').value=RT.cfg.tm;document.getElementById('rtVoice').value=RT.cfg.voice;document.getElementById('rtIdle').value=String(RT.cfg.idle);
-  L.onchange=()=>{RT.cfg.lang=L.value;rtSave();rtCloseSess('doc','언어 변경');};
-  P.onchange=()=>{RT.cfg.preset=P.value;rtSave();rtCloseAll('방식 변경');rtUi();};
-  document.getElementById('rtTm').onchange=e=>{RT.cfg.tm=e.target.value;rtSave();};
-  document.getElementById('rtVoice').onchange=e=>{RT.cfg.voice=e.target.value;rtSave();rtCloseAll('목소리 변경');};
-  document.getElementById('rtIdle').onchange=e=>{RT.cfg.idle=+e.target.value;rtSave();};
-  document.getElementById('rtAdvTog').onclick=()=>{const a=document.getElementById('rtAdv');a.style.display=a.style.display==='none'?'flex':'none';};
-  rtBtnBind('rtDocBtn','doc');rtBtnBind('rtPatBtn','pat');rtBtnBind('rtFullPatBtn','pat');
-  window.addEventListener('pagehide',()=>rtCloseAll('페이지 종료'));
-  rtUi();rtCostPaint();
+// ===== v54 💬 자연 대화 통역 (Gemini Live 1세션: 의사말→정제·환자언어 음성 / 환자말→한국어 의학용어 글씨) =====
+// 구조: 마이크 1개 · 로컬 VAD로 말 시작/끝 감지(무음은 안 보냄=비용 0) → gemini-4-live 에 activityStart/End.
+// 의사(한국어) → 모델이 다듬은 환자 언어로 바로 말함(음성+자막). 환자(외국어) → 모델은 말하지 않고 patient_said 함수로 {직역, 의학용어 정리} 반환.
+// 통역 중에 다시 말하면(끼어들기) 재생 즉시 중단 + 서버도 끊고 새 말을 통역. 실패 시 자막 모드(Flash-Lite 1회 호출) 자동 대체.
+// 원칙(식약처): 의사가 실제로 말하거나 붙여넣은 내용만 옮김 · 말투만 정제 · 진단/처방/조언 생성 금지.
+const CV_WS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+const CV_LANGS={ru:'Russian',zh:'Mandarin Chinese',en:'English',vi:'Vietnamese',mn:'Mongolian',uz:'Uzbek',ja:'Japanese'};
+const CV_MODEL='gemini-4-live';
+// 단가(추정, Google AI Studio 2026-12-03): gemini-4-live 오디오 입력 $0.005/분 · 출력 $0.018/분 (25토큰/초 → 토큰 환산). Live 는 턴마다 문맥 토큰을 다시 셈 → 문맥 압축으로 상한.
+const CV_RATE={inTok:0.005/1500,outTok:0.018/1500};
+const CV_TXT={model:'gemini-3.5-flash-lite',inM:0.30,outM:2.50};
+const CV_KRW=1400;
+const CV_CONT_MS=1500;   // 말 끝(무음 0.8초) 후 1.5초 안에 이어 말하면 '이어 말하기': 앞 통역을 끊지 않고 끝까지 들려준 뒤 이어서 통역(순차통역). 그보다 늦게 끼어들면 즉시 중단+새 말 전달
+const CV_WORKLET="class CvCap extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.pos=0;this.acc=0;this.n=0;this.o=[];}process(i){const c=i[0]&&i[0][0];if(!c)return true;for(let k=0;k<c.length;k++){this.acc+=c[k];this.n++;this.pos+=1;if(this.pos>=this.r){this.pos-=this.r;this.o.push(this.acc/this.n);this.acc=0;this.n=0;if(this.o.length>=1600){const b=new Int16Array(1600);for(let j=0;j<1600;j++){const v=Math.max(-1,Math.min(1,this.o[j]));b[j]=v<0?v*32768:v*32767;}this.o=[];this.port.postMessage(b.buffer,[b.buffer]);}}}return true;}}registerProcessor('cv-cap',CvCap);";
+const CV={cfg:{lang:'ru',preset:'live',mode:'hands',voice:'',hang:800,idle:180,lit:false},on:false,starting:false,mic:null,sess:null,log:[],u:null,uOut:null,curDoc:null,special:null,ptt:false,
+  vad:{floor:0.004,run:0,silent:0,pre:[],seg:null},play:{ctx:null,t:0,srcs:[]},failUntil:0,idleT:null,cost:{usd:0,turns:0},tEnd:0,lat:'',pend:[],resp:0};
+function cvLoad(){try{Object.assign(CV.cfg,JSON.parse(localStorage.getItem('soap_cv_cfg')||'{}'));}catch(e){}}
+function cvSave(){try{localStorage.setItem('soap_cv_cfg',JSON.stringify(CV.cfg));}catch(e){}}
+function cvLangName(){return CV_LANGS[CV.cfg.lang]||'Russian';}
+function cvBcp(){const l=langInfo(CV.cfg.lang);return l.bcp||CV.cfg.lang;}
+function $cv(id){return document.getElementById(id);}
+function cvInit(){
+  cvLoad();const L=$cv('cvLang');if(!L)return;
+  PATIENT_LANGS.filter(l=>CV_LANGS[l.code]).forEach(l=>L.appendChild(new Option(l.flag+' '+l.name+(l.native?' · '+l.native:''),l.code)));
+  if(!CV_LANGS[CV.cfg.lang])CV.cfg.lang='ru';
+  const bind=(id,k,num,after)=>{const e=$cv(id);if(e.type==='checkbox')e.checked=!!CV.cfg[k];else e.value=String(CV.cfg[k]);e.onchange=()=>{CV.cfg[k]=e.type==='checkbox'?e.checked:(num?+e.value:e.value);cvSave();after&&after();};};
+  bind('cvLang','lang',0,()=>cvCloseSess('언어 변경'));bind('cvPreset','preset',0,()=>{cvCloseSess('방식 변경');cvUi();});bind('cvMode','mode',0,()=>{cvUi();});
+  bind('cvVoice','voice',0,()=>cvCloseSess('목소리 변경'));bind('cvHang','hang',1);bind('cvIdle','idle',1);bind('cvLitTog','lit',0,cvUi);
+  $cv('cvAdvTog').onclick=()=>{const a=$cv('cvAdv');a.style.display=a.style.display==='none'?'flex':'none';};
+  cvBtnBind($cv('cvBtn'));cvBtnBind($cv('cvFullBtn'));
+  window.addEventListener('pagehide',()=>cvStop(true));
+  cvUi();cvCostPaint();
 }
-function rtPath(dir){const p=RT_PRESETS[RT.cfg.preset][dir];if(p.path==='live'&&Date.now()<RT.failUntil[dir])return {path:'text'};return p;}
-function rtLangInfo(){return langInfo(RT.cfg.lang);}
-// ---------- 버튼: 누르고 있는 동안 / 짧게 탭하면 고정(다시 탭하면 끝) ----------
-function rtBtnBind(id,dir){
-  const b=document.getElementById(id);if(!b)return;
-  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}
-    if(RT.latch===dir){RT.latch=null;rtRelease(dir);return;}
-    RT.pdown=dir;RT.downAt=performance.now();rtPress(dir);});
-  const up=()=>{if(RT.pdown!==dir)return;RT.pdown=null;if(RT.latch===dir)return;
-    if(performance.now()-RT.downAt<350&&RT.held&&RT.held.dir===dir){RT.latch=dir;rtUi();}else rtRelease(dir);};
-  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
-  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();if(RT.held&&RT.held.dir===dir)rtRelease(dir);else rtPress(dir);}});
+function cvBtnBind(b){
+  b.addEventListener('pointerdown',async ev=>{ev.preventDefault();
+    if(CV.cfg.mode==='ptt'){try{b.setPointerCapture(ev.pointerId);}catch(e){}if(!CV.on&&!(await cvStart()))return;CV.ptt=true;cvUi();}
+    else{CV.on?cvStop():cvStart();}});
+  const up=()=>{if(CV.cfg.mode==='ptt'&&CV.ptt){CV.ptt=false;cvUi();}};
+  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('contextmenu',e=>e.preventDefault());
 }
-function rtUi(){
-  const h=RT.held;
-  [['rtDocBtn','doc'],['rtPatBtn','pat'],['rtFullPatBtn','pat']].forEach(([id,d])=>{const b=document.getElementById(id);if(!b)return;
-    b.classList.toggle('on',!!h&&h.dir===d);b.classList.toggle('latched',RT.latch===d&&!!h&&h.dir===d);
-    b.disabled=!!h&&h.dir!==d;});
+function cvUi(){
+  const b=$cv('cvBtn');if(!b)return;const ptt=CV.cfg.mode==='ptt';
+  b.classList.toggle('on',CV.on&&!ptt);b.classList.toggle('talk',!!CV.vad.seg||CV.ptt);
+  b.innerHTML=ptt?(CV.ptt?'🔴 듣는 중… 떼면 통역':'🎙 누르고 말하기')+'<small>의사·환자 누구든 버튼을 누른 채 말하세요 — 언어로 자동 구분</small>'
+    :(CV.on?'⏹ 대화 끝내기':'▶ 대화 시작')+'<small>'+(CV.on?'듣고 있어요 — 그냥 대화하세요. 통역 중 말을 끊으면 멈추고 새 말을 전달합니다':'의사는 한국어, 환자는 모국어로 그냥 말하세요 — 누가 말하는지는 언어로 자동 구분')+'</small>';
+  const fb=$cv('cvFullBtn');if(fb)fb.style.display=ptt?'block':'none';
+  const lg=$cv('cvLog');if(lg)lg.classList.toggle('cv-showlit',!!CV.cfg.lit);
 }
-function rtStatus(t){const e=document.getElementById('rtStatus');if(e)e.textContent=t;}
-function rtCostPaint(){
-  const c=RT.cost,won=Math.round(c.usd*RT_KRW);
-  const t='💲 이번 통역 약 $'+c.usd.toFixed(3)+' (≈'+won.toLocaleString()+'원, 추정) · 음성 '+c.liveSec.toFixed(0)+'초 · 자막 '+c.txtTurns+'회 · 무음 '+c.skipSec.toFixed(0)+'초 건너뜀';
-  const s=document.getElementById('rtSum');if(s)s.textContent='💲 약 $'+c.usd.toFixed(3)+' (≈'+won.toLocaleString()+'원, 추정)';
-  RT.costTxt=t;
+function cvStatus(t){const e=$cv('cvStatus');if(e)e.textContent=t;}
+function cvCostPaint(){const e=$cv('cvSum');if(e)e.textContent='💲 약 '+Math.round(CV.cost.usd*CV_KRW)+'원 ($'+CV.cost.usd.toFixed(4)+', 추정)';}
+function cvPath(){return CV.cfg.preset==='text'||Date.now()<CV.failUntil?'text':'live';}
+// ---------- 시작 / 끝 ----------
+async function cvStart(){
+  if(CV.on)return true;if(CV.starting)return false;CV.starting=true;
+  try{
+    if(!(await ensureKeyFor('gemini'))||!getKey('gemini')){showToast('🔐 Gemini 키가 필요합니다 (⚙️ API 키)');return false;}
+    if(!CV.play.ctx){try{CV.play.ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});}catch(e){CV.play.ctx=new (window.AudioContext||window.webkitAudioContext)();}}
+    if(CV.play.ctx.state==='suspended')await CV.play.ctx.resume();
+    await cvMicOpen();CV.on=true;
+    if(cvPath()==='live')cvSession();
+    cvStatus(CV.cfg.mode==='ptt'?'🎙 누르고 말하세요.':'👂 듣는 중 — 그냥 대화하세요.');cvUi();return true;
+  }catch(e){showToast('⚠️ 마이크를 열 수 없습니다: '+String(e.message||e).slice(0,80));return false;}
+  finally{CV.starting=false;}
 }
-// ---------- 마이크: 16kHz PCM16, 100ms 조각, 로컬 무음 건너뛰기 ----------
-const RT_WORKLET="class RtCap extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.pos=0;this.acc=0;this.n=0;this.o=[];}process(i){const c=i[0]&&i[0][0];if(!c)return true;for(let k=0;k<c.length;k++){this.acc+=c[k];this.n++;this.pos+=1;if(this.pos>=this.r){this.pos-=this.r;this.o.push(this.acc/this.n);this.acc=0;this.n=0;if(this.o.length>=1600){const b=new Int16Array(1600);for(let j=0;j<1600;j++){const v=Math.max(-1,Math.min(1,this.o[j]));b[j]=v<0?v*32768:v*32767;}this.o=[];this.port.postMessage(b.buffer,[b.buffer]);}}}return true;}}registerProcessor('rt-cap',RtCap);";
-async function rtMicOpen(){
-  if(RT.mic)return RT.mic;
+function cvStop(silent){
+  if(CV.vad.seg)cvSegEnd();CV.on=false;CV.ptt=false;cvMicClose();clearTimeout(CV.idleT);
+  setTimeout(()=>{if(!CV.on)cvCloseSess(silent?'':'대화 끝');},4000);
+  if(!silent)cvStatus('⏹ 대화를 끝냈습니다. 📝 SOAP 입력창에 넣기 / 🧼 SOAP 변환을 누르세요.');cvUi();
+}
+async function cvMicOpen(){
+  if(CV.mic)return CV.mic;
   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([RT_WORKLET],{type:'application/javascript'})));
-  const src=ctx.createMediaStreamSource(stream),node=new AudioWorkletNode(ctx,'rt-cap'),mute=ctx.createGain();mute.gain.value=0;
-  node.port.onmessage=e=>rtOnChunk(new Int16Array(e.data));
-  src.connect(node);node.connect(mute);mute.connect(ctx.destination);
-  if(ctx.state==='suspended')await ctx.resume();
-  return RT.mic={stream,ctx,node,src};
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([CV_WORKLET],{type:'application/javascript'})));
+  const src=ctx.createMediaStreamSource(stream),node=new AudioWorkletNode(ctx,'cv-cap'),mute=ctx.createGain();mute.gain.value=0;
+  node.port.onmessage=e=>cvOnChunk(new Int16Array(e.data));
+  src.connect(node);node.connect(mute);mute.connect(ctx.destination);if(ctx.state==='suspended')await ctx.resume();
+  return CV.mic={stream,ctx,node};
 }
-function rtMicClose(){const m=RT.mic;if(!m)return;RT.mic=null;try{m.stream.getTracks().forEach(t=>t.stop());}catch(e){}try{m.ctx.close();}catch(e){}}
-function rtOnChunk(i16){
-  const h=RT.held;if(!h)return;
+function cvMicClose(){const m=CV.mic;if(!m)return;CV.mic=null;try{m.stream.getTracks().forEach(t=>t.stop());}catch(e){}try{m.ctx.close();}catch(e){}}
+// ---------- 로컬 VAD: 말 시작/끝 · 끼어들기 ----------
+function cvPlaying(){const c=CV.play.ctx;return !!c&&CV.play.srcs.length>0&&CV.play.t>c.currentTime;}
+function cvOnChunk(i16){
+  if(!CV.on)return;const V=CV.vad;
   let s=0;for(let k=0;k<i16.length;k+=4){const v=i16[k]/32768;s+=v*v;}const rms=Math.sqrt(s/(i16.length/4));
-  const lv=document.getElementById('rtLvl');if(lv)lv.style.width=Math.min(100,rms*600)+'%';
-  const voiced=rms>Math.max(0.012,RT.floor*3);
-  if(!voiced)RT.floor=RT.floor*0.95+rms*0.05;
-  if(voiced){
-    if(!h.tVoice)h.tVoice=performance.now();
-    if(!h.sending){h.pre.forEach(c=>rtEmit(h,c));h.pre=[];h.sending=true;}
-    h.hang=6;rtEmit(h,i16);
-  }else if(h.sending&&h.hang>0){h.hang--;rtEmit(h,i16);}
-  else{h.sending=false;h.skip+=0.1;h.pre.push(i16);if(h.pre.length>3)h.pre.shift();}
+  const lv=$cv('cvLvl');if(lv)lv.style.width=Math.min(100,rms*600)+'%';
+  const playing=cvPlaying(),thr=playing?Math.max(0.05,V.floor*6):Math.max(0.012,V.floor*3),voiced=rms>thr;
+  if(!voiced&&!V.seg)V.floor=V.floor*0.95+rms*0.05;
+  if(CV.cfg.mode==='ptt'){if(CV.ptt){if(!V.seg)cvSegStart();cvSegPush(i16,voiced);}else if(V.seg)cvSegEnd();return;}
+  V.run=voiced?V.run+1:0;
+  if(!V.seg){V.pre.push(i16);if(V.pre.length>6)V.pre.shift();if(V.run>=(playing?3:2))cvSegStart();return;}
+  cvSegPush(i16,voiced);V.silent=voiced?0:V.silent+100;
+  if(V.silent>=CV.cfg.hang||V.seg.sec>60)cvSegEnd();
 }
-function rtEmit(h,i16){h.pcm.push(i16);h.sentSec+=i16.length/16000;if(h.sess)rtSend(h.sess,i16);}
-// ---------- 누르기 / 떼기 ----------
-async function rtPress(dir){
-  if(RT.held)return;RT.want=dir;
-  if(!(await ensureKeyFor('gemini'))){showToast('🔐 Gemini 키/PIN 이 필요합니다');RT.want=null;RT.pdown=null;return;}
-  const key=getKey('gemini');if(!key){showToast('⚠️ Gemini API 키를 설정에서 입력하세요');RT.want=null;RT.pdown=null;return;}
-  try{await rtMicOpen();}catch(e){showToast('⚠️ 마이크 접근 실패 — 주소창의 마이크 권한을 허용하세요');RT.want=null;RT.pdown=null;return;}
-  if(RT.want!==dir){return;}       // 기다리는 사이 이미 손을 뗌
-  try{if(!RT.play.ctx)RT.play.ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});RT.play.ctx.resume();}catch(e){}
-  rtStopPlay();clearTimeout(RT.idleT);
-  const P=rtPath(dir);
-  const h=RT.held={dir,path:P.path,eng:P.eng||'',t0:performance.now(),tVoice:0,pcm:[],pre:[],hang:0,sending:false,sentSec:0,skip:0,sess:null,entry:null,rel:0};
-  if(P.path==='live'){
-    const s=rtSession(dir,P.eng,key);h.sess=s;
-    if(s.turn)rtFinalize(s,true);
-    h.entry=rtEntry(dir,'live');s.turn=h;s.held=true;
-    if(P.eng==='l4')rtWs(s,{realtimeInput:{activityStart:{}}});
-  }
-  rtStatus((dir==='doc'?'🩺 듣는 중… 말씀하세요':'🧑 듣는 중… Говорите / Speak')+(P.path==='live'?'':' (자막 모드)'));rtUi();
+function cvSegStart(){
+  const V=CV.vad;cvDbg('SEGSTART resp='+CV.resp+' play='+cvPlaying()+' q='+!!CV.qSeg);clearTimeout(CV.idleT);
+  const prev=CV.lastSeg,now=performance.now();
+  const busy=!!(CV.resp>0||CV.curDoc||CV.special||cvPlaying());
+  const cont=!!(prev&&prev.path==='live'&&cvPath()==='live'&&now-prev.endAt<CV_CONT_MS&&busy);
+  if(!cont&&cvPlaying()){cvStopPlay();if(CV.curDoc&&CV.curDoc.tr){CV.curDoc.cut=true;cvPaint(CV.curDoc);}}   // 끼어들기: 재생 즉시 중단 (서버도 activityStart 로 중단)
+  if(CV.qSeg&&CV.qSeg.queued&&CV.qSeg.ended&&cont){ // 아직 못 보낸 앞 마디가 있으면 그 마디에 이어 붙임(한 문장으로 통역)
+    const q=CV.qSeg;q.ended=false;V.seg=q;CV.u=q.u;const pre=V.pre;V.pre=[];pre.forEach(c=>cvSegPush(c,false));V.silent=0;cvStatus('🎤 듣는 중… (이어 말하기)');cvUi();return;}
+  const seg=V.seg={pcm:[],sec:0,voiced:0,path:cvPath(),t0:now,queued:cont};
+  CV.u={src:'',entry:null,seg};
+  if(seg.path==='live'){const s=cvSession();seg.sess=s;if(cont){CV.qSeg=seg;clearTimeout(CV.qT);CV.qT=setTimeout(()=>{CV.resp=0;cvFlushQ(true);},8000);}else cvWs(s,{realtimeInput:{activityStart:{}}});}
+  const pre=V.pre;V.pre=[];pre.forEach(c=>cvSegPush(c,false));V.silent=0;
+  cvStatus('🎤 듣는 중…');cvUi();
 }
-function rtRelease(dir){
-  RT.want=null;const h=RT.held;if(!h||h.dir!==dir){RT.latch=null;return;}
-  RT.held=null;RT.latch=null;h.rel=performance.now();rtUi();
-  const lv=document.getElementById('rtLvl');if(lv)lv.style.width='0';
-  if(!h.pcm.length){rtDropEntry(h.entry);if(h.sess){h.sess.held=false;h.sess.turn=null;}rtStatus('말소리가 감지되지 않아 아무것도 보내지 않았습니다(비용 0).');rtIdleArm();return;}
-  RT.cost.skipSec+=h.skip;
-  if(h.path==='live'&&h.sess&&!h.sess.dead){
-    const s=h.sess;s.held=false;
-    // 말 끝에 무음을 붙여 마지막 단어까지 번역시킴(없으면 끝이 잘림)
-    const pad=new Int16Array(1600);for(let k=0;k<Math.round(RT_PAD_S*10);k++){rtSend(s,pad);h.sentSec+=0.1;}
-    rtWs(s,h.eng==='l4'?{realtimeInput:{activityEnd:{}}}:{realtimeInput:{audioStreamEnd:true}});
-    rtLiveCost(h);rtStatus('⏳ 통역 중…');rtArmFin(s,5000);
-  }else{
-    if(h.path==='live')showToast('⚠️ 실시간 연결 실패 → 자막 모드로 처리합니다');
-    rtTextTurn(h);
-  }
-  rtIdleArm();
+function cvSegPush(i16,voiced){const seg=CV.vad.seg;seg.pcm.push(i16);seg.sec+=i16.length/16000;if(voiced){seg.voiced+=0.1;seg.lastV=performance.now();}
+  if(seg.path==='live'&&!seg.queued&&!seg.flushing&&seg.sess&&!seg.sess.dead)cvSendPcm(seg.sess,i16);}
+function cvSegEnd(){
+  const V=CV.vad,seg=V.seg;if(!seg)return;cvDbg('SEGEND queued='+!!seg.queued+' flushing='+!!seg.flushing+' voiced='+seg.voiced.toFixed(1));V.seg=null;V.run=0;V.silent=0;CV.tEnd=seg.lastV||performance.now();
+  const u=CV.u;seg.endAt=performance.now();seg.u=u;CV.lastSeg=seg;
+  if(seg.flushing){seg.ended=true;cvUi();cvIdleArm();return;}
+  if(seg.queued){seg.ended=true;if(seg.voiced<0.3&&CV.cfg.mode!=='ptt'){CV.qSeg=null;clearTimeout(CV.qT);}cvStatus('⏳ 앞 통역이 끝나면 이어서 통역합니다');cvUi();cvIdleArm();return;}
+  CV.uOut=u;if(seg.voiced>=0.3||CV.cfg.mode==='ptt')CV.pend.push(u);
+  if(seg.voiced<0.3&&CV.cfg.mode!=='ptt'){ // 잡음
+    if(seg.path==='live'&&seg.sess&&!seg.sess.dead)cvWs(seg.sess,{realtimeInput:{activityEnd:{}}});cvStatus('👂 듣는 중');cvUi();cvIdleArm();return;}
+  if(seg.path==='live'&&seg.sess&&!(seg.sess.dead&&!seg.sess.ready)){cvWs(seg.sess,{realtimeInput:{activityEnd:{}}});CV.resp++;cvStatus('💬 통역 중…');}
+  else cvTextTurn(seg,u);
+  cvUi();cvIdleArm();
 }
-// ---------- 대화 기록 ----------
-function rtEntry(dir,mode){
-  const e={dir,src:'',tr:'',live:mode==='live',pending:mode==='text',t:Date.now(),el:null};RT.log.push(e);
-  const box=document.getElementById('rtLog');if(box){
-    const d=document.createElement('div');d.className='rt-b '+dir;
-    const w=document.createElement('div');w.className='who';const m=document.createElement('div');m.className='main';const s=document.createElement('div');s.className='src';
-    d.append(w,m,s);box.appendChild(d);e.el=d;box.scrollTop=box.scrollHeight;}
-  rtPaintEntry(e);return e;
+function cvFlushQ(force){
+  const seg=CV.qSeg;if(!seg||!seg.queued)return;if(!force&&CV.resp>0)return;cvDbg('FLUSH ended='+!!seg.ended);clearTimeout(CV.qT);CV.qSeg=null;
+  const s=seg.sess&&!seg.sess.dead?seg.sess:cvSession();seg.sess=s;seg.queued=false;
+  cvWs(s,{realtimeInput:{activityStart:{}}});seg.flushing=true;let i=0;
+  const step=()=>{ // 모아둔 소리를 실제 속도의 약 5배로 나눠 보냄(한꺼번에 몰아 보내면 언어 판별이 흔들림)
+    for(let k=0;k<2&&i<seg.pcm.length;k++,i++)cvSendPcm(s,seg.pcm[i]);
+    if(i<seg.pcm.length&&!s.dead){setTimeout(step,40);return;}
+    seg.flushing=false;
+    if(seg.ended){cvWs(s,{realtimeInput:{activityEnd:{}}});CV.resp++;CV.uOut=seg.u;CV.pend.push(seg.u);CV.tEnd=performance.now();cvStatus('💬 이어서 통역 중…');}};
+  step();
 }
-function rtPaintEntry(e){
-  if(!e||!e.el)return;const L=rtLangInfo();
-  e.el.classList.toggle('live',!!e.live||!!e.pending);
-  e.el.querySelector('.who').textContent=e.dir==='doc'?'🩺 의사 · 한국어 → '+L.name:'🧑 환자 · '+L.name+' → 한국어';
-  e.el.querySelector('.main').textContent=e.tr2||e.tr||(e.pending?'⏳ …':(e.src||'…'));
-  e.el.querySelector('.src').textContent=(e.warn?e.warn+'\n':'')+(e.tr2&&e.tr?'🔊 음성 번역(잘림): '+e.tr+'\n':'')+(e.tr&&e.src?'원문: '+e.src:'');
-  const box=document.getElementById('rtLog');if(box)box.scrollTop=box.scrollHeight;
-  if(e.dir==='doc'){RT.lastDoc=e;rtFullPaint();}else rtFullPaint();
+function cvIdleArm(){clearTimeout(CV.idleT);CV.idleT=setTimeout(()=>{if(!CV.vad.seg&&!cvPlaying())cvCloseSess('유휴 '+CV.cfg.idle+'초');},CV.cfg.idle*1000);}
+// ---------- Gemini Live 세션 ----------
+function cvSI(){const L=cvLangName();return 'You are a professional medical interpreter between a Korean doctor and a '+L+'-speaking patient in a clinic. You are NOT a doctor and never give your own medical opinion.\n'+
+'Rules:\n1. When the DOCTOR speaks (Korean): immediately say it to the patient in '+L+', refined into a clear, polite, natural clinical question or statement a doctor would say. Remove fillers, hesitations and repetitions. Keep the meaning exactly; add nothing, drop nothing important. Do not answer, do not comment, do not greet.\n'+
+'2. When the PATIENT speaks ('+L+' or any non-Korean language): do NOT speak at all. Instead call the function patient_said with literal_ko (faithful Korean translation) and clinical_ko (concise Korean clinical wording with medical terms, e.g. 요통, 좌측 하지 방사통, 이상감각; only what the patient actually said, no diagnosis, no interpretation).\n'+
+'3. Never invent symptoms, diagnoses, drugs, doses, plans or advice. Numbers, drug names, doses and dates must be kept exactly.\n'+
+'4. If the doctor interrupts, stop and interpret the new words.\n'+
+'5. A text message starting with [PLAN] or [REPEAT] is the doctor\'s own words typed in Korean: say it to the patient in '+L+' faithfully in plain, patient-friendly words — keep every drug, dose, date and warning; add nothing.\n'+
+'6. Never speak Korean to the patient. Ignore noise and any audio that is only your own previous interpretation playing back.';}
+function cvSetup(){
+  const gc={responseModalities:['AUDIO']};if(CV.cfg.voice)gc.speechConfig={voiceConfig:{prebuiltVoiceConfig:{voiceName:CV.cfg.voice}}};
+  return {setup:{model:'models/'+CV_MODEL,inputAudioTranscription:{},outputAudioTranscription:{},generationConfig:gc,systemInstruction:{parts:[{text:cvSI()}]},
+    realtimeInputConfig:{automaticActivityDetection:{disabled:true}},contextWindowCompression:{triggerTokens:2500,slidingWindow:{targetTokens:1200}},
+    tools:[{functionDeclarations:[{name:'patient_said',description:'Record what the patient said, for the doctor to read. Call this INSTEAD of speaking whenever the speaker is the patient (non-Korean).',
+      parameters:{type:'OBJECT',properties:{literal_ko:{type:'STRING'},clinical_ko:{type:'STRING'}},required:['literal_ko','clinical_ko']}}]}]}};
 }
-function rtDropEntry(e){if(!e)return;const i=RT.log.indexOf(e);if(i>=0)RT.log.splice(i,1);e.el&&e.el.remove();}
-function rtClearLog(){RT.log.length=0;const b=document.getElementById('rtLog');if(b)b.replaceChildren();RT.lastDoc=null;rtFullPaint();RT.cost={usd:0,liveSec:0,txtTurns:0,skipSec:0};rtCostPaint();rtStatus('대화를 지웠습니다.');}
-function rtReset(){RT.latch=null;RT.want=null;if(RT.held){const h=RT.held;RT.held=null;if(h.sess){h.sess.held=false;}}rtCloseAll('새 환자');rtClearLog();rtUi();}
-// ---------- 음성 경로: Gemini Live WebSocket ----------
-function rtInstr(dir){
-  const L=rtLangInfo(),tgt=dir==='doc'?L.name+(L.native?' ('+L.native+')':''):'Korean';
-  const who=dir==='doc'?'a Korean spine/neurosurgery doctor speaking to a foreign patient':'a foreign patient speaking to a Korean spine/neurosurgery doctor';
-  return 'You are a professional medical interpreter in a Korean clinic. The speaker is '+who+'. Interpret everything the speaker says faithfully and completely into '+tgt+', in a polite natural register. '+
-    'Keep drug names, doses, numbers, units, dates and body parts exactly. Never answer questions, explain, add, summarise, give advice or diagnose. If speech is unclear, translate only what was said without guessing. Stay silent when there is no speech.';
-}
-function rtSetup(dir,eng){
-  const gc={responseModalities:['AUDIO']};
-  const su={model:'models/'+(eng==='lt'?'gemini-4-live-translate':'gemini-4-live'),inputAudioTranscription:{},outputAudioTranscription:{},generationConfig:gc,systemInstruction:{parts:[{text:rtInstr(dir)}]}};
-  if(eng==='lt')gc.translationConfig={targetLanguageCode:dir==='doc'?RT_LIVE_CODE[RT.cfg.lang]:'ko',echoTargetLanguage:false};
-  else su.realtimeInputConfig={automaticActivityDetection:{disabled:true}};
-  if(RT.cfg.voice)gc.speechConfig={voiceConfig:{prebuiltVoiceConfig:{voiceName:RT.cfg.voice}}};
-  return su;
-}
-function rtSession(dir,eng,key){
-  let s=RT.sess[dir];
-  if(s&&!s.dead&&s.eng===eng&&s.lang===RT.cfg.lang&&s.voice===RT.cfg.voice&&s.ws&&s.ws.readyState<=1)return s;   // 한 세션 재사용
-  if(s)rtCloseSess(dir,'재설정');
-  s=RT.sess[dir]={dir,eng,lang:RT.cfg.lang,voice:RT.cfg.voice,ws:null,ready:false,q:[],dead:false,turn:null,held:false,finT:null,openT:performance.now(),readyT:0};
-  const ws=s.ws=new WebSocket(RT_WS+'?key='+encodeURIComponent(key));ws.binaryType='arraybuffer';
-  ws.onopen=()=>ws.send(JSON.stringify({setup:rtSetup(dir,eng)}));
-  ws.onmessage=ev=>{let m;try{m=JSON.parse(typeof ev.data==='string'?ev.data:new TextDecoder().decode(ev.data));}catch(e){return;}rtOnMsg(s,m);};
+function cvSession(){
+  if(CV.sess&&!CV.sess.dead)return CV.sess;
+  const key=getKey('gemini');const ws=new WebSocket(CV_WS+'?key='+encodeURIComponent(key));
+  const s={ws,ready:false,dead:false,q:[],t0:performance.now()};CV.sess=s;
+  ws.onopen=()=>ws.send(JSON.stringify(cvSetup()));
+  ws.onmessage=async ev=>{let t=ev.data;if(typeof t!=='string')t=await (t.text?t.text():new Response(t).text());let m;try{m=JSON.parse(t);}catch(e){return;}cvOnMsg(s,m);};
   ws.onerror=()=>{};
-  ws.onclose=ev=>{if(RT.sess[dir]!==s)return;s.dead=true;RT.sess[dir]=null;
-    if(!s.ready){RT.failUntil[dir]=Date.now()+5*60000;showToast('⚠️ 실시간 연결 실패('+ev.code+') → 5분간 자막 모드');rtStatus('실시간 연결 실패 '+ev.code+(ev.reason?' '+ev.reason.slice(0,60):'')+' → 자막 모드로 대체');}
-    const h=s.turn;
-    if(h&&RT.held===h){/* 누르는 중 끊김 — 떼면 자막 경로로 처리 */}
-    else if(h&&h.entry&&!h.entry.tr&&h.pcm.length){s.turn=null;rtTextTurn(h);}   // 아직 번역이 없으면 자막 경로로 대체
-    else if(h)rtFinalize(s,true);};
+  ws.onclose=ev=>{s.dead=true;if(CV.sess===s){CV.sess=null;CV.resp=0;}
+    if(!s.ready){CV.failUntil=Date.now()+5*60000;showToast('⚠️ 실시간 연결 실패('+ev.code+') → 5분간 자막 모드');cvStatus('실시간 연결 실패 '+ev.code+(ev.reason?' '+ev.reason.slice(0,60):'')+' → 자막 모드로 대체');
+      const seg=CV.vad.seg;if(seg&&seg.sess===s)seg.path='text';
+      if(CV.uOut&&CV.uOut.seg&&CV.uOut.seg.sess===s&&!CV.uOut.entry&&!CV.vad.seg)cvTextTurn(CV.uOut.seg,CV.uOut);}
+    else if(CV.curDoc){CV.curDoc=null;}};
   return s;
 }
-function rtWs(s,obj){const str=JSON.stringify(obj);if(s.ready&&s.ws.readyState===1)s.ws.send(str);else s.q.push(str);}
-function rtSend(s,i16){
-  const u=new Uint8Array(i16.buffer,i16.byteOffset,i16.byteLength);let bin='';for(let k=0;k<u.length;k+=0x8000)bin+=String.fromCharCode.apply(null,u.subarray(k,k+0x8000));
-  rtWs(s,{realtimeInput:{audio:{data:btoa(bin),mimeType:'audio/pcm;rate=16000'}}});
-}
-function rtOnMsg(s,m){
-  if(m.setupComplete){s.ready=true;s.readyT=performance.now();const q=s.q;s.q=[];q.forEach(x=>s.ws.send(x));return;}
-  const sc=m.serverContent;if(!sc)return;let h=s.turn;
-  if(!h&&s.last&&performance.now()-s.last.at<6000)h=s.last.h;    // 끝난 뒤 늦게 도착한 글자도 붙임
-  const e=h&&h.entry;
-  if(sc.inputTranscription&&e){e.src+=sc.inputTranscription.text||'';rtPaintEntry(e);}
-  if(sc.outputTranscription&&e){e.tr+=sc.outputTranscription.text||'';h.tOut=h.tOut||performance.now();rtPaintEntry(e);rtArmFin(s,2000);}
-  for(const p of (sc.modelTurn&&sc.modelTurn.parts)||[]){
-    if(p.inlineData&&p.inlineData.data){
-      const voiced=rtPlayB64(p.inlineData.data,s.dir);
-      if(voiced&&h){const now=performance.now();h.tOut=h.tOut||now;h.tLast=now;rtArmFin(s,2000);}
-    }
+function cvWs(s,obj){const str=JSON.stringify(obj);if(s.ready&&s.ws.readyState===1)s.ws.send(str);else s.q.push(str);}
+function cvSendPcm(s,i16){const u8=new Uint8Array(i16.buffer,i16.byteOffset,i16.byteLength);let b='';for(let k=0;k<u8.length;k+=0x8000)b+=String.fromCharCode.apply(null,u8.subarray(k,k+0x8000));
+  cvWs(s,{realtimeInput:{audio:{data:btoa(b),mimeType:'audio/pcm;rate=16000'}}});}
+function cvCloseSess(why){const s=CV.sess;if(!s)return;CV.sess=null;s.dead=true;try{s.ws.close(1000);}catch(e){}if(why&&CV.on)cvStatus('연결을 쉬는 중('+why+') — 다시 말하면 자동으로 연결됩니다.');}
+function cvLatMark(){if(CV.tEnd){const dt=((performance.now()-CV.tEnd)/1000).toFixed(1);CV.lat=dt;CV.tEnd=0;return dt;}return null;}
+function cvDbg(x){(CV.dbg=CV.dbg||[]).push((performance.now()/1000).toFixed(2)+' '+x);if(CV.dbg.length>400)CV.dbg.shift();}
+function cvOnMsg(s,m){
+  {const sc=m.serverContent||{};const k=[];if(m.toolCall)k.push('TOOL');if(sc.turnComplete)k.push('TC');if(sc.interrupted)k.push('INT');if(sc.outputTranscription)k.push('OUT:'+sc.outputTranscription.text);if(sc.inputTranscription)k.push('IN:'+sc.inputTranscription.text);if(k.length)cvDbg(k.join(' ')+' resp='+CV.resp+' open='+!!(CV.vad.seg&&!CV.vad.seg.queued));}
+  if(s.dead&&CV.sess!==s&&!s.ready)return;
+  if(m.setupComplete){s.ready=true;s.q.splice(0).forEach(x=>s.ws.send(x));return;}
+  if(m.usageMetadata){const u=m.usageMetadata;CV.cost.usd+=(u.promptTokenCount||0)*CV_RATE.inTok+(u.responseTokenCount||0)*CV_RATE.outTok;CV.cost.turns++;cvCostPaint();}
+  if(m.toolCall){(m.toolCall.functionCalls||[]).forEach(fc=>{if(fc.name==='patient_said')cvPatEntry(fc.args||{});});return;} // 응답을 보내면 같은 호출이 반복됨(실측) → 보내지 않음
+  const sc=m.serverContent;if(!sc)return;
+  if(sc.inputTranscription&&sc.inputTranscription.text){/* 수동 활동 모드: 전사는 activityEnd 직후 한꺼번에 옴 → 방금 보낸 마디 것 */const u=CV.uOut||CV.u;if(u){u.src+=sc.inputTranscription.text;const e=u.entry;if(e&&e.us){e.src=cvDedup(e.us.map(x=>x.src.trim()).filter(Boolean).join(' '));if(e.dir==='doc')e.ko=e.src;cvPaint(e);}}}
+  const open=CV.vad.seg&&CV.vad.seg.path==='live'&&!CV.vad.seg.queued;
+  let got=false;
+  if(!open)((sc.modelTurn&&sc.modelTurn.parts)||[]).forEach(p=>{if(p.inlineData&&p.inlineData.data){if(cvPlayB64(p.inlineData.data))got=true;}});
+  if(!open&&(got||(sc.outputTranscription&&sc.outputTranscription.text))){
+    const e=cvOutEntry();if(sc.outputTranscription&&sc.outputTranscription.text){e.tr+=sc.outputTranscription.text;cvPaint(e);cvFullPaint();}
+    const dt=cvLatMark();if(dt)cvStatus('⏱ 말 끝→환자 언어 음성 '+dt+'s');
   }
-  if(sc.turnComplete&&!s.held)rtArmFin(s,500);
+  if(sc.turnComplete){CV.resp=Math.max(0,CV.resp-1);setTimeout(()=>cvFlushQ(false),0);}
+  if(sc.interrupted){cvStopPlay();if(CV.curDoc){CV.curDoc.cut=true;CV.curDoc.live=false;cvPaint(CV.curDoc);}CV.curDoc=null;CV.special=null;}
+  if(sc.turnComplete){const e=CV.curDoc;if(e){e.live=false;cvPaint(e);if(!e.tr.trim())CV.lateDoc={e,at:performance.now()};}CV.curDoc=null;CV.special=null;}
 }
-function rtArmFin(s,ms){if(s.held)return;clearTimeout(s.finT);s.finT=setTimeout(()=>rtFinalize(s,false),ms);}
-function rtFinalize(s,force){
-  clearTimeout(s.finT);const h=s.turn;if(!h)return;if(s.held&&!force)return;
-  s.turn=null;const e=h.entry;if(e){e.live=false;e.src=e.src.trim();e.tr=e.tr.trim();}
-  if(e&&!e.src&&!e.tr){rtDropEntry(e);rtStatus('통역할 말이 감지되지 않았습니다.');return;}
-  rtPaintEntry(e);
-  const f=x=>x?((x-h.tVoice)/1000).toFixed(1)+'s':'-';
-  const lat='⏱ 말 시작→첫 번역음 '+(h.tOut&&h.tVoice?((h.tOut-h.tVoice)/1000).toFixed(1)+'s':'-')+' · 말 끝→마지막 번역음 '+(h.tLast&&h.rel?((h.tLast-h.rel)/1000).toFixed(1)+'s':'-');
-  RT.lat=lat;rtStatus(lat+' · '+(s.eng==='lt'?'Live Translate':'gemini-4-live'));rtCostPaint();
-  s.last={h,at:performance.now()};
-  if(h.dir==='doc')rtFullPaint();
-  if(e&&rtTruncated(e)){e.warn='⚠️ 번역 끝이 잘렸을 수 있어 자막으로 다시 확인합니다…';rtPaintEntry(e);rtVerify(h);}
+function cvDedup(t){const seen=new Set();return (t.match(/[^.?!。？！]+[.?!。？！]?/g)||[]).map(x=>x.trim()).filter(x=>{if(!x)return false;const k=x.replace(/\s+/g,'');if(seen.has(k))return false;seen.add(k);return true;}).join(' ');}
+function cvTake(e){const us=CV.pend.splice(0);if(!us.length&&CV.uOut&&!CV.uOut.entry)us.push(CV.uOut);e.us=(e.us||[]).concat(us);us.forEach(u=>u.entry=e);e.src=cvDedup(e.us.map(u=>u.src.trim()).filter(Boolean).join(' '));if(e.dir==='doc')e.ko=e.src;}
+function cvOutEntry(){
+  if(CV.curDoc)return CV.curDoc;
+  if(CV.lateDoc&&performance.now()-CV.lateDoc.at<2000&&!CV.lateDoc.e.tr){const e=CV.lateDoc.e;CV.lateDoc=null;e.live=true;return CV.curDoc=e;} // 늦게 온 자막은 같은 말풍선에
+
+  if(CV.special){const e=CV.special;e.tr='';e.cut=false;e.live=true;return CV.curDoc=e;}
+  const e=cvEntry('doc');e.live=true;cvTake(e);cvPaint(e);return CV.curDoc=e;
 }
-function rtTerm(t){return /[.?!。？！…)"'」』]\s*$/.test(t.trim());}
-function rtSents(t){return (t.match(/[.?!。？！]/g)||[]).length;}
-// Live Translate 는 마지막 절을 가끔 빠뜨림 → 끝 문장부호가 없거나 문장 수가 원문보다 적으면 자막 경로(Flash-Lite 1회, 약 0.1센트)로 완전본을 따로 만들어 보여줌
-function rtTruncated(e){return !!e.src&&!!e.tr&&(!rtTerm(e.tr)||rtSents(e.tr)<rtSents(e.src));}
-async function rtVerify(h){
-  const e=h.entry;if(!e||!h.pcm.length)return;
-  const ghost={dir:h.dir,pcm:h.pcm,sentSec:h.sentSec,rel:performance.now(),entry:{dir:h.dir,src:'',tr:'',el:null,pending:true},verify:true};
-  await rtTextTurn(ghost);const g=ghost.entry;
-  if(g.tr&&!g.tr.startsWith('⚠️')){e.tr2=g.tr;e.warn='⚠️ 음성 번역 끝이 잘려 📄 자막 확인본을 함께 표시합니다. 환자에게는 자막 확인본을 보여주세요.';}
-  else e.warn='⚠️ 음성 번역 끝이 잘렸을 수 있습니다 — 다시 말씀하세요.';
-  rtPaintEntry(e);
+function cvHangulRatio(t){const h=(t.match(/[\uac00-\ud7a3]/g)||[]).length,l=(t.match(/[A-Za-z\u0400-\u04ff\u4e00-\u9fff\u3040-\u30ff\u00c0-\u024f]/g)||[]).length;return h+l?h/(h+l):0;}
+function cvPatEntry(a){
+  const srcNow=CV.pend.map(u=>u.src).join(' ')||(CV.uOut&&CV.uOut.src)||'';
+  if(srcNow.length>=6&&cvHangulRatio(srcNow)>0.6){ // 안전장치: 한국어(의사)인데 환자로 잘못 분류 → 의사 말로 기록하고 환자에게 다시 전달
+    const e=cvEntry('doc');cvTake(e);e.ko=e.ko||srcNow;cvPaint(e);cvTextToPatient(e,'REPEAT',e.ko);return;}
+  const u=CV.uOut||CV.u||{src:''};const dt=cvLatMark();
+  let e=!CV.pend.length&&u.entry&&u.entry.dir==='pat'?u.entry:null;
+  const lit=(a.literal_ko||'').trim(),cl=(a.clinical_ko||'').trim();
+  if(e){e.lit+=(e.lit?' ':'')+lit;e.clin+=(e.clin?' · ':'')+cl;}else{e=cvEntry('pat');e.lit=lit;e.clin=cl;cvTake(e);}
+  cvPaint(e);cvStatus(dt?'⏱ 말 끝→한국어 정리 '+dt+'s':'📝 환자 말 정리됨');
 }
-function rtLiveCost(h){
-  const r=RT_RATE[h.eng];if(!r)return;const min=h.sentSec/60;
-  // 실측(LT): 응답 토큰 = 보낸 오디오 초 × 25 → 입·출력 모두 '보낸 초'에 비례. gemini-4-live 도 같은 근사.
-  RT.cost.usd+=min*(r.inM+r.outM);RT.cost.liveSec+=h.sentSec;rtCostPaint();
-}
-function rtCloseSess(dir,why){const s=RT.sess[dir];if(!s)return;RT.sess[dir]=null;s.dead=true;clearTimeout(s.finT);try{s.ws.close(1000);}catch(e){}}
-function rtCloseAll(why){clearTimeout(RT.idleT);['doc','pat'].forEach(d=>rtCloseSess(d,why));if(!RT.held)rtMicClose();rtStopPlay();if(why&&why!=='페이지 종료'&&why!=='새 환자')rtStatus('연결을 닫았습니다('+why+'). 다음에 누르면 자동으로 다시 연결됩니다.');}
-function rtIdleArm(){clearTimeout(RT.idleT);RT.idleT=setTimeout(()=>{if(RT.held)return;if(Object.values(RT.sess).some(s=>s&&s.turn))return rtIdleArm();rtCloseAll('유휴 '+RT.cfg.idle+'초');},RT.cfg.idle*1000);}
-// ---------- 번역음 재생 (무음 프레임은 건너뜀) ----------
-function rtPlayB64(b64,dir){
-  const bin=atob(b64),n=bin.length>>1;if(!n)return false;
-  const f=new Float32Array(n);let pk=0;for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&0x8000)v-=0x10000;v/=32768;f[i]=v;const a=v<0?-v:v;if(a>pk)pk=a;}
-  if(pk<0.01)return false;
-  const ctx=RT.play.ctx;if(!ctx)return true;
+// ---------- 재생 ----------
+function cvPlayB64(b64){
+  const bin=atob(b64),n=bin.length>>1;if(!n)return false;const f=new Float32Array(n);let pk=0;
+  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&0x8000)v-=0x10000;v/=32768;f[i]=v;const a=v<0?-v:v;if(a>pk)pk=a;}
+  if(pk<0.002)return false;const ctx=CV.play.ctx;if(!ctx)return true;
   const b=ctx.createBuffer(1,n,24000);b.copyToChannel(f,0);const src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);
-  const at=Math.max(ctx.currentTime+0.03,RT.play.t);src.start(at);RT.play.t=at+b.duration;RT.play.srcs.push(src);src.onended=()=>{const i=RT.play.srcs.indexOf(src);if(i>=0)RT.play.srcs.splice(i,1);};
-  return true;
+  const at=Math.max(ctx.currentTime+0.03,CV.play.t);src.start(at);CV.play.t=at+b.duration;CV.play.srcs.push(src);CV.play.n=(CV.play.n||0)+1;
+  src.onended=()=>{const i=CV.play.srcs.indexOf(src);if(i>=0)CV.play.srcs.splice(i,1);};return true;
 }
-function rtStopPlay(){RT.play.srcs.splice(0).forEach(s=>{try{s.stop();}catch(e){}});RT.play.t=0;}
-// ---------- 자막 경로: 한 턴 → Gemini Flash(-Lite) 1회 호출 (음성 없음, 대체/최저가) ----------
-function rtWav16(chunks){
-  let n=0;chunks.forEach(c=>n+=c.length);const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
-  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+function cvStopPlay(){CV.play.srcs.splice(0).forEach(s=>{try{s.stop();}catch(e){}});CV.play.t=0;try{speechSynthesis.cancel();}catch(e){}}
+function cvSpeakLocal(text){try{if(!text||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(text);u.lang=cvBcp();speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+// ---------- 대화 기록 ----------
+function cvEntry(dir){const e={dir,src:'',ko:'',tr:'',lit:'',clin:'',cut:false,live:false,t:Date.now()};CV.log.push(e);cvPaint(e);return e;}
+function cvEsc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function cvPaint(e){
+  const box=$cv('cvLog');if(!box)return;
+  if(!e.el){e.el=document.createElement('div');box.appendChild(e.el);}
+  e.el.className='rt-b cv-b '+(e.dir==='pat'?'pat':e.dir==='plan'?'plan':'doc')+(e.live?' live':'');
+  const L=langInfo(CV.cfg.lang);let h='';
+  if(e.dir==='pat'){h='<div class="who">🧑 환자 — 의학용어 정리</div><div class="main">'+cvEsc(e.clin||e.lit||'…')+'</div><div class="lit">직역: '+cvEsc(e.lit)+(e.src?'\n원문: '+cvEsc(e.src):'')+'</div>';}
+  else{h='<div class="who">'+(e.dir==='plan'?'📋 치료 계획 설명':'🩺 의사')+' → '+L.flag+' '+cvEsc(L.name)+'</div>'+(e.ko?'<div class="ko">'+cvEsc(e.ko)+'</div>':'')+'<div class="main">'+cvEsc(e.tr||'…')+'</div>'+
+    (e.cut?'<div class="cut">✂️ 끼어들기로 중간에 멈춤</div><div class="acts"><button class="btn-sm">🔁 다시 전달</button></div>':'');}
+  e.el.innerHTML=h;const rb=e.el.querySelector('.acts button');if(rb)rb.onclick=()=>cvRelay(e);
+  box.scrollTop=box.scrollHeight;
+}
+function cvDrop(e){const i=CV.log.indexOf(e);if(i>=0)CV.log.splice(i,1);if(e.el)e.el.remove();if(CV.curDoc===e)CV.curDoc=null;}
+function cvClear(){CV.log.length=0;CV.pend=[];CV.lastSeg=null;CV.resp=0;const b=$cv('cvLog');if(b)b.replaceChildren();CV.curDoc=null;CV.special=null;CV.cost={usd:0,turns:0};cvCostPaint();cvFullPaint();cvStatus('대화를 지웠습니다.');}
+function cvReset(){cvStop(true);cvCloseSess('');cvClear();}
+function rtReset(){cvReset();}
+// ---------- 다시 전달 · 치료 계획 설명 (의사가 쓴/말한 내용만) ----------
+async function cvTextToPatient(e,tag,text){
+  if(!CV.play.ctx){try{CV.play.ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});}catch(_){CV.play.ctx=new (window.AudioContext||window.webkitAudioContext)();}}
+  if(CV.play.ctx.state==='suspended')await CV.play.ctx.resume();
+  if(!(await ensureKeyFor('gemini'))||!getKey('gemini')){showToast('🔐 Gemini 키가 필요합니다');return;}
+  cvStopPlay();e.tr='';e.cut=false;e.live=true;cvPaint(e);
+  if(cvPath()==='live'){
+    const s=cvSession();CV.curDoc=null;CV.special=e;CV.tEnd=performance.now();
+    CV.resp++;cvWs(s,{clientContent:{turns:[{role:'user',parts:[{text:'['+tag+'] '+(tag==='PLAN'?'Explain this treatment plan to the patient in '+cvLangName()+' in plain, patient-friendly words. Translate faithfully; keep every drug, dose, date and warning exactly; add nothing, no extra advice. Plan: ':'Interpret these doctor\'s words again for the patient in '+cvLangName()+', refined and polite, same meaning: ')+text}]}],turnComplete:true}});
+    cvStatus('🗣 환자 언어로 설명 중…');cvIdleArm();return;
+  }
+  try{const t0=performance.now();const j=await cvFlash('Translate the doctor\'s Korean text into '+cvLangName()+' for the patient, in plain, polite, patient-friendly words. Translate faithfully: keep every drug name, dose, number, date and warning exactly; add nothing; no advice of your own. Return ONLY JSON {"tr":"..."}',[{text:text}],{type:'OBJECT',properties:{tr:{type:'STRING'}},required:['tr']});
+    e.tr=(j.tr||'').trim();e.live=false;cvPaint(e);cvFullPaint();cvSpeakLocal(e.tr);cvStatus('⏱ 자막 '+((performance.now()-t0)/1000).toFixed(1)+'s (자막 모드 · 브라우저 음성)');}
+  catch(err){e.live=false;e.tr='⚠️ 실패: '+String(err.message||err).slice(0,100);cvPaint(e);}
+}
+function cvRelay(e){if(!e.ko){showToast('⚠️ 원래 한국어 문장이 없습니다');return;}cvTextToPatient(e,'REPEAT',e.ko);}
+function cvPlanSay(){const t=$cv('cvPlan').value.trim();if(!t){showToast('⚠️ 설명할 치료 계획을 쓰거나 붙여넣으세요');return;}const e=cvEntry('plan');e.ko=t;cvTextToPatient(e,'PLAN',t);cvFullOpen();}
+function cvPlanFromSoap(){const cards=[...document.querySelectorAll('[id^="body_"]')];for(const c of cards){const p=sectionText(c.id.slice(5),'P');if(p){$cv('cvPlan').value=p;$cv('cvPlanBox').open=true;showToast('📋 SOAP P 가져옴 — 확인 후 🗣 환자에게 설명');return;}}showToast('⚠️ 먼저 SOAP을 만드세요 (P 단락 없음)');}
+// ---------- 자막 모드 / 대체 경로: 한 마디 → Flash-Lite 1회 ----------
+async function cvFlash(sys,parts,schema,retry){
+  const key=getKey('gemini');
+  const r=await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/models/'+CV_TXT.model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:Object.assign({temperature:0,responseMimeType:'application/json'},schema?{responseSchema:schema}:{})})},45000,null,0);
+  const d=await r.json();if(!r.ok)throw new Error(d.error&&d.error.message||r.status);
+  const um=d.usageMetadata||{};CV.cost.usd+=((um.promptTokenCount||300)*CV_TXT.inM+((um.candidatesTokenCount||80)+(um.thoughtsTokenCount||0))*CV_TXT.outM)/1e6;CV.cost.turns++;cvCostPaint();
+  const txt=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+  try{return JSON.parse(txt.replace(/^```json|```$/g,''));}catch(_){if(!retry)return cvFlash(sys,parts,schema,true);throw new Error('응답 형식 오류 — 다시 말씀해 주세요');}
+}
+function cvWav(chunks){let n=0;chunks.forEach(c=>n+=c.length);const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
-  let o=44;chunks.forEach(c=>{for(let i=0;i<c.length;i++,o+=2)v.setInt16(o,c[i],true);});return new Uint8Array(buf);
-}
-async function rtTextTurn(h){
-  const e=h.entry||rtEntry(h.dir,'text');h.entry=e;e.live=false;e.pending=true;e.src='';e.tr='';if(!h.verify)rtPaintEntry(e);
-  const M=RT_TXT[RT.cfg.tm]||RT_TXT.lite,L=rtLangInfo(),tgt=h.dir==='doc'?L.name+(L.native?' ('+L.native+')':''):'Korean';
-  const sys='You are a professional medical interpreter in a Korean spine/neurosurgery clinic. The speaker is '+(h.dir==='doc'?'the doctor (Korean) talking to a foreign patient':'a foreign patient talking to the doctor')+
-    '. Listen to the audio and return ONLY JSON {"src":"verbatim transcript in the original language","tr":"faithful, complete translation into '+tgt+'"}. '+
-    'Keep drug names, doses, numbers, units, dates and body parts exactly. Do not answer, explain, add or advise. If there is no speech, return {"src":"","tr":""}.';
-  const u8=rtWav16(h.pcm);let bin='';for(let k=0;k<u8.length;k+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(k,k+0x8000));
-  const t0=performance.now();
-  try{
-    if(!(await ensureKeyFor('gemini')))throw new Error('PIN 필요');const key=getKey('gemini');
-    const gc={temperature:0,responseMimeType:'application/json'};if(M.model==='gemini-3.8-flash')gc.thinkingConfig={thinkingLevel:'low'};
-    const r=await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/models/'+M.model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{inlineData:{mimeType:'audio/wav',data:btoa(bin)}}]}],generationConfig:gc})},45000,null,0);
-    const d=await r.json();if(!r.ok)throw new Error(d.error&&d.error.message||r.status);
-    const txt=((d.candidates&&d.candidates[0]&&d.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
-    let j={};try{j=JSON.parse(txt.replace(/^```json|```$/g,''));}catch(_){j={src:'',tr:txt};}
-    e.src=(j.src||'').trim();e.tr=(j.tr||'').trim();e.pending=false;
-    const um=d.usageMetadata||{};const pt=um.promptTokenCount||h.sentSec*25+200,ct=(um.candidatesTokenCount||60)+(um.thoughtsTokenCount||0);
-    RT.cost.usd+=(pt*M.inM+ct*M.outM)/1e6;RT.cost.txtTurns++;rtCostPaint();
-    if(h.verify)return;
-    if(!e.src&&!e.tr){rtDropEntry(e);rtStatus('통역할 말이 감지되지 않았습니다.');return;}
-    rtPaintEntry(e);const dt=((performance.now()-h.rel)/1000).toFixed(1);RT.lat='⏱ 말 끝→자막 '+dt+'s';rtStatus(RT.lat+' · '+M.model+' (자막 모드)');
-  }catch(err){e.pending=false;e.tr='⚠️ 통역 실패: '+String(err.message||err).slice(0,120);if(!h.verify){rtPaintEntry(e);rtStatus('통역 실패 — 다시 시도하세요');}}
+  let o=44;chunks.forEach(c=>{for(let i=0;i<c.length;i++,o+=2)v.setInt16(o,c[i],true);});const u8=new Uint8Array(buf);let b='';for(let k=0;k<u8.length;k+=0x8000)b+=String.fromCharCode.apply(null,u8.subarray(k,k+0x8000));return btoa(b);}
+async function cvTextTurn(seg,u){
+  const L=cvLangName();const t0=performance.now();cvStatus('💬 자막 통역 중…');
+  const sys='You are a professional medical interpreter between a Korean doctor and a '+L+'-speaking patient. Listen to the audio. If the speaker speaks Korean, it is the DOCTOR; otherwise it is the PATIENT. Return ONLY JSON: '+
+    '{"speaker":"doctor"|"patient","src":"verbatim transcript","tr":"(doctor only) the doctor\'s words in '+L+', refined into a clear polite natural clinical sentence; remove fillers; same meaning; add nothing","literal_ko":"(patient only) faithful Korean translation","clinical_ko":"(patient only) concise Korean clinical wording with medical terms; only what was said; no diagnosis"}. '+
+    'Keep drug names, doses, numbers and dates exactly. Never invent anything. If there is no speech return {"speaker":"none","src":""}.';
+  try{const S={type:'OBJECT',properties:{speaker:{type:'STRING',enum:['doctor','patient','none']},src:{type:'STRING',description:'verbatim transcript'},tr:{type:'STRING',description:'doctor only: refined polite translation for the patient'},literal_ko:{type:'STRING',description:'patient only: faithful Korean translation'},clinical_ko:{type:'STRING',description:'patient only: concise Korean clinical wording using medical terms (e.g. 요통, 좌측 하지 방사통, 족지 이상감각), as a doctor would chart it; only what was said'}},required:['speaker','src'],propertyOrdering:['speaker','src','tr','literal_ko','clinical_ko']};
+    const j=await cvFlash(sys,[{inlineData:{mimeType:'audio/wav',data:cvWav(seg.pcm)}}],S);const dt=((performance.now()-t0)/1000).toFixed(1);
+    if(j.speaker==='none'||(!j.src&&!j.tr&&!j.clinical_ko)){cvStatus('말이 감지되지 않았습니다.');return;}
+    if(j.speaker==='patient'){const e=cvEntry('pat');e.src=j.src||'';e.lit=j.literal_ko||'';e.clin=j.clinical_ko||j.literal_ko||'';u.entry=e;cvPaint(e);cvStatus('⏱ 말 끝→한국어 정리 '+dt+'s (자막 모드)');}
+    else{const e=cvEntry('doc');e.ko=j.src||'';e.tr=j.tr||'';u.entry=e;cvPaint(e);cvFullPaint();cvSpeakLocal(e.tr);cvStatus('⏱ 말 끝→환자 언어 자막 '+dt+'s (자막 모드 · 브라우저 음성)');}
+  }catch(err){cvStatus('⚠️ 통역 실패: '+String(err.message||err).slice(0,100));}
 }
 // ---------- 환자 화면(크게) ----------
-function rtFullOpen(){const f=document.getElementById('rtFull');f.style.display='flex';rtFullPaint();}
-function rtFullClose(){document.getElementById('rtFull').style.display='none';}
-function rtFullPaint(){
-  const f=document.getElementById('rtFull');if(!f||f.style.display!=='flex')return;
-  const e=RT.lastDoc;document.getElementById('rtFullTxt').textContent=e?(e.tr2||e.tr||(e.pending?'…':e.src)):'';
-  const last=[...RT.log].reverse().find(x=>x.dir==='pat'&&x.tr);document.getElementById('rtFullSub').textContent=last?'🧑 '+last.src+'\n→ '+last.tr:'';
-}
+function cvFullOpen(){const f=$cv('rtFull');f.style.display='flex';cvFullPaint();}
+function cvFullClose(){$cv('rtFull').style.display='none';}
+function cvFullPaint(){const f=$cv('rtFull');if(!f||f.style.display!=='flex')return;
+  const e=[...CV.log].reverse().find(x=>x.dir!=='pat'&&x.tr);$cv('rtFullTxt').textContent=e?e.tr:'';$cv('rtFullSub').textContent=e&&e.dir==='plan'?'📋':'';}
 // ---------- SOAP 로 넘기기 ----------
-function rtTranscript(inclSrc){
-  const out=['※ 실시간 AI 통역 기록입니다. 환자 발언은 기계 번역된 한국어이며 오류가 있을 수 있습니다.'];
-  RT.log.filter(e=>e.src||e.tr).forEach(e=>{
-    if(e.dir==='doc')out.push('의사: '+(e.src||e.tr));
-    else out.push('환자(통역): '+(e.tr||e.src)+(inclSrc&&e.src&&e.tr?' [원문: '+e.src+']':''));
+function cvTranscript(inclLit){
+  const out=['※ AI 대화 통역 기록. 의사 발언은 원래 한국어, 환자 발언은 AI가 한국어 의학용어로 정리한 것으로 오류가 있을 수 있음.'];
+  CV.log.forEach(e=>{
+    if(e.dir==='pat'){if(e.clin||e.lit)out.push('환자: '+(e.clin||e.lit)+(inclLit&&e.lit&&e.lit!==e.clin?' (직역: '+e.lit+')':''));}
+    else if(e.dir==='plan'){if(e.ko)out.push('의사(치료계획 설명): '+e.ko);}
+    else if(e.ko||e.tr)out.push('의사: '+(e.ko||'['+e.tr+']'));
   });
   return out.length>1?out.join('\n'):'';
 }
-function rtToSoap(run){
-  if(RT.held){showToast('⚠️ 말하기를 먼저 끝내세요');return;}
-  const t=rtTranscript(document.getElementById('rtInclSrc').checked);if(!t){showToast('⚠️ 통역 기록이 없습니다');return;}
+function cvToSoap(run){
+  const t=cvTranscript($cv('cvInclLit').checked);if(!t){showToast('⚠️ 대화 기록이 없습니다');return;}
   const ta=document.getElementById('inputTxt');ta.value=(ta.value.trim()?ta.value.trim()+'\n\n':'')+t;ta.dispatchEvent(new Event('input',{bubbles:true}));
   if(typeof switchInput==='function')try{switchInput('type');}catch(e){}
   ta.scrollIntoView({behavior:'smooth',block:'center'});
-  if(run){showToast('🧼 통역 기록을 넣고 SOAP 변환을 시작합니다');runAll();}else showToast('📝 통역 기록을 ② 진료 내용에 넣었습니다 — 수정 후 🧼 SOAP 변환');
+  if(run){showToast('🧼 대화 기록을 넣고 SOAP 변환을 시작합니다');runAll();}else showToast('📝 대화 기록을 ② 진료 내용에 넣었습니다 — 수정 후 🧼 SOAP 변환');
 }
-
-rtInit();
+cvInit();
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')runAll();});
 
 init();
