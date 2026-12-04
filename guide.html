@@ -51,11 +51,12 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 
 <h1>🧼 <span>비누제조기</span> Personal 사용 설명서</h1>
-<p class="ver">v4.1 · 2026년 12월 4일 · 앱 버전 v57.1 Personal 기준 · 💬 진료 대화 하나로 통합(한국어 자막 ↔ 외국어 자동 통역) + 🧾 EMR 기록 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
+<p class="ver">v4.2 · 2026년 12월 4일 · 앱 버전 v58 Personal 기준 · 💬 진료 대화 하나로 통합(한국어 자막 ↔ 외국어 자동 통역) + 🧾 EMR 기록 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
 
 <div class="toc">
   <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">📋 목차</div>
-  <a href="#conv" style="color:#22c55e;font-weight:700">💬 진료 대화 — 자동 통역 · 🧾 EMR 기록 (v54~v57.1)</a>
+  <a href="#howto" style="color:#22c55e;font-weight:700">📋 화면 구성 · 사용법 (v58)</a>
+  <a href="#conv" style="color:#22c55e;font-weight:700">💬 진료 대화 — 자동 통역 · 🧾 EMR 기록 (v54~v58)</a>
   <a href="#nari" style="color:#e879f9;font-weight:700">0. 🌸 Personal — Nari 실시간 자막</a>
   <a href="#foreign" style="color:#fbbf24;font-weight:700">🌐 외국인 환자 · 🗣️ 환자에게 말하기 (v52)</a>
   <a href="#what">1. 비누제조기가 뭔가요?</a>
@@ -75,7 +76,18 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 
 <h2 id="conv" style="border-color:#22c55e">💬 대화 통역 — 의사 ↔ 외국인 환자 (v54 · v55) · 🇰🇷 한국인 환자 (v56)</h2>
 <div class="card">
-  <h3>🆕 v57.1 — 고를 것 없이 하나로: 한국어면 자막, 외국어면 자동 통역</h3>
+    <h3>🆕 v58 — 설정 · 1. 환자와 대화 · 2. SOAP 작성</h3>
+  <div class="card" id="howto" style="margin:8px 0 14px">
+    <p><strong>화면 구성 (한눈에)</strong></p>
+    <ol>
+      <li><strong>⚙️ 설정</strong> (맨 위, 처음 한 번만 열고 이후엔 접힘) — API 키, 진료과, SOAP용 AI, 환자 언어·통역 방식·목소리.</li>
+      <li><strong>1. 환자와 대화</strong> — ▶ 시작, 상태 칩(한국어 자막만 / 통역 중), 고정 높이 대화창. 한국어면 자막만, 외국어면 자동 통역(v57.2와 동일). 타이핑·마이크·파일·영상은 대화창 아래 접은 칸.</li>
+      <li><strong>2. SOAP 작성</strong> — <strong>🧼 SOAP 작성</strong>이 대화를 EMR 서식(S/O/A/P)으로 정리합니다. 여러 AI 비교는 옆 버튼. 📋 복사 후 EMR에 붙여넣기.</li>
+      <li>다음 환자는 <strong>🆕 새 환자</strong>.</li>
+    </ol>
+    <p>처음 한 번만: 🔑 API 키 입력 → 🩺 진료과 선택 + 💾 저장. 체크한 AI가 동시에 SOAP을 쓰면 단락별로 복사할 수 있습니다.</p>
+    <p>⚠️ AI 결과는 초안입니다 — 검토·수정 후 EMR에 입력하세요. 약 이름·용량·숫자는 반드시 다시 확인하세요. 본 소프트웨어는 의료기기가 아니며 기록 보조입니다.</p>
+  </div>
   <p><strong>v57.1:</strong> 환자 말 바로 다음에 이어진 의사 말이 통역·EMR P에서 빠지던 문제를 고쳤습니다. 각 마디를 따로 보내고, 전사가 안 오면 대체 경로로 한국어를 남깁니다.</p>
   <ul>
     <li>기본은 <strong>의사 한국어 · 환자 한국어</strong>. 그냥 <strong>▶ 대화 시작</strong>만 누르세요. 위 칩이 <span style="color:#22c55e;font-weight:700">🇰🇷 한국어 대화 · 자막만</span>이면 아래 "한국인 환자" 방식(번역·음성 없음)으로 받아 적습니다.</li>
@@ -475,7 +487,8 @@ P)
 <h2 id="log">13. 변경 이력 (요약)</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>핵심</th></tr>
-  <tr style="background:rgba(245,158,11,.1)"><td><strong>v57.1 Personal</strong></td><td>12/4</td><td><strong>💬 진료 대화 하나로</strong> — 기본 한국어(자막만), 외국어 환자 자동 감지 → 자동 통역 전환 · 상태 칩 · ↩ 한국어로 · <strong>🧾 EMR 기록</strong>(S/O/A/P 평문, O/A/P는 의사 말 근거만, 없으면 (의사 입력), 📋 복사) · 환자 말 직후 의사 말 유실 수정(마디별 전송·ack·대체 경로) · 모바일 첫 탭 오디오 깨우기</td></tr>
+  <tr style="background:rgba(245,158,11,.1)"><td><strong>v58 Personal</strong></td><td>12/4</td><td><strong>화면 재구성</strong> — 긴 사용법 문구 제거, ⚙️ 설정(접힘) → <strong>1. 환자와 대화</strong>(작은 글씨·고정 대화창) → <strong>2. SOAP 작성</strong>. 통역 기능은 v57.2와 동일. 사용법은 이 설명서로 이동.</td></tr>
+  <tr><td><strong>v57.2 Personal</strong></td><td>12/4</td><td>통역 화자 오분류 수정(입력 글자 우선, 한글이면 의사로 재통역). <strong>💬 진료 대화 하나로</strong> — 기본 한국어(자막만), 외국어 환자 자동 감지 → 자동 통역 전환 · 상태 칩 · ↩ 한국어로 · <strong>🧾 EMR 기록</strong>(S/O/A/P 평문, O/A/P는 의사 말 근거만, 없으면 (의사 입력), 📋 복사) · 환자 말 직후 의사 말 유실 수정(마디별 전송·ack·대체 경로) · 모바일 첫 탭 오디오 깨우기</td></tr>
   <tr style="background:rgba(34,197,94,.1)"><td><strong>v56 Personal</strong></td><td>12/4</td><td><strong>🇰🇷 한국인 환자 대화 기록</strong> — 번역·음성 없이 의사·환자 대화를 받아 적고 내용으로 의사/환자 자동 구분(⇄ 한 번에 수정) · 군말만 제거 · 양쪽 색 강조 · 한 줄 요약 · 대화 전체 → SOAP · 치료 계획 큰 글씨</td></tr>
   <tr style="background:rgba(34,197,94,.08)"><td><strong>v55 Personal</strong></td><td>12/4</td><td><strong>💬 환자 말 전체 번역 + 색 강조</strong> — 병명 요약 대신 환자가 한 말 전체를 한국어로 · 말하는 동안 실시간 번역 미리보기 · 위험신호(빨강)·증상(주황)·부위(파랑)·시기(보라)·약/알레르기(초록)·과거력(청록) 굵게 · 범례 · 한 줄 요약 칩 · 응답이 취소된 환자 말은 자동으로 다시 번역</td></tr>
   <tr style="background:rgba(34,197,94,.05)"><td><strong>v54 Personal</strong></td><td>12/4</td><td><strong>💬 자연 대화 통역</strong> — Gemini Live 1세션 · 의사 말 다듬어 환자 언어 음성 · 핸즈프리 자동 감지 + 누르고 말하기 · 끼어들기/이어 말하기 · 치료 계획 설명 · 대화→SOAP · 자막만 모드·자동 대체 · 실시간 비용</td></tr>
@@ -497,7 +510,7 @@ P)
 </table>
 
 <div class="footer">
-  🧼 비누제조기 Personal v57.1 · 설명서 v4.1 · 2026-12-04<br>
+  🧼 비누제조기 Personal v58 · 설명서 v4.2 · 2026-12-04<br>
   <a href="https://github.com/schockwave720/soap" style="color:var(--accent)">github.com/schockwave720/soap</a> · <a href="./index.html" style="color:var(--accent)">← 비누제조기로 돌아가기</a>
 </div>
 
