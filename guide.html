@@ -51,11 +51,11 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 
 <h1>🧼 <span>비누제조기</span> Personal 사용 설명서</h1>
-<p class="ver">v4.5 · 2026년 12월 7일 · 앱 버전 v60.1 Personal 기준 · 한 화면(세팅 → 환자 대화 → EMR SOAP 변환 → 환자 설명 TTS) · 💬 진료 대화 하나로 통합(한국어 자막 ↔ 외국어 자동 통역) + 🧾 EMR 기록 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
+<p class="ver">v4.6 · 2026년 12월 7일 · 앱 버전 v60.2 Personal 기준 · 한 화면(세팅 → 환자 대화 → EMR SOAP 변환 → 환자 설명 TTS) · 💬 진료 대화 하나로 통합(한국어 자막 ↔ 외국어 자동 통역) + 🧾 EMR 기록 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
 
 <div class="toc">
   <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">📋 목차</div>
-  <a href="#howto" style="color:#22c55e;font-weight:700">📋 한 화면 · 사용법 (v60.1)</a>
+  <a href="#howto" style="color:#22c55e;font-weight:700">📋 한 화면 · 사용법 (v60.2)</a>
   <a href="#conv" style="color:#22c55e;font-weight:700">💬 진료 대화 — 자동 통역 · 🧾 EMR 기록 (v54~v58)</a>
   <a href="#nari" style="color:#e879f9;font-weight:700">0. 🌸 Personal — Nari 실시간 자막</a>
   <a href="#foreign" style="color:#fbbf24;font-weight:700">🌐 외국인 환자 · 🗣️ 환자에게 말하기 (v52)</a>
@@ -76,8 +76,13 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 
 <h2 id="conv" style="border-color:#22c55e">💬 대화 통역 — 의사 ↔ 외국인 환자 (v54 · v55) · 🇰🇷 한국인 환자 (v56)</h2>
 <div class="card">
-    <h3>🆕 v60.1 — 세팅 → 환자 대화(실시간 문서) → EMR SOAP 변환 → 환자 설명 TTS</h3>
+    <h3>🆕 v60.2 — 세팅 → 환자 대화(실시간 문서) → EMR SOAP 변환 → 환자 설명 TTS</h3>
   <div class="card" id="howto" style="margin:8px 0 14px">
+    <div class="card" style="margin:8px 0;border-color:#22c55e"><p><strong>🆕 v60.2 추가</strong></p>
+    <ul>
+      <li><strong>한국어 받아쓰기</strong>: 실시간 첫 줄은 더 정확한 가벼운 모델(gemini-3.1-flash-lite) + 척추·외래 용어 힌트. 말이 끝나면 조용히 한 번 더 받아써서(기본 gemini-3.7-flash) 그 줄을 고치고 ↻으로 표시합니다. ⚙️ 세팅 → 음성·모델에서 켜고 끄거나 모델을 바꿀 수 있습니다.</li>
+      <li><strong>🧾 EMR SOAP 변환 결과</strong> 맨 위에 큰 버튼 다섯 개가 고정됩니다: <strong>S · O · A · P · 📋 전체 복사</strong>. 누르면 ✓ 복사됨이 뜨고, S) O) A) P) 제목이 붙은 일반 글자가 복사되어 EMR에 붙여넣을 수 있습니다.</li>
+    </ul></div>
     <div class="card" style="margin:8px 0;border-color:#22c55e"><p><strong>🆕 v60.1 추가 (v60 문제 수정)</strong></p>
     <ul>
       <li><strong>상태 표시줄</strong>: ▶ 대화 시작 아래에 <strong>대기 · 마이크 연결 중 · 듣는 중 · 말소리 감지 · 받아쓰는 중</strong>이 항상 보입니다. 오류는 <strong>빨간 줄</strong>로 이유와 함께 화면에 남습니다(마이크 권한, 키 오류, 모델 없음, 네트워크 등). 마이크 신호가 2.5초간 없거나 9초간 너무 조용하면 자동으로 안내하고 민감도를 올립니다.</li>
@@ -501,7 +506,8 @@ P)
 <h2 id="log">13. 변경 이력 (요약)</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>핵심</th></tr>
-  <tr style="background:rgba(0,180,216,.12)"><td><strong>v60.1 Personal</strong></td><td>12/7</td><td>v60 수정 — 실시간 상태 표시·빨간 오류 줄, 마이크 감시·자동 민감도, 🎙 병력 녹음(길게 녹음→전체 받아쓰기→EMR), STT/TTS 모델 선택·직접 입력 복구.</td></tr>
+  <tr style="background:rgba(0,180,216,.12)"><td><strong>v60.2 Personal</strong></td><td>12/7</td><td>한국어 받아쓰기 정확도(2차 정밀·용어 힌트·기본 모델 변경) · EMR SOAP 복사 버튼 5개를 크고 고정되게 (S/O/A/P/전체, ✓ 피드백, 일반 글자).</td></tr>
+  <tr style="background:rgba(0,180,216,.06)"><td><strong>v60.1 Personal</strong></td><td>12/7</td><td>v60 수정 — 실시간 상태 표시·빨간 오류 줄, 마이크 감시·자동 민감도, 🎙 병력 녹음(길게 녹음→전체 받아쓰기→EMR), STT/TTS 모델 선택·직접 입력 복구.</td></tr>
   <tr style="background:rgba(0,180,216,.06)"><td><strong>v60 Personal</strong></td><td>12/7</td><td><strong>한 화면</strong> — 대화 시작과 진료내용 입력·녹음을 하나로: 말하는 대로 실시간 문서, 직접 입력·줄 수정도 같은 문서에. <strong>🧾 EMR SOAP 변환</strong> 버튼(화자 재확인 + S/O/A/P 복사) → <strong>🗣 환자 설명용 TTS</strong>(의사 A·P → 쉬운 말 → 의사 ✓ → 환자 화면+환자 언어 음성, 자유 입력 읽어주기, 환자 음성 답변 통역). 별도 단계 화면 제거. SOAP 버튼이 대화를 못 보던 문제 수정.</td></tr>
   <tr style="background:rgba(34,197,94,.1)"><td><strong>v59 Personal</strong></td><td>12/5</td><td><strong>4단계</strong>(세팅 · 환자 대화 · EMR 변환 · 치료계획 설명). ▶ 대화 시작을 가장 크게. 받아쓰기 그대로(요약·의역 없음, 숫자 말한 그대로). 의사/환자: 줄 앞 이름 탭 · 말하는 사람 고정 · 의사/환자 두 버튼 누르고 말하기 · EMR 전 대화 전체로 재확인. 작은 줄 대화창(14px), 환자 증상 색. 4단계 설명 대화(쉬운 말은 의사 확인 후 환자 화면, 외국인은 통역) → EMR P. 세팅에서 경력·병원명 등 제거. 4개 AI 조언 반영.</td></tr>
   <tr style="background:rgba(245,158,11,.1)"><td><strong>v58 Personal</strong></td><td>12/4</td><td><strong>화면 재구성</strong> — 긴 사용법 문구 제거, ⚙️ 설정(접힘) → <strong>1. 환자와 대화</strong>(작은 글씨·고정 대화창) → <strong>2. SOAP 작성</strong>. 통역 기능은 v57.2와 동일. 사용법은 이 설명서로 이동.</td></tr>
@@ -527,7 +533,7 @@ P)
 </table>
 
 <div class="footer">
-  🧼 비누제조기 Personal v60.1 · 설명서 v4.5 · 2026-12-07<br>
+  🧼 비누제조기 Personal v60.2 · 설명서 v4.6 · 2026-12-07<br>
   <a href="https://github.com/schockwave720/soap" style="color:var(--accent)">github.com/schockwave720/soap</a> · <a href="./index.html" style="color:var(--accent)">← 비누제조기로 돌아가기</a>
 </div>
 
