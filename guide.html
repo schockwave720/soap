@@ -51,11 +51,11 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 
 <h1>🧼 <span>비누제조기</span> Personal 사용 설명서</h1>
-<p class="ver">v4.7 · 2026년 12월 7일 · 앱 버전 v60.3 Personal 기준 · 한 화면(세팅 → 환자 대화 → EMR SOAP 변환 → 환자 설명 TTS) · 💬 진료 대화 하나로 통합(한국어 자막 ↔ 외국어 자동 통역) + 🧾 EMR 기록 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
+<p class="ver">v4.8 · 2026년 12월 7일 · 앱 버전 v60.4 Personal 기준 · 한 화면(세팅 → 환자 대화 → EMR SOAP 변환 → 환자 설명 TTS) · 💬 진료 대화 하나로 통합(한국어 자막 ↔ 외국어 자동 통역) + 🧾 EMR 기록 · 🌐 외국인 환자 모드 + 🗣️ 환자에게 말하기(번역·음성) + 🌸 Nari 클라우드 + 🩺 의학용어 교정</p>
 
 <div class="toc">
   <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">📋 목차</div>
-  <a href="#howto" style="color:#22c55e;font-weight:700">📋 한 화면 · 사용법 (v60.3)</a>
+  <a href="#howto" style="color:#22c55e;font-weight:700">📋 한 화면 · 사용법 (v60.4)</a>
   <a href="#conv" style="color:#22c55e;font-weight:700">💬 진료 대화 — 자동 통역 · 🧾 EMR 기록 (v54~v58)</a>
   <a href="#nari" style="color:#e879f9;font-weight:700">0. 🌸 Personal — Nari 실시간 자막</a>
   <a href="#foreign" style="color:#fbbf24;font-weight:700">🌐 외국인 환자 · 🗣️ 환자에게 말하기 (v52)</a>
@@ -76,9 +76,17 @@ pre{font-family:'JetBrains Mono',monospace;background:var(--surface2);border:1px
 
 <h2 id="conv" style="border-color:#22c55e">💬 대화 통역 — 의사 ↔ 외국인 환자 (v54 · v55) · 🇰🇷 한국인 환자 (v56)</h2>
 <div class="card">
-    <h3>🆕 v60.3 — 세팅 → 환자 대화(실시간 문서) → EMR SOAP 변환 → 환자 설명 TTS</h3>
+    <h3>🆕 v60.4 — 세팅 → 환자 대화(실시간 문서) → EMR SOAP 변환 → 환자 설명 TTS</h3>
   <div class="card" id="howto" style="margin:8px 0 14px">
-    <div class="card" style="margin:8px 0;border-color:#22c55e"><p><strong>🆕 v60.3 추가</strong></p>
+    <div class="card" style="margin:8px 0;border-color:#38bdf8"><p><strong>🆕 v60.4 추가 — 외국인 환자 통역 · 읽어주기 고침 · 영어 EMR · 설명 이어가기</strong></p>
+    <ul>
+      <li><strong>🔊 환자에게 읽어주기 고침</strong>: 예전에는 한국인 환자일 때 “한국어도 소리로” 칸이 꺼져 있으면(기본) 버튼을 눌러도 <strong>소리가 전혀 나지 않았습니다</strong>. 이제 누르면 항상 읽습니다 — 먼저 <strong>AI 음성(Gemini TTS)</strong>, 실패하면 자동으로 <strong>브라우저 음성</strong>. 버튼 아래 줄에 “AI 음성 만드는 중 / 읽는 중 / 다 읽었습니다 / 실패 이유”가 보이고, <strong>⏹ 멈춤</strong>이 있습니다. 소리만 끄려면 <strong>👁 화면만</strong>. 폰에서 “화면을 한 번 누른 뒤 다시”가 뜨면 화면을 누르고 🔊를 다시 누르세요. 그 기기에 환자 언어 음성이 없으면 그렇게 알려 줍니다. 읽는 동안은 마이크를 듣지 않습니다(에코 방지).</li>
+      <li><strong>🌐 외국인 환자 통역</strong>: 대화 화면의 <strong>환자</strong> 목록에서 언어를 고르거나(영어·중국어·베트남어·러시아어·몽골어·일본어·태국어·우즈베크어·카자흐어·인도네시아어·필리핀어·네팔어·캄보디아어 등 26개), 기본값 “한국어 · 자동 감지”로 두면 외국어가 들릴 때 자동으로 바뀝니다. 의사가 한국어로 말하면 <strong>① 설명식 쉬운 한국어로 바꾸고(✨, 끌 수 있음) ② 환자 언어로 번역해 ③ 소리로</strong> 들려주고, 대화 화면 위 <strong>🧑 환자 화면</strong> 칸에 번역이 <strong>크게</strong> 나옵니다(⛶ 크게 = 전체 화면). 환자가 자기 말로 답하면 한국어로 바뀌어 대화 문서에 들어갑니다.</li>
+      <li><strong>번역 엔진</strong> (⚙️ 세팅 → 💬 대화 · 통역 → 통역 엔진): <strong>자동(기본)</strong> = Google 번역 키가 되면 Google 번역, 안 되면 Gemini. ⚙️ API 키에 <strong>🌐 Google 번역 (Cloud Translation API)</strong> 키를 넣으세요(Google Cloud 콘솔에서 Cloud Translation API 사용 설정 후 API 키). 비워 두면 Gemini 키로 한 번 시도합니다(그 키의 프로젝트에 Translation API가 켜져 있어야 됨). 옆에 “✓ Google 번역 사용 중 / ⚠️ 안 됨 → Gemini 사용”이 보입니다. 진료 중 Google이 실패하면 그 줄은 Gemini 번역으로 대신 말하고 빨간 줄로 알립니다. <strong>💎 Gemini</strong>를 고르면 예전처럼 실시간 음성 통역(Live)입니다. 쉬운 말 바꾸기도 숫자·좌우·약 이름·부정이 새로 생기면 버리고 원래 말을 번역하며, 진단·조언을 더하지 않습니다.</li>
+      <li><strong>🧾 SOAP 언어</strong> (⚙️ 세팅 → ① EMR SOAP 변환 AI 선택 맨 위): <strong>한국어 EMR(기본)</strong> 또는 <strong>English EMR</strong>(S/O/A/P를 영어 의무기록 문체로). 규칙은 같습니다 — ICD·AI 진단 없음, 의사가 말한 것만, 의사가 “~것 같다”라고 했으면 영어도 suspected/probable. 영어에서 빈 칸은 “(MD to enter)”이고 복사 경고도 같습니다. 영어 SOAP에서 환자 설명을 불러오면 의사가 실제로 한 한국어 문장이 들어옵니다.</li>
+      <li><strong>📋 치료·검사 설명 이어가기</strong>: SOAP을 만든 뒤 EMR 문서 위 <strong>▶ 치료·검사 설명 이어가기</strong>를 누르면 대화가 이어서 켜지고(기록은 지우지 않음) 주황색 줄이 보입니다. 이때 말한 검사·약·계획 설명은 같은 문서에 “(치료 계획 설명)”으로 붙고, 외국인 환자면 계속 통역됩니다. 버튼에 “SOAP 업데이트 (+N줄)”이 보이면 눌러서 전체 대화로 SOAP을 다시 만듭니다. ✕ 끝을 누르면 보통 대화로 돌아갑니다.</li>
+    </ul></div>
+    <div class="card" style="margin:8px 0;border-color:#22c55e"><p><strong>v60.3 추가</strong></p>
     <ul>
       <li><strong>🆕 새 환자</strong> = 이전 환자 기록 전부 삭제. 대화 기록·진료내용 칸·모든 AI의 SOAP 결과·환자 설명/TTS 글·환자 화면·녹음/소리·대기 중이던 정밀 확인이 한 번에 지워지고, 진행 중이던 AI 요청은 취소되어 <strong>늦게 도착한 응답이 새 화면을 채우지 못합니다</strong>. 지울 것이 있으면 확인 창이 한 번 뜹니다(되돌릴 수 없음). <strong>API 키·PIN·진료과 프로필·모델 선택·음성 설정은 그대로</strong> 남습니다. 환자 정보는 브라우저 저장소에 저장하지 않습니다.</li>
       <li><strong>🔊 대화 음성</strong> (▶ 대화 시작 아래 두 버튼): <strong>🌐 통역 음성</strong>(외국인 환자일 때 의사 말을 환자 언어로 소리 내 줌) <strong>기본 켬</strong>. <strong>🇰🇷 한국어 읽기</strong>(끝난 한국어 말을 한국어 음성으로 읽어줌) <strong>기본 꺼짐</strong> — 메인 화면 버튼이나 ⚙️ 세팅의 “대화를 한국어 음성으로 읽어주기”로 켤 수 있고 설정은 기억됩니다. 한국어 읽기를 켜면 한국인 환자는 모든 줄, 외국인 환자는 환자 말(한국어 번역)을 읽고, ⚙️ 세팅의 한국어 음성·속도를 따릅니다. 읽는 동안(+0.7초)은 마이크를 듣지 않아 <strong>스피커 소리가 말로 잡히지 않고</strong>, 누가 말하는 중이면 읽기는 끝난 뒤로 미룹니다. 통역 음성을 끄고 한국어 읽기만 켜면 통역 소리는 나지 않고 글자와 한국어 음성만 나옵니다.</li>
@@ -485,6 +493,7 @@ P)
 <div class="card"><p><strong>Q: Grok 4.6이 너무 느려요</strong></p><p>정상입니다. 추론을 끌 수 없는 모델이라 10초 안팎. 일상 SOAP은 Grok 4.1 Fast나 DeepSeek Flash로.</p></div>
 <div class="card"><p><strong>Q: "Your prepayment credits are depleted" / 429 / quota</strong></p><p>선불 크레딧 소진 또는 무료 한도 초과. Gemini는 aistudio → Billing, DeepSeek·OpenAI는 각 사이트에서 충전.</p></div>
 <div class="card"><p><strong>Q: "The model does not exist"</strong></p><p>모델이 폐기된 것. 목록은 2026년 9월 기준이지만 AI 회사들이 자주 갈아치웁니다. ① 카드 아래 "목록에 없는 모델 직접 추가"에 새 ID를 넣어 쓰세요.</p></div>
+<div class="card"><p><strong>Q: 🔊 환자에게 읽어주기를 눌러도 소리가 안 나요</strong></p><p>v60.4에서 고쳤습니다(예전에는 한국인 환자면 “한국어도 소리로”가 꺼져 있어 소리가 안 났음). 그래도 안 나면 버튼 아래 상태 줄을 보세요 — “화면을 한 번 누른 뒤 다시”(폰이 소리를 막음), “이 기기에 ○○ 음성이 없어…”(기기 설정 → 텍스트 음성 변환에서 언어 추가), “AI 음성 실패 → 브라우저 음성” 등. 폰 무음 모드·볼륨도 확인하세요.</p></div>
 <div class="card"><p><strong>Q: 한국어 대화가 소리로 안 읽어줘요</strong></p><p>v60.3부터 <strong>한국어 읽기는 기본 꺼짐</strong>입니다. ▶ 대화 시작 아래 🇰🇷 한국어 읽기 버튼이나 ⚙️ 세팅의 “대화를 한국어 음성으로 읽어주기”를 켜세요. 외국인 환자 통역 음성(🌐)은 기본 켜짐입니다.</p></div>
 <div class="card"><p><strong>Q: 마이크 상태줄에 "키 없음"이 떠요</strong></p><p>고른 음성인식 엔진의 키가 없는 것입니다. Gemini 엔진이면 Gemini 키, OpenRouter 엔진이면 OpenRouter 키가 필요합니다. 🔐 내장 키는 PIN을 넣어야 쓸 수 있습니다.</p></div>
 <div class="card"><p><strong>Q: 환자 목소리가 안 잡혀요</strong></p><p>거의 항상 Windows 기본 입력 장치가 노트북 내장 마이크로 잡혀 있는 경우입니다. 9장 체크리스트 3번.</p></div>
@@ -498,7 +507,8 @@ P)
 <h2 id="log">13. 변경 이력 (요약)</h2>
 <table>
   <tr><th>버전</th><th>날짜</th><th>핵심</th></tr>
-  <tr style="background:rgba(0,180,216,.12)"><td><strong>v60.3 Personal</strong></td><td>12/7</td><td>🆕 새 환자 = 이전 기록 전부 삭제(진행 중 요청 취소) · 🔊 통역 음성 기본 켬 / 🇰🇷 한국어 읽기 기본 꺼짐(켜기 가능, 에코 방지) · 🧾 EMR SOAP 변환 = 고른 AI 전부 한 번에(카드별 S/O/A/P/전체 복사) · 여러 AI 비교·ICD/감별 프롬프트·영상 판독·그림 생성 삭제 · 근거 검사 강화·마지막 말 대기·재시도·짧은 대답 보존 등.</td></tr>
+  <tr style="background:rgba(0,180,216,.12)"><td><strong>v60.4 Personal</strong></td><td>12/7</td><td>🔊 환자에게 읽어주기 소리 안 나던 문제 고침(AI 음성 → 실패 시 브라우저 음성, 상태·오류 표시, ⏹ 멈춤) · 🌐 외국인 통역: Google 번역 엔진(구매자 키, 자동 기본) + 설명식 쉬운 말 + 큰 환자 화면 + 26개 언어 · 🧾 SOAP 언어(한국어/English EMR) · 📋 치료·검사 설명 이어가기 + SOAP 업데이트.</td></tr>
+  <tr style="background:rgba(0,180,216,.06)"><td><strong>v60.3 Personal</strong></td><td>12/7</td><td>🆕 새 환자 = 이전 기록 전부 삭제(진행 중 요청 취소) · 🔊 통역 음성 기본 켬 / 🇰🇷 한국어 읽기 기본 꺼짐(켜기 가능, 에코 방지) · 🧾 EMR SOAP 변환 = 고른 AI 전부 한 번에(카드별 S/O/A/P/전체 복사) · 여러 AI 비교·ICD/감별 프롬프트·영상 판독·그림 생성 삭제 · 근거 검사 강화·마지막 말 대기·재시도·짧은 대답 보존 등.</td></tr>
   <tr style="background:rgba(0,180,216,.06)"><td><strong>v60.2 Personal</strong></td><td>12/7</td><td>한국어 받아쓰기 정확도(2차 정밀·용어 힌트·기본 모델 변경) · EMR SOAP 복사 버튼 5개를 크고 고정되게 (S/O/A/P/전체, ✓ 피드백, 일반 글자).</td></tr>
   <tr style="background:rgba(0,180,216,.06)"><td><strong>v60.1 Personal</strong></td><td>12/7</td><td>v60 수정 — 실시간 상태 표시·빨간 오류 줄, 마이크 감시·자동 민감도, 🎙 병력 녹음(길게 녹음→전체 받아쓰기→EMR), STT/TTS 모델 선택·직접 입력 복구.</td></tr>
   <tr style="background:rgba(0,180,216,.06)"><td><strong>v60 Personal</strong></td><td>12/7</td><td><strong>한 화면</strong> — 대화 시작과 진료내용 입력·녹음을 하나로: 말하는 대로 실시간 문서, 직접 입력·줄 수정도 같은 문서에. <strong>🧾 EMR SOAP 변환</strong> 버튼(화자 재확인 + S/O/A/P 복사) → <strong>🗣 환자 설명용 TTS</strong>(의사 A·P → 쉬운 말 → 의사 ✓ → 환자 화면+환자 언어 음성, 자유 입력 읽어주기, 환자 음성 답변 통역). 별도 단계 화면 제거. SOAP 버튼이 대화를 못 보던 문제 수정.</td></tr>
@@ -526,7 +536,7 @@ P)
 </table>
 
 <div class="footer">
-  🧼 비누제조기 Personal v60.3 · 설명서 v4.7 · 2026-12-07<br>
+  🧼 비누제조기 Personal v60.4 · 설명서 v4.8 · 2026-12-07<br>
   <a href="https://github.com/schockwave720/soap" style="color:var(--accent)">github.com/schockwave720/soap</a> · <a href="./index.html" style="color:var(--accent)">← 비누제조기로 돌아가기</a>
 </div>
 
