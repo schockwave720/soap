@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
-<title>비누제조기 Personal 사용 설명서 v6.0 (v60.8) | SOAP Maker</title>
+<title>비누제조기 Personal 사용 설명서 v6.1 (v60.9) | SOAP Maker</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap');
 :root{--bg:#080d1a;--surface:#0f1525;--surface2:#161d30;--border:#1e3050;--accent:#00b4d8;--green:#06d6a0;--text:#e2e8f0;--dim:#64748b;--guri:#0ea5e9;--warn:#f59e0b}
@@ -53,7 +53,7 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
 <div class="wrap">
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 <h1>🧼 <span>비누제조기</span> 사용 설명서</h1>
-<p class="ver">v6.0 · 2026년 12월 8일 · 앱 v60.8 Personal · 할 일은 두 가지: ① 환자와 대화 → ② SOAP 변환</p>
+<p class="ver">v6.1 · 2026년 12월 8일 · 앱 v60.9 Personal · 할 일은 두 가지: ① 환자와 대화 → ② SOAP 변환</p>
 
 <h2 id="start">0. 시작 — 키 넣기 (처음 한 번)</h2>
 <div class="card">
@@ -69,16 +69,16 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
   <div class="steps"><span>🎙 진료 시작</span><span>말하기</span><span>🧾 SOAP 만들기</span></div>
   <ul>
     <li><b>🎙 진료 시작</b>을 누르면 바로 녹음이 시작됩니다. 대화는 <b>📄 진료 기록</b>에 줄마다 쌓입니다.</li>
-    <li>글을 쓰고 싶으면 아래 <b>쓰기</b> 칸에 쓰고 Enter를 누르세요. 줄을 탭하면 고칠 수 있습니다.</li>
+    <li>글을 쓰고 싶으면 아래 <b>쓰기</b> 칸에 쓰고 Enter를 누르세요. 한국어 환자면 기록에만 들어갑니다. 줄을 탭하면 고칠 수 있습니다.</li>
   </ul>
   <p class="big">🌐 외국인 환자</p>
   <ol>
-    <li><b>🌐 외국인 대화 모드</b>를 누르고 환자 언어를 고르세요.</li>
-    <li>선생님이 <b>말한 것</b> → 바로 환자 언어 목소리로 나갑니다. 다시 들려주려면 그 줄의 <b>▶ 다시 말하기</b>.</li>
-    <li>대화란에 <b>쓴 글</b>(Enter)도 똑같이 환자 언어 목소리로 나갑니다.</li>
+    <li>위쪽 <b>🇰🇷 한국어 ▾</b> 칩을 누르고 환자 언어를 고르세요.</li>
+    <li>선생님이 <b>말한 것</b> → 바로 환자 언어 목소리로 나갑니다.</li>
+    <li><b>쓰기</b> 칸에 <b>쓴 글</b>도 Enter를 누르면 바로 환자 언어 목소리로 나가고 기록에 보입니다.</li>
     <li><b>환자 말</b> → 원래 말 아래에 🇰🇷 한국어가 함께 보입니다.</li>
   </ol>
-  <p>보통은 아무것도 누르지 않아도 한국어는 의사, 외국어는 환자로 알아서 나눕니다. 시끄러워서 헷갈리면 <b>[🩺 의사가 말해요]</b>나 <b>[🧑 환자가 말해요]</b>를 눌러 고정하세요.</p>
+  <p>의사·환자를 고르거나 바꾸는 버튼은 없습니다. 한국어는 의사, 외국어는 환자로 알아서 기록되고, 한국어끼리 대화는 들은 그대로 기록합니다. 누가 말했는지는 <b>SOAP 변환</b> 때 알아서 가립니다.</p>
 </div>
 
 <h2 id="soap">2. ② SOAP 변환</h2>
@@ -107,7 +107,7 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
   <p>⚙️ → <b>🔊 음성·통역</b>에서 바꿉니다. 그대로 둬도 됩니다.</p>
   <ul>
     <li><b>환자 언어</b></li>
-    <li><b>의사 말을 환자에게</b>: 바로 말해 주기(추천) · 물어보고 말해 주기 · 글씨만</li>
+    <li><b>의사 말을 환자에게</b>: 바로 말해 주기(추천) · 글씨만</li>
     <li><b>목소리</b>: 여자 · 남자</li>
     <li><b>말 빠르기</b>: 느리게 · 보통 · 빠르게</li>
     <li><b>환자 말 보이기</b>: 원래 말 + 한국어(추천) · 한국어만</li>
