@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 Personal v60.9 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 Personal v60.10 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -649,11 +649,11 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v60.9</small></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v60.10</small></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
-  <a href="./guide.html?v=609" class="tb-btn q" title="사용 설명서">❓</a>
+  <a href="./guide.html?v=6010" class="tb-btn q" title="사용 설명서">❓</a>
   <button type="button" id="newPatientBtn" class="tb-new" title="이전 환자의 기록·SOAP·설명을 모두 지우고 다음 환자 (API 키·설정은 유지)">+ 새 환자</button>
 </div>
 
@@ -968,7 +968,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
       <div class="say-btns" id="bottomRow609">
         <button class="btn-sm" onclick="cvFullOpen()">⛶ 환자 화면</button>
         <button class="btn-sm" onclick="clearConv()">🗑 대화 지우기</button>
-        <span class="hint-row" style="margin:0"><a class="q" href="./guide.html?v=609" title="사용 설명서">❓</a></span>
+        <span class="hint-row" style="margin:0"><a class="q" href="./guide.html?v=6010" title="사용 설명서">❓</a></span>
       </div>
       <details class="more-in" id="moreIn" style="display:none"><summary id="moreInSum">➕ 타이핑 · 🎙 마이크(기존 녹음) · 📁 파일 (기존 입력)</summary>
 <!-- (v60.5) 예전 입력칸 — 화면에서 숨김, 예전 녹음 코드가 쓰는 id 만 남김 -->
@@ -1376,7 +1376,7 @@ function init() {
   // 설정이 이미 돼 있으면 접어서 대화 화면을 바로 보여줌
   if(Object.keys(apiKeys).length||VAULT.tok)document.getElementById('apiCard')?.removeAttribute('open');
   if(localStorage.getItem('soap_profile'))document.getElementById('profileCard')?.removeAttribute('open');
-  const ready=!!(Object.keys(apiKeys).length||(window.VAULT&&VAULT.tok)||localStorage.getItem('soap_key_gemini')); // v60.5: 키가 없을 때(첫 실행)만 세팅을 펼침
+  const ready=!!(Object.keys(apiKeys).length||(window.VAULT&&VAULT.tok)||localStorage.getItem('soap_key_gemini')||(typeof pxOn==='function'&&pxOn())); // v60.10: 중계 서버를 쓰면 키 없이도 준비됨 // v60.5: 키가 없을 때(첫 실행)만 세팅을 펼침
   const set=document.getElementById('setCard');if(set)set.open=!ready;
 }
 async function soapGo(){ // v60.3: 🧾 EMR SOAP 변환 = 고른 AI 전부가 같은 EMR 규칙으로 각각 SOAP (한 번에)
@@ -4403,6 +4403,96 @@ function histInit(){const b=$cv('cvHistBtn');if(!b)return;b.addEventListener('cl
 
 cvInit();
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')soapGo();});
+
+// ===================== v60.10 — 🔑 키 없이 바로 사용 (Gemini 중계 서버) · 💳 한도 초과 시 가벼운 모델로 한 번 더 =====================
+const PX_BASE='https://soap-gemini-proxy.schockwave719.workers.dev';
+const PX_G='https://generativelanguage.googleapis.com';
+const PX_LITE='gemini-3.5-flash-lite';
+const PX_MSG={
+  cap:'⏳ 오늘 쓸 수 있는 횟수(하루 400회)를 다 썼습니다. 한국 시간 자정에 다시 쓸 수 있습니다.',
+  quota:'💳 Gemini 사용 한도(크레딧·할당량)를 넘었습니다. 가벼운 모델로 다시 해 봤지만 안 됐습니다. 잠시 뒤 다시 해 보세요.',
+  key:'🔑 중계 서버의 Gemini 키에 문제가 있습니다. ⚙️ 세팅 → 🔑 API 키에 내 키를 넣으면 그 키로 바로 쓸 수 있습니다.',
+  model:'⚙️ 이 모델은 중계 서버에서 쓸 수 없습니다. ⚙️ 세팅 → 모델에서 다른 모델을 고르세요.',
+  net:'📡 중계 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 해 보세요.'};
+function pxManual(){try{return !!manualKey('gemini');}catch(_){return false;}}
+function pxOn(){return !pxManual();}            // 직접 넣은 키가 없으면 중계 서버 사용 (키 입력 필요 없음)
+function pxKind(status,d){const e=(d&&d.error)||{};const s=String(e.status||''),m=String(e.message||'');
+  if(s==='DAILY_CAP')return 'cap';
+  if(s==='MODEL_NOT_ALLOWED')return 'model';
+  if(status===429||s==='RESOURCE_EXHAUSTED'||/quota|RESOURCE_EXHAUSTED|rate limit|exceeded/i.test(m))return 'quota';
+  if(status===401||status===403||/API key|api_key|API_KEY_INVALID|PERMISSION_DENIED|UNAUTHENTICATED/i.test(s+' '+m))return 'key';
+  return '';}
+function pxIsLite(m){return /lite/i.test(m);}
+function pxCanFallback(m){return /^gemini-/.test(m)&&!/lite|tts|transcribe|image|live/i.test(m);}
+// 키 확인: 중계 모드에서는 PIN·키 입력 없이 통과
+const _getKey610=getKey;getKey=function(id){if(id==='gemini'&&pxOn())return 'proxy';return _getKey610(id);};
+const _hasKey610=hasKey;hasKey=function(id){if(id==='gemini'&&pxOn())return true;return _hasKey610(id);};
+const _ensureKeyFor610=ensureKeyFor;ensureKeyFor=async function(id){if(id==='gemini'&&pxOn())return true;return _ensureKeyFor610(id);};
+// fetch: generativelanguage 요청을 중계 서버로 돌리고, 한도 오류면 가벼운 모델로 한 번 더
+const _fetch610=window.fetch.bind(window);
+function pxUrl(u){let s=String(u);if(!s.startsWith(PX_G+'/'))return null;
+  s=s.slice(PX_G.length);const qi=s.indexOf('?');let q=qi>=0?s.slice(qi+1):'';const p=qi>=0?s.slice(0,qi):s;
+  q=q.split('&').filter(x=>x&&!/^key=/.test(x)).join('&');
+  return {path:p,url:PX_BASE+p+(q?'?'+q:'')};}
+async function pxBodyText(opts,input){try{if(opts&&opts.body!=null){if(typeof opts.body==='string')return opts.body;return null;}
+  if(input instanceof Request){return await input.clone().text();}}catch(_){}return null;}
+function pxJsonResp(status,obj){return new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json'}});}
+async function pxSend(url,opts,input,path){
+  let o=Object.assign({},opts||{});const h=new Headers(o.headers||(input instanceof Request?input.headers:undefined));
+  h.delete('x-goog-api-key');o.headers=h;
+  const mm=path.match(/^\/v1beta\/models\/([^:]+):(generateContent|streamGenerateContent)$/);
+  const model=mm?mm[1]:'';
+  const send=async(u)=>{if(input instanceof Request&&!opts)return _fetch610(new Request(u,input),{headers:h});return _fetch610(u,o);};
+  let r;
+  try{r=await send(url);}catch(e){if(e&&e.name==='AbortError')throw e;window.__pxLast={kind:'net'};throw new Error(PX_MSG.net);}
+  if(r.ok)return r;
+  let d={};try{d=await r.clone().json();}catch(_){}
+  let kind=pxKind(r.status,d);
+  // 한도 초과(429 등) → 가벼운 모델로 한 번만 다시
+  if(kind==='quota'&&model&&pxCanFallback(model)&&!(o.signal&&o.signal.aborted)){
+    const txt=await pxBodyText(opts,input);
+    if(txt!=null){
+      window.__pxFallback={from:model,to:PX_LITE,at:Date.now()};
+      try{const r2=await send(url.replace('/models/'+model+':','/models/'+PX_LITE+':'));
+        if(r2.ok){try{showToast('💳 한도에 걸려 가벼운 모델('+PX_LITE+')로 처리했습니다');}catch(_){}return r2;}
+        let d2={};try{d2=await r2.clone().json();}catch(_){}
+        const k2=pxKind(r2.status,d2);if(k2){r=r2;d=d2;kind=k2;}}catch(e){if(e&&e.name==='AbortError')throw e;}
+    }
+  }
+  if(kind){window.__pxLast={kind,status:r.status};const e=Object.assign({},d.error||{});e.message=PX_MSG[kind];e.pxKind=kind;if(kind==='cap')e.status='DAILY_CAP';
+    return pxJsonResp(r.status,Object.assign({},d,{error:e}));}
+  return r;}
+window.fetch=async function(input,opts){
+  const u=(input instanceof Request)?input.url:String(input);
+  if(!pxOn())return _fetch610(input,opts);
+  const px=pxUrl(u);if(!px)return _fetch610(input,opts);
+  const method=String((opts&&opts.method)||(input instanceof Request?input.method:'GET')).toUpperCase();
+  return pxSend(px.url,opts,input,px.path,method);};
+// 실시간 통역(WebSocket)도 중계 서버로
+const _WS610=window.WebSocket;
+function PXWS(url,protocols){
+  try{if(pxOn()&&String(url).startsWith('wss://generativelanguage.googleapis.com/ws/')){
+    url=PX_BASE.replace(/^http/,'ws')+'/ws/live';
+    const w=protocols===undefined?new _WS610(url):new _WS610(url,protocols);
+    w.addEventListener('close',ev=>{if(ev&&ev.code===1008&&/model/i.test(ev.reason||'')){try{cvErr(PX_MSG.model,{kind:'api',sticky:1});}catch(_){}}});
+    return w;}}catch(_){}
+  return protocols===undefined?new _WS610(url):new _WS610(url,protocols);}
+PXWS.prototype=_WS610.prototype;['CONNECTING','OPEN','CLOSING','CLOSED'].forEach(k=>{PXWS[k]=_WS610[k];});
+window.WebSocket=PXWS;
+// 오류 문구: 키 / 크레딧·한도 / 하루 한도를 쉬운 말로 구분
+const _cvHumanErr610=cvHumanErr;
+cvHumanErr=function(e){const m=String(e&&e.message||e||'');
+  for(const k of ['cap','quota','key','model','net'])if(m===PX_MSG[k]||m.includes(PX_MSG[k].slice(0,14)))return PX_MSG[k];
+  if(/DAILY_CAP|하루 400회/.test(m))return PX_MSG.cap;
+  if(pxOn()&&(e&&e.status===429||/quota|RESOURCE_EXHAUSTED|rate limit/i.test(m)))return PX_MSG.quota;
+  if(pxOn()&&/API key not valid|invalid api key|API_KEY_INVALID/i.test(m))return PX_MSG.key;
+  return _cvHumanErr610(e);};
+// 설정 화면: 키 없이도 된다는 안내
+window.addEventListener('load',()=>{try{const bar=document.getElementById('vaultBar');const host=bar&&bar.parentElement;if(host&&!document.getElementById('pxNote')){
+  const n=document.createElement('div');n.id='pxNote';n.className='info-box';n.style.cssText='font-size:12px;margin:6px 0';
+  n.innerHTML='✅ <b>키를 넣지 않아도 됩니다.</b> 기본으로 중계 서버를 통해 Gemini를 씁니다. 아래 칸에 키를 직접 넣으면 그 키를 먼저 씁니다.';
+  host.insertBefore(n,bar);}
+  const st=document.getElementById('st_gemini');if(st&&pxOn()&&!manualKey('gemini')){st.textContent='✓ 키 없이 사용';st.className='api-st ok';}}catch(_){}});
 
 init();
 </script>
