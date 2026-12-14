@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 · 원내용 v61.1 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 · 원내용 v61.2 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.1</small></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.2</small></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4059,7 +4059,7 @@ async function cvEmr(){
       if(s.prov.apiType==='gemini')j=await cvEmrGem(s.model.m,sys,user,signal,!!s.def);
       else j=cvEmrParseJson(await callAPI(s.pid,s.model,'',null,null,signal,{sys:sys+CV_EMR_JSON,user}));
       if(run!==EMR_RUN)return; // 늦게 돌아온 이전 환자 응답은 버림
-      const r=cvEmrBuild(j,L,T);cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
+      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.2: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
     }catch(err){if(run!==EMR_RUN||(signal&&signal.aborted))return;cvEmrCardErr(card,String(err&&err.message||err).slice(0,200));bad++;}
   }));
   if(run!==EMR_RUN)return;
@@ -4496,7 +4496,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.1 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.2 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -4513,11 +4513,11 @@ function h61Gate(show){let g=document.getElementById('h61Gate');
     '<input id="h61KeyA" type="password" class="api-inp" placeholder="Claude 키 (선택)" autocomplete="off" style="width:100%;margin:6px 0">'+
     '<input id="h61KeyX" type="password" class="api-inp" placeholder="Grok 키 (선택)" autocomplete="off" style="width:100%;margin-bottom:6px">'+
     '<input id="h61KeyO" type="password" class="api-inp" placeholder="OpenRouter 키 (선택)" autocomplete="off" style="width:100%"></details>'+
-    '<div style="font-size:12px;margin-bottom:8px">🏷️ 진료과 <select id="h61Dept" class="api-inp" style="width:auto"><option value="일반외과">일반외과</option><option value="내과">내과</option><option value="정형외과">정형외과</option><option value="기타">기타</option></select></div>'+
+    '<div style="font-size:12px;margin-bottom:8px">🏷️ 진료과 <select id="h61Dept" class="api-inp" style="width:auto"><option value="일반외과">일반외과</option><option value="내과">내과</option><option value="정형외과">정형외과</option><option value="신경외과">신경외과</option><option value="기타">기타</option></select></div>'+
     '<div id="h61GateMsg" style="font-size:12px;color:#fca5a5;min-height:16px"></div>'+
     '<button id="h61GateOk" class="btn btn-go" style="width:100%;min-height:46px">저장하고 시작</button></div>';
   document.body.appendChild(g);
-  const cur=h61Dept();if(['일반외과','내과','정형외과','기타'].includes(cur))g.querySelector('#h61Dept').value=cur;
+  const cur=h61Dept();if(['일반외과','내과','정형외과','신경외과','기타'].includes(cur))g.querySelector('#h61Dept').value=cur;
   g.querySelector('#h61GateOk').onclick=()=>{
     const v=id=>(g.querySelector(id).value||'').trim();const gk=v('#h61KeyG');
     if(!gk){g.querySelector('#h61GateMsg').textContent='Gemini 키를 넣어 주세요.';return;}
@@ -4533,7 +4533,7 @@ function h61SetupUi(){
   // 진료과 목록: 일반외과 · 내과 · 정형외과 · 기타 (+ 기존 신경외과가 저장돼 있으면 유지)
   const ds=document.getElementById('deptSelect');
   if(ds){const cur=h61Dept();const opts=[['일반외과','🔪 일반외과'],['내과','💊 내과'],['정형외과','🦴 정형외과'],['기타','🏷️ 기타']];
-    if(cur==='신경외과')opts.push(['신경외과','🧠 신경외과']);
+    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.2: 신경외과 다시 선택 가능 */
     ds.replaceChildren(new Option('— 진료과 선택 —',''),...opts.map(([v,t])=>new Option(t,v)));ds.value=opts.some(o=>o[0]===cur)?cur:'';}
   // 처음 실행 기본 진료과를 신경외과로 두지 않음
   // 설정: 낡은 내장 키 안내 지우기
@@ -4890,6 +4890,121 @@ function h611SetupUi(){
 }
 window.__h611={refresh:h611Refresh,ml:()=>H611_ML,cm:()=>H611_CM,imgModels:h611ImgModels,cost:h611ImgCost,soapPrompt:h611SoapPrompt};
 window.addEventListener('load',()=>{setTimeout(()=>{try{h611SetupUi();}catch(e){console.warn(e);}},30);});
+})();
+
+// ===== v61.2 원내용: 신경외과 · O/A 영어 약식 · KCD-9 상병코드 — 앱 안의 공식 표로 검증 =====
+(function(){
+// ---- 진료과 힌트: 신경외과 = 척추 + 뇌 ----
+try{H61_DEPT_HINT['신경외과']='Department: Neurosurgery (spine and brain). S: radiating pain, numbness, weakness, gait, bladder/bowel; headache, dizziness, seizure, head trauma, LOC. O (doctor said only): neuro exam — motor grade 0-5, sensory/dermatome, reflexes, SLR/FNST degrees, red flags. Imaging terms: HNP, stenosis, spondylolisthesis, compression fx, ICH, SDH, EDH, SAH; MRI/CT level.';}catch(_){}
+
+// ---- O · A 는 짧은 영어 약식 ----
+const H612_OA=' O) and A) (including a_ai) must be written in concise English medical shorthand only (e.g. "BP 130/80, HR 72", "SLR (+) Rt 40°", "Lt L5 dermatome hypesthesia", "Motor Gr 4/5"); abbreviations are fine; no Korean sentences in O and A. S) stays as before.'+
+ ' Codes: add dx = diagnoses for A, each {"dx": English diagnosis name, "kcd": candidate KCD code, "ro": true if rule-out, "src": "doc" if the doctor said it, else "ai"}; one best-fit main diagnosis first, then rule-outs; use accurate official diagnosis names. Codes are checked by the app against the official KCD table, so give your best candidate or "" if unsure.';
+const _cvEmrSys612=cvEmrSys;
+cvEmrSys=function(T){return _cvEmrSys612(T)+H612_OA;};
+try{const _cp612=cvEmrParseJson;cvEmrParseJson=function(t){const j=_cp612(t);try{if(j&&typeof j==='object'){j.dx=h612Arr(j.dx);delete j.proc;}}catch(_){}return j;};
+  if(typeof CV_EMR_JSON==='string'&&!/dx/.test(CV_EMR_JSON)){window.__h612json=CV_EMR_JSON.replace(/\s*$/,'')+' Also include dx = array of {"dx": string, "kcd": string, "ro": boolean, "src": "doc"|"ai"}';
+    const _ca612=callAPI;callAPI=function(pid,model,sys){const a=[...arguments];if(typeof a[2]==='string'&&a[2].endsWith(CV_EMR_JSON))a[2]=a[2].slice(0,-CV_EMR_JSON.length)+window.__h612json;return _ca612.apply(this,a);};}}catch(_){}
+function h612Arr(v){if(Array.isArray(v))return v;if(typeof v==='string'){try{const y=JSON.parse(v);return Array.isArray(y)?y:[];}catch(_){return [];}}return v;}
+try{const D={type:'OBJECT',properties:{dx:{type:'STRING'},kcd:{type:'STRING'},ro:{type:'BOOLEAN'},src:{type:'STRING'}},required:['dx']};
+  CV_EMR_SCHEMA.properties.dx={type:'ARRAY',items:D};
+  if(Array.isArray(CV_EMR_SCHEMA.propertyOrdering))CV_EMR_SCHEMA.propertyOrdering.push('dx');}catch(_){}
+
+// ---- 공식 표 (처음 코드가 필요할 때만 받음) ----
+const H612={kcd:null,kcdP:null,fail:{}};
+function h612Url(f){return new URL('data/'+f,location.href).href;}
+async function h612Kcd(){if(H612.kcd)return H612.kcd;if(!H612.kcdP)H612.kcdP=(async()=>{
+  let j=null;
+  try{const r=await fetch(h612Url('kcd9.json.gz'));if(r.ok){const buf=await r.arrayBuffer();const u=new Uint8Array(buf);
+    if(u[0]===0x1f&&u[1]===0x8b&&typeof DecompressionStream==='function'){const ds=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));j=JSON.parse(await new Response(ds).text());}
+    else j=JSON.parse(new TextDecoder().decode(buf));}}catch(_){j=null;}
+  if(!j){try{const r=await fetch(h612Url('kcd9.json'));if(r.ok)j=await r.json();}catch(_){}}
+  if(!j){H612.fail.kcd=true;H612.kcdP=null;return null;}
+  const by=new Map();j.rows.forEach(r=>by.set(r[0],r));H612.kcd={rows:j.rows,by,src:j.src};h612Index('kcd');return H612.kcd;})();return H612.kcdP;}
+// ---- 이름 비교 ----
+const H612_STOP=new Set('rt lt bil both right left ro with0 of the and with without unspecified other nos due in on a an to for by or 의 및 기타 상세불명 상세불명의 동반한 동반하지 않은 에 의한'.split(' '));
+function h612Toks(s){return String(s||'').toLowerCase().replace(/ae/g,'e').replace(/oe/g,'e').replace(/\(.*?\)|\[.*?\]/g,' ').replace(/[^a-z0-9가-힣°]+/g,' ').split(' ').map(t=>t.replace(/(ies)$/,'y').replace(/s$/,'')).filter(t=>t.length>1&&!H612_STOP.has(t));}
+const H612_SYN=[[/\bhnp\b|herniated (nucleus pulposus|disc)|disc herniation|hivd/i,'intervertebral disc disorder'],[/cervical (intervertebral )?disc|c[- ]?spine hnp|cervical hnp/i,'cervical intervertebral disc disorder 경추간판장애'],[/foraminal stenosis|spinal stenosis/i,'spinal stenosis 척추협착'],[/\blbp\b/i,'low back pain'],[/\bhtn\b/i,'hypertension'],[/\bdm\b|t2dm/i,'type 2 diabetes mellitus'],
+  [/\bgerd\b/i,'gastro-oesophageal reflux'],[/\boa\b|osteoarthritis/i,'arthrosis'],[/\buti\b/i,'urinary tract infection'],[/\bcva\b|stroke/i,'cerebral infarction'],[/\buri\b/i,'upper respiratory infection common cold acute nasopharyngitis'],[/\bcopd\b/i,'chronic obstructive'],[/\bckd\b|chronic kidney/i,'chronic kidney disease'],[/\baf\b|\bafib\b|atrial fib/i,'atrial fibrillation'],[/\bich\b/i,'intracerebral haemorrhage'],[/\bacl\b/i,'anterior cruciate ligament'],[/de ?quervain/i,'radial styloid tenosynovitis'],[/hemorrhoid|haemorrhoid|piles/i,'haemorrhoids'],[/bleeding|hemorrhage|haemorrhage/i,'haemorrhage bleeding'],
+  [/knee/i,'knee'],[/shoulder/i,'shoulder'],[/hip\b/i,'hip']];
+function h612Expand(s){let t=String(s||'');if(/knee/i.test(t)&&/\boa\b|osteoarth|arthros|degenerative/i.test(t))t+=' gonarthrosis';if(/hip/i.test(t)&&/\boa\b|osteoarth|arthros/i.test(t))t+=' coxarthrosis';H612_SYN.forEach(([re,rep])=>{if(re.test(t))t+=' '+rep;});return t;}
+function h612Names(kind,r){return [r[1],r[2]].concat(r[3]||[]);}
+function h612Index(kind){const T=H612[kind];const idx=new Map();
+  T.rows.forEach((r,i)=>{const seen=new Set();h612Names(kind,r).forEach(n=>h612Toks(n).forEach(t0=>{const ks=[t0];if(/[가-힣]/.test(t0)&&t0.length>3)ks.push(t0.slice(0,3));ks.forEach(t=>{if(!seen.has(t)){seen.add(t);let a=idx.get(t);if(!a){a=[];idx.set(t,a);}a.push(i);}});}));});
+  T.idx=idx;}
+function h612Hit(t,all){if(all.has(t))return true;if(/[가-힣]/.test(t)&&t.length>=3){for(const x of all)if(x.length>=3&&/[가-힣]/.test(x)&&(x.startsWith(t)||t.startsWith(x)))return true;}return false;}
+function h612W(kind,t){const T=H612[kind];if(!T||!T.idx)return 1;let a=T.idx.get(t);if(!a&&/[가-힣]/.test(t)&&t.length>3)a=T.idx.get(t.slice(0,3));const df=a?a.length:1;return Math.log(1+T.rows.length/(1+df));}
+function h612SimK(kind,qt,names){const qs=[...new Set(qt)];if(!qs.length)return 0;
+  const all=new Set();names.forEach(n=>h612Toks(n).forEach(t=>all.add(t)));if(!all.size)return 0;
+  let wq=0,wi=0;qs.forEach(t=>{const w=h612W(kind,t);wq+=w;if(h612Hit(t,all))wi+=w;});
+  let wa=0,wc=0;all.forEach(x=>{const w=h612W(kind,x);wa+=w;for(const t of qs)if(h612Hit(t,new Set([x]))){wc+=w;break;}});
+  return wi/wq*0.75+wc/wa*0.25;}
+function h612Search(kind,q,n){const T=H612[kind];if(!T)return [];const qt=h612Toks(h612Expand(q));const cand=new Set();
+  qt.forEach(t0=>{[t0].concat(/[가-힣]/.test(t0)&&t0.length>3?[t0.slice(0,3)]:[]).forEach(t=>{const a=T.idx.get(t);if(a&&a.length<8000)a.forEach(i=>cand.add(i));});});
+  const out=[];cand.forEach(i=>{const r=T.rows[i];const s=h612SimK(kind,qt,h612Names(kind,r));if(s>0)out.push([s,r]);});
+  out.sort((a,b)=>b[0]-a[0]||String(a[1][0]).length-String(b[1][0]).length);return out.slice(0,n||5);}
+function h612Fam(c){return String(c||'').slice(0,3);}
+const H612_WEAK=new Set(['pain','disorder','disease','syndrome','chronic','acute','site','pain0','injury','sprain','infection','fracture','촬영','주사','처치','치료','검사','진찰료','pain']);
+function h612Overlap(qt,names){const all=new Set();names.forEach(n=>h612Toks(n).forEach(t=>all.add(t)));let n=0;
+  [...new Set(qt)].forEach(t=>{if(H612_WEAK.has(t)||t.length<3)return;if(h612Hit(t,all))n++;});return n;}
+function h612NormCode(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+
+// ---- 검증 ----
+// 결과: {st:'ok'|'fixed'|'need', code, name, note}
+function h612CheckKcd0(code,name){const T=H612.kcd;if(!T)return {st:'need',code:'',name:name,note:'표 없음'};
+  const c=h612NormCode(code);const row=c?T.by.get(c):null;const qt=h612Toks(h612Expand(name));
+  if(row){const sim=qt.length?h612SimK('kcd',qt,h612Names('kcd',row)):1;
+    const ov=h612Overlap(qt,h612Names('kcd',row));
+    if(sim>=0.34||ov>=1){const best0=ov<2?h612Search('kcd',name,1):[];
+      if(best0.length&&best0[0][1][0]!==row[0]&&best0[0][0]>=sim+0.12&&best0[0][0]>=0.45&&h612Fam(best0[0][1][0])!==h612Fam(row[0]))return {st:'fixed',code:best0[0][1][0],name:best0[0][1][1],en:best0[0][1][2],from:row[0]};
+      return {st:'ok',code:row[0],name:row[1],en:row[2]};}
+    const best=h612Search('kcd',name,3);
+    if(best.length&&best[0][0]>=0.6&&best[0][0]>sim+0.2&&h612Overlap(qt,h612Names('kcd',best[0][1]))>=1)return {st:'fixed',code:best[0][1][0],name:best[0][1][1],en:best[0][1][2],from:row[0]};
+    return {st:'need',code:row[0],name:row[1],note:'이름 불일치'};}
+  const best=h612Search('kcd',name,3);
+  if(best.length&&best[0][0]>=0.55&&h612Overlap(qt,h612Names('kcd',best[0][1]))>=1)return {st:'fixed',code:best[0][1][0],name:best[0][1][1],en:best[0][1][2],from:c};
+  return {st:'need',code:'',name:name,from:c};}
+function h612Inc(r){return !!(r&&r.length>4&&r[4]);}
+function h612Complete(code,name){const T=H612.kcd;const c=h612NormCode(code);const kids=T.rows.filter(r=>r[0].startsWith(c)&&r[0].length>c.length&&!h612Inc(r));if(!kids.length)return null;
+  const qt=h612Toks(h612Expand(name));let best=null,bs=-1;
+  kids.forEach(r=>{let s=h612SimK('kcd',qt,h612Names('kcd',r));
+    const par=r[0].slice(0,-1);const sib=kids.filter(x=>x[0].slice(0,-1)===par);
+    if(sib.length>1&&/9$/.test(r[0]))s+=0.06;
+    if(/파열|rupture/i.test(r[1]+' '+r[2])&&!/rupture|tear|파열/i.test(name))s-=0.08;           // 부위·상세 언급 없으면 '상세불명' 하위코드 우선
+    if(s>bs){bs=s;best=r;}});
+  return best;}
+function h612CheckKcd(code,name){const v=h612CheckKcd0(code,name);const T=H612.kcd;if(!T||v.st==='need'||!v.code)return v;
+  const row=T.by.get(v.code);if(!h612Inc(row))return v;const k=h612Complete(v.code,name);if(!k)return {st:'need',code:'',name:name,note:'완전코드 아님'};
+  return Object.assign({},v,{st:'fixed',code:k[0],name:k[1],en:k[2],from:v.st==='fixed'?(v.from||v.code):v.code});}
+function h612FmtKcd(c){c=String(c||'');return c.length>3?c.slice(0,3)+'.'+c.slice(3):c;}
+function h612Esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function h612Mark(v){return v.st==='ok'?'✓':v.st==='fixed'?'✓ 교정':'⚠ 코드 확인 필요';}
+
+async function h612Render(card){
+  const j=card&&card._j612;if(!j)return;
+  const dxs=Array.isArray(j.dx)?j.dx.filter(x=>x&&(x.dx||x.kcd)):[];
+  let box=card.querySelector('.h612-codes');
+  if(!dxs.length){if(box)box.remove();card._h612txt='';return;}
+  await h612Kcd();
+  if(!card.isConnected)return;
+  const lines=[];let html='<div class="h612-h">🏷 상병코드 (KCD-9) <small>공식 표와 대조 · ✓ 확인 · ✓ 교정 · ⚠ 확인 필요</small></div>';
+  const sorted=dxs.slice().sort((a,b)=>(a.ro?1:0)-(b.ro?1:0));
+  sorted.slice(0,6).forEach(d=>{const v=h612CheckKcd(d.kcd,d.dx);const ro=!!d.ro||/^\s*r\/o/i.test(d.dx||'');
+    const nm=String(d.dx||'').replace(/^\s*#?\s*(r\/o\s*)?/i,'');
+    const ok=v.st!=='need';const codeTxt=ok?h612FmtKcd(v.code):'';
+    html+='<div class="h612-row'+(ok?'':' need')+'">'+(ro?'r/o ':'# ')+h612Esc(nm)+' — '+(codeTxt?'<b>'+h612Esc(codeTxt)+'</b> ':'')+(v.name&&ok?'<span class="h612-nm">'+h612Esc(v.name)+'</span> ':'')+'<span class="h612-mk">'+(v.st==='fixed'?h612Mark(v)+' ('+h612Esc(v.from?h612FmtKcd(v.from):'코드 없음')+' → '+h612Esc(h612FmtKcd(v.code))+')':h612Mark(v))+'</span>'+(d.src==='ai'?' <small>[AI 제안 · 확인 필요]</small>':'')+'</div>';
+    lines.push((ro?'r/o ':'# ')+nm+(codeTxt?' ('+h612FmtKcd(v.code)+')':'')+' '+(v.st==='fixed'?'✓ 교정':h612Mark(v))+(d.src==='ai'?' [AI 제안 · 확인 필요]':''));});
+  if(!box){box=document.createElement('div');box.className='h612-codes';card.appendChild(box);}
+  box.innerHTML=html;card._h612txt=lines.length?('\n\n[상병코드 KCD-9 — 공식 표 대조]\n'+lines.join('\n')):'';
+}
+const _cvEmrCardDone612=cvEmrCardDone;
+cvEmrCardDone=function(card){const r=_cvEmrCardDone612.apply(this,arguments);try{h612Render(card).catch(()=>{});}catch(_){}return r;};
+// 차트 복사 때 검증된 코드 줄을 함께 복사
+const _actCopy612=actCopy;
+actCopy=function(){try{const card=soapCard();const x=card&&card._h612txt;if(x){const ta=$cv('cvEmr');if(ta&&!ta.value.includes('[상병코드 KCD-9 — 공식 표 대조]')){const orig=ta.value;ta.value=orig+x;const p=_actCopy612.apply(this,arguments);ta.value=orig;return p;}}}catch(_){}return _actCopy612.apply(this,arguments);};
+// 스타일
+const st=document.createElement('style');st.textContent='.h612-codes{margin-top:6px;padding:6px 8px;border:1px solid var(--border,#334);border-radius:8px;font-size:12px;line-height:1.5}.h612-h{font-weight:700;margin-top:4px}.h612-h small{font-weight:400;color:var(--dim)}.h612-row.need{color:#fbbf24}.h612-nm{color:var(--dim)}.h612-mk{white-space:nowrap}';document.head.appendChild(st);
+window.__h612={toks:s=>h612Toks(h612Expand(s)),kcd:h612Kcd,checkKcd:h612CheckKcd,search:(k,q,n)=>h612Search('kcd',q,n),render:h612Render,toks0:h612Toks,hit:h612Hit,names:h612Names,simK:h612SimK,get kcdT(){return H612.kcd;}};
 })();
 
 init();
