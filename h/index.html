@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 · 원내용 v61.3 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 · 원내용 v61.4 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.3</small></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.4</small></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4013,7 +4013,7 @@ function cvEmrBuild(j,L,T){ // 같은 규칙: 의사가 하지 않은 말에 근
   [[H.PMHx,j.pmh],[H.Meds,j.meds],[H.Allergy,j.allergy],[H.SHx||'S/Hx',j.shx],[H.FHx||'F/Hx',j.fhx],[H.ROS,j.ros]].forEach(([k,v])=>{const a=ls(v).map(x=>{try{return redact(x);}catch(_){return x;}});if(a.length)out.push(k+': '+a.join(', '));});
   // A: 의사가 말한 진단 먼저 (근거 인용 확인) → 그 아래 AI 제안 (확인 필요 표시 · 코드 지움) · P·O는 의사 말만
   const aDoc=qs(j.a),aDocN=new Set(aDoc.map(x=>cvKoNorm(x))),aAi=ls(j.a_ai).filter(x=>!aDocN.has(cvKoNorm(x))).slice(0,3).map(x=>/^#/.test(x)?x:'# '+x);
-  const aOut=aDoc.map(x=>'- '+x);aAi.forEach(x=>aOut.push('- '+x)); /* v61.3: 표시 문구 없음 */
+  const aOut=aDoc.map(x=>'- '+x);aAi.forEach(x=>aOut.push('- '+x)); /* v61.4: 표시 문구 없음 */
   out.push('',H.O,sec(qs(j.o)),'',H.A,aOut.length?aOut.join('\n'):M,'',H.P,sec(qs(j.p)));
   return {text:out.join('\n'),map,drop};}
 function cvEmrParseJson(txt){const m=String(txt||'').replace(/<think>[\s\S]*?<\/think>/g,'').match(/\{[\s\S]*\}/);if(!m)throw new Error('JSON 형식이 아닌 응답');try{return JSON.parse(m[0]);}catch(_){throw new Error('JSON 해석 실패');}}
@@ -4059,7 +4059,7 @@ async function cvEmr(){
       if(s.prov.apiType==='gemini')j=await cvEmrGem(s.model.m,sys,user,signal,!!s.def);
       else j=cvEmrParseJson(await callAPI(s.pid,s.model,'',null,null,signal,{sys:sys+CV_EMR_JSON,user}));
       if(run!==EMR_RUN)return; // 늦게 돌아온 이전 환자 응답은 버림
-      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.3: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
+      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.4: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
     }catch(err){if(run!==EMR_RUN||(signal&&signal.aborted))return;cvEmrCardErr(card,String(err&&err.message||err).slice(0,200));bad++;}
   }));
   if(run!==EMR_RUN)return;
@@ -4496,7 +4496,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.3 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.4 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -4533,7 +4533,7 @@ function h61SetupUi(){
   // 진료과 목록: 일반외과 · 내과 · 정형외과 · 기타 (+ 기존 신경외과가 저장돼 있으면 유지)
   const ds=document.getElementById('deptSelect');
   if(ds){const cur=h61Dept();const opts=[['일반외과','🔪 일반외과'],['내과','💊 내과'],['정형외과','🦴 정형외과'],['기타','🏷️ 기타']];
-    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.3: 신경외과 다시 선택 가능 */
+    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.4: 신경외과 다시 선택 가능 */
     ds.replaceChildren(new Option('— 진료과 선택 —',''),...opts.map(([v,t])=>new Option(t,v)));ds.value=opts.some(o=>o[0]===cur)?cur:'';}
   // 처음 실행 기본 진료과를 신경외과로 두지 않음
   // 설정: 낡은 내장 키 안내 지우기
@@ -4578,7 +4578,7 @@ window.addEventListener('load',()=>{setTimeout(()=>{try{h61SetupUi();}catch(e){c
 (function(){
 const H611_PROV=[['gemini','Gemini'],['anthropic','Claude'],['xai','Grok'],['openai','OpenAI'],['openrouter','OpenRouter']];
 const H611_KEY={'gemini':'gemini','anthropic':'anthropic','xai':'xai','openai':'openai','openrouter':'openrouter'};
-const H611_ORV=['google','anthropic','x-ai','openai'];
+const H611_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai']; /* v61.4: 가성비 회사 추가 */
 function h611ls(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(_){return d;}}
 function h611set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
 function h611key(pid){try{return manualKey(H611_KEY[pid])||'';}catch(_){return '';}}
@@ -4619,7 +4619,7 @@ async function h611FetchProv(pid){
   if(pid==='openrouter'){
     const r=await fetch('https://openrouter.ai/api/v1/models');if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
     rows=(j.data||[]).filter(e=>H611_ORV.includes(String(e.id).split('/')[0])&&!/:batch$/.test(e.id)).map(e=>{const o=(e.architecture||{}).output_modalities||[];
-      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6]};});
+      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6],ctx:e.context_length||0,in:((e.architecture||{}).input_modalities)||[],out:o};}); /* v61.4 */
     H611_ML._orImg=rows.filter(x=>x.img).map(x=>({id:x.id,created:x.created}));
     rows=rows.filter(x=>x.txt&&!x.img&&!H611_NOTCHAT.test(x.id));
   }else{
@@ -4640,7 +4640,7 @@ async function h611FetchProv(pid){
       if(pid==='xai')rows=rows.filter(e=>/^grok-/.test(e.id)&&!H611_NOTCHAT.test(e.id)&&!/imagine/i.test(e.id));}
   }
   rows.sort((a,b)=>(b.created-a.created)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
-  return rows.slice(0,pid==='openrouter'?80:40);
+  return rows.slice(0,pid==='openrouter'?300:40) /* v61.4 */;
 }
 async function h611Refresh(force){
   const now=Date.now(),jobs=[];
@@ -5001,16 +5001,16 @@ async function h612Render(card){
   box.innerHTML=html;card._h612txt=lines.length?('\n\n[상병코드 KCD-9 — 공식 표 대조]\n'+lines.join('\n')):'';
 }
 const _cvEmrCardDone612=cvEmrCardDone;
-/* v61.3: 별도 코드 칸 없음 */
+/* v61.4: 별도 코드 칸 없음 */
 // 차트 복사 때 검증된 코드 줄을 함께 복사
-/* v61.3: 코드는 A) 안에 있음 */
-/* v61.3: 복사 덧붙임 없음 */
+/* v61.4: 코드는 A) 안에 있음 */
+/* v61.4: 복사 덧붙임 없음 */
 // 스타일
 const st=document.createElement('style');st.textContent='.h612-codes{margin-top:6px;padding:6px 8px;border:1px solid var(--border,#334);border-radius:8px;font-size:12px;line-height:1.5}.h612-h{font-weight:700;margin-top:4px}.h612-h small{font-weight:400;color:var(--dim)}.h612-row.need{color:#fbbf24}.h612-nm{color:var(--dim)}.h612-mk{white-space:nowrap}';document.head.appendChild(st);
 window.__h612={load:h612Kcd,toks:s=>h612Toks(h612Expand(s)),kcd:h612Kcd,checkKcd:h612CheckKcd,search:(k,q,n)=>h612Search('kcd',q,n),render:h612Render,toks0:h612Toks,hit:h612Hit,names:h612Names,simK:h612SimK,get kcdT(){return H612.kcd;}};
 })();
 
-// ===== v61.3 원내용: 검증된 상병(공식 영문명 + KCD-9 코드)을 A) 안에 바로 표기 · AI 제안/확인 필요 문구·별도 코드 칸 제거 =====
+// ===== v61.4 원내용: 검증된 상병(공식 영문명 + KCD-9 코드)을 A) 안에 바로 표기 · AI 제안/확인 필요 문구·별도 코드 칸 제거 =====
 (function(){
 // 바닥글: AI 제안 문구 제거
 try{const f=document.getElementById('aiFoot');if(f)f.textContent=f.textContent.replace(/\s*·\s*진단은 AI 제안\(확인 필요\)/,'');}catch(_){}
@@ -5082,6 +5082,105 @@ async function h613Run(card){
 const _cvEmrCardDone613=cvEmrCardDone;
 cvEmrCardDone=function(card){const r=_cvEmrCardDone613.apply(this,arguments);try{h613Run(card).catch(()=>{});}catch(_){}return r;};
 window.__h613={run:h613Run,lines:h613Lines};
+})();
+
+// ===== v61.4 원내용: OpenRouter ★ 추천 (가성비·최신) — 목록을 새로 받을 때마다 자동 계산 =====
+(function(){
+const H614_V=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai'];
+// 받아오기 실패 때 쓰는 내장 목록 (2026-12-15 공개 목록에서 확인한 ID · 가격은 그날 기준)
+const H614_FALLBACK=[
+  {id:'qwen/qwen3.8-flash',name:'Qwen3.8 Flash',created:Date.parse('2026-08-27')/1000,p:[0.15,0.47],ctx:1000000,in:['text'],out:['text']},
+  {id:'nvidia/nemotron-3.5-lightning',name:'Nemotron 3.5 Lightning',created:Date.parse('2026-08-11')/1000,p:[0.03,0.15],ctx:1048576,in:['text'],out:['text']},
+  {id:'nvidia/nemotron-3.5-super-vl',name:'Nemotron 3.5 Super VL',created:Date.parse('2026-10-16')/1000,p:[0.15,0.47],ctx:1048576,in:['text'],out:['text']},
+  {id:'qwen/qwen4-35b-a3b',name:'Qwen4 35B A3B',created:Date.parse('2026-12-04')/1000,p:[0.024,0.144],ctx:1048576,in:['text'],out:['text']},
+  {id:'deepseek/deepseek-v4.1-flash-1214',name:'DeepSeek V4.1 Flash (1214)',created:Date.parse('2026-12-14')/1000,p:[0.1,0.4],ctx:1048576,in:['text'],out:['text']},
+  {id:'z-ai/glm-5.3-flash',name:'GLM 5.3 Flash',created:Date.parse('2026-08-26')/1000,p:[0.042,0.184],ctx:1048576,in:['text'],out:['text']},
+  {id:'google/gemini-3.5-flash-lite',name:'Gemini 3.5 Flash-Lite',created:Date.parse('2026-07-22')/1000,p:[0.3,2.5],ctx:1048576,in:['text'],out:['text']},
+  {id:'openai/gpt-6-luna',name:'GPT-6 Luna',created:Date.parse('2026-09-23')/1000,p:[0.1,0.5],ctx:1050000,in:['text'],out:['text']}];
+const H614_NOTSOAP=/(realtime|audio|tts|transcri|whisper|embed|rerank|moderation|image|imagen|veo|sora|video|search|codex|computer|robotic|guard|learnlm|live|lyria|nano-banana|deep-research|ocr|:batch$|:tee$)/i;
+function h614Free(r){return /:free$/.test(r.id)||(r.p&&r.p[0]===0&&r.p[1]===0);}
+function h614Text(r){const i=r.in||['text'],o=r.out||['text'];return i.includes('text')&&(!o.length||o.includes('text'))&&!r.img&&!H614_NOTSOAP.test(r.id);}
+function h614Size(id){const m=String(id).toLowerCase().match(/(?:^|[-_\/])(\d+(?:\.\d+)?)b(?:[-_]|$)/);return m?+m[1]:0;}
+function h614Family(id){let s=String(id).toLowerCase().replace(/:.*$/,'');const v=s.split('/')[0];let m=s.split('/').slice(1).join('/');
+  m=m.replace(/-\d{4}$/,'').replace(/-\d{2}-\d{2}$/,'').replace(/-\d{6,8}$/,'');
+  m=m.replace(/\d+(?:\.\d+)*/g,'#');return v+'/'+m;}
+function h614Blend(r){const p=r.p||[0,0];return p[0]*0.25+p[1]*0.75;}
+function h614Score(r,now){const ageD=Math.max(0,(now-(r.created||0))/86400);
+  let rec=ageD<=183?1:ageD<=274?1-(ageD-183)/91*0.5:Math.max(0,0.5-(ageD-274)/365*0.5);
+  const b=h614Blend(r);let price=b<=0.1?1:b<=0.3?0.9:b<=1?0.7:b<=3?0.45:b<=8?0.2:0.05;
+  const c=r.ctx||0;let ctx=c>=500000?1:c>=128000?0.85:c>=32000?0.6:0.2;
+  const id=r.id.toLowerCase();let fam=0;
+  if(/^qwen\//.test(id)||/^nvidia\/.*nemotron/.test(id))fam=0.35;
+  else if(/^deepseek\/|^z-ai\/|^moonshotai\//.test(id))fam=0.2;
+  else if(/^mistralai\//.test(id))fam=0.12;
+  else if(/^google\/gemini.*flash/.test(id))fam=0.15;
+  else if(/^openai\/gpt.*(mini|nano|luna)/.test(id))fam=0.15;
+  else if(/^x-ai\/grok.*(fast|mini)/.test(id))fam=0.12;
+  let pen=0;const z=h614Size(id);if(z&&z<8)pen+=0.5;else if(z&&z<15)pen+=0.15;
+  if(ageD>365)pen+=0.3;
+  if(/:(tee|extended|thinking|nitro|floor|online)$/.test(id))pen+=0.3;
+  if(/preview|exp\b|-exp/.test(id))pen+=0.1;
+  return rec*0.35+price*0.35+ctx*0.1+fam-pen;}
+function h614Recommend(rows,now,n){now=now||Date.now()/1000;
+  const ok=(rows||[]).filter(r=>r&&r.id&&H614_V.includes(r.id.split('/')[0])&&!h614Free(r)&&!/:/.test(r.id)&&h614Text(r)&&r.p&&r.p[1]>=0&&(r.p[0]>0||r.p[1]>0));
+  const sc=ok.map(r=>({r,s:h614Score(r,now),f:h614Family(r.id)})).sort((a,b)=>b.s-a.s||(b.r.created||0)-(a.r.created||0));
+  // 같은 계열은 가장 최신 것만 (비슷하게 새로우면 점수 높은 쪽)
+  const rep=new Map();
+  sc.forEach(x=>{const c=rep.get(x.f);if(!c){rep.set(x.f,x);return;}
+    const dc=(x.r.created||0)-(c.r.created||0);
+    if(dc>0)rep.set(x.f,x);else if(dc===0&&x.s>c.s)rep.set(x.f,x);});
+  const out=[...rep.values()].sort((a,b)=>b.s-a.s||(b.r.created||0)-(a.r.created||0));
+  return out.slice(0,n||8);}
+function h614Fmt(x){x=+x;if(!isFinite(x))return '?';return x>=1?x.toFixed(2).replace(/\.?0+$/,''):x.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');}
+function h614PriceTxt(p){return p?'$'+h614Fmt(p[0])+'/'+h614Fmt(p[1]):'';}
+function h614Rows(){let c=null;try{c=(JSON.parse(localStorage.getItem('soap_h611_models')||'{}')||{}).openrouter;}catch(_){}return (c&&c.ok&&c.rows&&c.rows.length)?c.rows:null;}
+function h614Arrange(){
+  const p=PROVIDERS.openrouter;if(!p)return;
+  const live=h614Rows();let rows;
+  if(live){rows=live;}
+  else{ // 실패: 내장 목록
+    const have=new Map(p.models.map(m=>[m.m,m]));
+    rows=H614_FALLBACK.map(f=>Object.assign({},f));
+    p.models.forEach(m=>{if(!rows.some(r=>r.id===m.m)&&H614_V.includes(String(m.m).split('/')[0]))rows.push({id:m.m,name:m.name,created:0,p:m.p,ctx:0,in:['text'],out:['text']});});
+    H614_FALLBACK.forEach(f=>{if(!have.has(f.id))p.models.push({id:'or611-'+f.id.replace(/[^a-z0-9]+/gi,'-'),m:f.id,name:f.name,tag:'',p:f.p,vis:false});});
+  }
+  const recOK=(rows||[]).some(r=>r&&(r.created||0)>1e9);   // created 없는 옛 저장 목록이면 추천 묶음 없이 원래 순서
+  const rec=recOK?h614Recommend(rows):[];
+  const recIds=rec.map(x=>x.r.id);
+  const byId=new Map();p.models.forEach(m=>{if(!byId.has(m.m))byId.set(m.m,m);});
+  const rowById=new Map(rows.map(r=>[r.id,r]));
+  const mk=(id)=>{let m=byId.get(id);if(!m){const r=rowById.get(id)||{};m={id:'or611-'+id.replace(/[^a-z0-9]+/gi,'-'),m:id,name:(r.name||id).replace(/^[^:]*:\s*/,''),tag:'',p:r.p,vis:false};byId.set(id,m);}return m;};
+  const recM=recIds.map(mk);
+  // 나머지: 가성비 점수순 (무료는 아래쪽)
+  const restRows=rows.filter(r=>!recIds.includes(r.id)&&H614_V.includes(String(r.id).split('/')[0])&&!(r.p&&(r.p[0]<0||r.p[1]<0)));   // 가격 미정(-1) 라우터 제외
+  const now=Date.now()/1000;
+  if(recOK)restRows.sort((a,b)=>(h614Free(a)?1:0)-(h614Free(b)?1:0)||h614Score(b,now)-h614Score(a,now));
+  const restM=restRows.map(r=>mk(r.id));
+  p.models.forEach(m=>{if(!recM.includes(m)&&!restM.includes(m)&&H614_V.includes(String(m.m).split('/')[0])&&!(m.p&&(m.p[0]<0||m.p[1]<0)))restM.push(m);});
+  recM.forEach(m=>{const r=rowById.get(m.m);m._h614={rec:true,price:h614PriceTxt((r&&r.p)||m.p)};m._h614free=false;});
+  restM.forEach(m=>{const r=rowById.get(m.m);m._h614=null;m._h614free=/:free$/.test(m.m)||!!(r&&h614Free(r));});
+  p.models=recM.concat(restM);p._h614rec=recIds;
+}
+// 목록 적용 뒤 정렬
+
+const _render614=renderModels;
+renderModels=function(){try{h614Arrange();}catch(e){console.warn('arr',e);}const r=_render614.apply(this,arguments);try{h614Paint();}catch(e){console.warn('paint',e);}return r;};
+function h614Paint(){
+  const body=document.querySelector('#modelList .prov-openrouter .prov-body');if(!body)return;
+  body.querySelectorAll('.h614-h').forEach(e=>e.remove());
+  const labels=[...body.querySelectorAll('.model-cb')];
+  const p=PROVIDERS.openrouter;const rec=new Set(p._h614rec||[]);
+  let first=null,firstRest=null;
+  labels.forEach(l=>{const m=p.models.find(x=>x.id===l.dataset.mid);if(!m)return;
+    l.querySelectorAll('.h614-p,.h614-f').forEach(e=>e.remove());
+    if(rec.has(m.m)){if(!first)first=l;try{const tn=[...l.childNodes].find(n=>n.nodeType===3&&/\s\$[\d.]+\/[\d.]+\s*$/.test(n.nodeValue));if(tn)tn.nodeValue=tn.nodeValue.replace(/\s\$[\d.]+\/[\d.]+\s*$/,'');}catch(_){}if(m._h614&&m._h614.price){const s=document.createElement('span');s.className='h614-p';s.textContent=' '+m._h614.price;l.appendChild(s);}}
+    else{if(!firstRest)firstRest=l;if(m._h614free){l.querySelectorAll('.tag-cost').forEach(t=>{if(t.textContent.trim()==='무료')t.remove();});const s=document.createElement('span');s.className='h614-f';s.textContent=' 무료(기록될 수 있음)';l.appendChild(s);}}});
+  if(first){const h=document.createElement('div');h.className='h614-h h614-rec';h.textContent='★ 추천 (가성비·최신)';body.insertBefore(h,first);}
+  if(firstRest){const h=document.createElement('div');h.className='h614-h';h.textContent='전체 (가성비순)';body.insertBefore(h,firstRest);}
+}
+const st=document.createElement('style');st.textContent='.h614-h{flex-basis:100%;width:100%;font-size:11px;font-weight:700;color:var(--dim);margin:4px 2px 2px}.h614-h.h614-rec{color:#fbbf24}.h614-p{font-size:10px;color:var(--dim);margin-left:3px}.h614-f{font-size:10px;color:#fca5a5;margin-left:3px}';document.head.appendChild(st);
+try{h614Arrange();if(typeof renderModels==='function')renderModels();}catch(e){console.warn(e);}
+window.__h614={rec:h614Recommend,arrange:h614Arrange,score:h614Score,family:h614Family,fallback:H614_FALLBACK,rows:h614Rows};
 })();
 
 init();
