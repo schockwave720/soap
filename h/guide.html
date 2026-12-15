@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
-<title>비누제조기 원내용 사용 설명서 v7.2 (v61.2) | SOAP Maker</title>
+<title>비누제조기 원내용 사용 설명서 v7.3 (v61.3) | SOAP Maker</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap');
 :root{--bg:#080d1a;--surface:#0f1525;--surface2:#161d30;--border:#1e3050;--accent:#00b4d8;--green:#06d6a0;--text:#e2e8f0;--dim:#64748b;--guri:#0ea5e9;--warn:#f59e0b}
@@ -53,7 +53,7 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
 <div class="wrap">
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 <h1>🧼 <span>비누제조기</span> 사용 설명서</h1>
-<p class="ver">v7.2 · 2026년 12월 14일 · 앱 v61.2 원내용 · 할 일은 두 가지: ① 환자와 대화 → ② SOAP 변환</p>
+<p class="ver">v7.3 · 2026년 12월 14일 · 앱 v61.3 원내용 · 할 일은 두 가지: ① 환자와 대화 → ② SOAP 변환</p>
 
 <h2 id="key">0. 시작 — 내 Gemini 키 넣기 (처음 한 번)</h2>
 <div class="card">
@@ -91,9 +91,9 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
   <ul>
     <li><b>S)</b> C/C · Onset · P/I · P/Hx · Med · Allergy · <b>S/Hx</b>(직업·사는 지역·같이 사는 사람·흡연·음주·운동) · <b>F/Hx</b>(가족력) · ROS</li>
     <li><b>O) · P)</b> 의사가 말한 것만, 의학용어로 짧게 (예: SLR (+) Lt. 40°). 없으면 (의사 입력).</li>
-    <li><b>A)</b> 의사가 말한 진단이 먼저, 그 아래 <b>[AI 제안 · 확인 필요]</b> = AI가 대화만 보고 고른 진단·r/o. 확인하고 고치거나 지우세요.</li>
+    <li><b>A)</b> 가장 알맞은 진단은 <b>#</b>, 감별해야 할 진단은 <b>r/o</b>로 적고, 각 줄 끝에 공식 상병코드(KCD-9)를 붙입니다. 진단명은 공식 영문 상병명을 씁니다.</li>
     <li><b>v61.2</b> O)와 A)는 짧은 영어 의학 약식으로 씁니다 (예: BP 130/80, HR 72 · SLR (+) Rt 40° · Lt L5 dermatome hypesthesia). S)는 전과 같습니다.</li>
-    <li><b>🏷 상병코드 (KCD-9)</b> SOAP 카드 아래에 가장 알맞은 진단(#)과 r/o 진단의 상병코드가 나옵니다. 앱이 공식 KCD-9 표와 대조해서 <b>✓</b> = 코드와 이름이 맞음, <b>✓ 교정</b> = AI가 준 코드가 틀려서 표에서 찾은 코드로 바꿈, <b>⚠ 코드 확인 필요</b> = 표에서 맞는 코드를 찾지 못함. 반드시 의사가 확인하세요. <b>📋 차트에 복사</b>를 누르면 이 코드 목록도 함께 복사됩니다.</li>
+    <li><b>v61.3</b> 예시:<br><code>A)<br># Lumbar and other intervertebral disc disorders with radiculopathy (M51.1)<br>r/o Spinal stenosis, lumbar region (M48.06)</code><br>앱이 AI가 준 코드를 공식 KCD-9 표와 맞춰 보고, 표에 있는 코드와 그 공식 영문명으로 바꿔 적습니다. 표에서 맞는 코드를 찾지 못하면 진단명만 적고 코드는 붙이지 않습니다. <b>📋 차트에 복사</b>를 누르면 A)의 진단명과 코드가 그대로 복사됩니다.</li>
   </ul>
 </div>
 
