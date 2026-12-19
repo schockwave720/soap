@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 · 원내용 v61.5 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 · 원내용 v61.6 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.5</small></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.6</small></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -1059,9 +1059,8 @@ const PROVIDERS = {
     {id:'grk47',name:'Grok 4.7',m:'grok-4.7',tag:'best',vis:true,p:[2,6]},
   ]},
   meta:{name:'🟦 Meta Muse',color:'meta',apiType:'openai',baseUrl:'https://api.meta.ai/v1',keyId:'meta',models:[
-    {id:'meta-me10',name:'Muse Ember 1.0',m:'muse-ember-1.0',tag:'fast',vis:true,p:[0.1,0.5]},
+    {id:'meta-me10',name:'Muse Ember 1.0 💰',m:'muse-ember-1.0',tag:'fast',vis:true,p:[0.1,0.5]},
     {id:'meta-ms13',name:'Muse Spark 1.3',m:'muse-spark-1.3',tag:'hot',vis:true,p:[1.25,4.25]},
-    {id:'meta-mw10',name:'Muse Wonder 1.0 (preview)',m:'muse-wonder-1.0',tag:'best',vis:true,p:[4,20]},
   ]},
 };
 
@@ -1092,7 +1091,7 @@ const API_KEYS_CONFIG = [
   {id:'deepseek',label:'💰 DeepSeek — 가장 싼 고품질 SOAP',placeholder:'sk-...'},
   {id:'anthropic',label:'🧠 Claude',placeholder:'sk-ant-...'},
   {id:'xai',label:'🤖 xAI (Grok) — 텍스트 + Grok Imagine',placeholder:'xai-...'},
-  {id:'meta',label:'🟦 Meta Muse (Ember·Spark·Wonder, api.meta.ai)',placeholder:'meta_...'},
+  {id:'meta',label:'🟦 Meta Muse (Ember·Spark, api.meta.ai) — 선택',placeholder:'meta_...'},
   {id:'gtrans',label:'🌐 Google 번역 (Cloud Translation API) — 외국인 통역 기본 엔진 · 비우면 Gemini 키로 시도',placeholder:'AIza...'},
   {id:'openrouter',label:'🌐 OpenRouter — 키 하나로 10종 + Qwen3-ASR 음성인식 (Claude·DeepSeek·Qwen 등)',placeholder:'sk-or-...'},
 ];
@@ -4013,7 +4012,7 @@ function cvEmrBuild(j,L,T){ // 같은 규칙: 의사가 하지 않은 말에 근
   [[H.PMHx,j.pmh],[H.Meds,j.meds],[H.Allergy,j.allergy],[H.SHx||'S/Hx',j.shx],[H.FHx||'F/Hx',j.fhx],[H.ROS,j.ros]].forEach(([k,v])=>{const a=ls(v).map(x=>{try{return redact(x);}catch(_){return x;}});if(a.length)out.push(k+': '+a.join(', '));});
   // A: 의사가 말한 진단 먼저 (근거 인용 확인) → 그 아래 AI 제안 (확인 필요 표시 · 코드 지움) · P·O는 의사 말만
   const aDoc=qs(j.a),aDocN=new Set(aDoc.map(x=>cvKoNorm(x))),aAi=ls(j.a_ai).filter(x=>!aDocN.has(cvKoNorm(x))).slice(0,3).map(x=>/^#/.test(x)?x:'# '+x);
-  const aOut=aDoc.map(x=>'- '+x);aAi.forEach(x=>aOut.push('- '+x)); /* v61.5: 표시 문구 없음 */
+  const aOut=aDoc.map(x=>'- '+x);aAi.forEach(x=>aOut.push('- '+x)); /* v61.6: 표시 문구 없음 */
   out.push('',H.O,sec(qs(j.o)),'',H.A,aOut.length?aOut.join('\n'):M,'',H.P,sec(qs(j.p)));
   return {text:out.join('\n'),map,drop};}
 function cvEmrParseJson(txt){const m=String(txt||'').replace(/<think>[\s\S]*?<\/think>/g,'').match(/\{[\s\S]*\}/);if(!m)throw new Error('JSON 형식이 아닌 응답');try{return JSON.parse(m[0]);}catch(_){throw new Error('JSON 해석 실패');}}
@@ -4059,7 +4058,7 @@ async function cvEmr(){
       if(s.prov.apiType==='gemini')j=await cvEmrGem(s.model.m,sys,user,signal,!!s.def);
       else j=cvEmrParseJson(await callAPI(s.pid,s.model,'',null,null,signal,{sys:sys+CV_EMR_JSON,user}));
       if(run!==EMR_RUN)return; // 늦게 돌아온 이전 환자 응답은 버림
-      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.5: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
+      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.6: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
     }catch(err){if(run!==EMR_RUN||(signal&&signal.aborted))return;cvEmrCardErr(card,String(err&&err.message||err).slice(0,200));bad++;}
   }));
   if(run!==EMR_RUN)return;
@@ -4496,7 +4495,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.5 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.6 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -4533,7 +4532,7 @@ function h61SetupUi(){
   // 진료과 목록: 일반외과 · 내과 · 정형외과 · 기타 (+ 기존 신경외과가 저장돼 있으면 유지)
   const ds=document.getElementById('deptSelect');
   if(ds){const cur=h61Dept();const opts=[['일반외과','🔪 일반외과'],['내과','💊 내과'],['정형외과','🦴 정형외과'],['기타','🏷️ 기타']];
-    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.5: 신경외과 다시 선택 가능 */
+    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.6: 신경외과 다시 선택 가능 */
     ds.replaceChildren(new Option('— 진료과 선택 —',''),...opts.map(([v,t])=>new Option(t,v)));ds.value=opts.some(o=>o[0]===cur)?cur:'';}
   // 처음 실행 기본 진료과를 신경외과로 두지 않음
   // 설정: 낡은 내장 키 안내 지우기
@@ -4543,7 +4542,7 @@ function h61SetupUi(){
     const wrap=document.getElementById('apiWrap');
     if(wrap&&!document.getElementById('h61ClearKeys')){const b=document.createElement('button');b.id='h61ClearKeys';b.className='btn-sm';b.type='button';b.textContent='🗑 키 지우기';b.style.cssText='margin-top:8px;border-color:#ef4444;color:#fca5a5';b.onclick=h61ClearKeys;wrap.parentElement.insertBefore(b,wrap.nextSibling);}
     // 키 칸: Gemini · Claude · Grok · OpenRouter 만
-    if(wrap){[...wrap.children].forEach(c=>{const inp=c.querySelector('input[id^="key_"],input[data-key],input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&!['gemini','anthropic','xai','openai','openrouter'].includes(id))c.style.display='none';});}
+    if(wrap){[...wrap.children].forEach(c=>{const inp=c.querySelector('input[id^="key_"],input[data-key],input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&!['gemini','openai','meta','xai','anthropic','openrouter'].includes(id))c.style.display='none';});}
   }
   // 표시 이름 설정 + 사용량
   const set=document.getElementById('setCard');
@@ -4562,10 +4561,10 @@ function h61SetupUi(){
   // 2차 정밀 받아쓰기 체크 표시
   const ro=document.getElementById('cvmRefOn');if(ro)ro.checked=CVM.refOn===true;
   // SOAP AI 목록: Gemini · Claude · Grok · OpenRouter(Gemini/Claude/Grok 모델만)
-  try{['deepseek','meta'].forEach(pid=>{delete PROVIDERS[pid];});
+  try{['deepseek'].forEach(pid=>{delete PROVIDERS[pid];});
     if(PROVIDERS.openrouter)PROVIDERS.openrouter.models=PROVIDERS.openrouter.models.filter(m=>/^(google|anthropic|x-ai)\//.test(m.m));
     document.querySelectorAll('#modelList .model-cb').forEach(l=>{const pid=l.dataset.pid;const prov=l.closest('.provider');
-      if(!['gemini','anthropic','xai','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
+      if(!['gemini','openai','meta','xai','anthropic','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
       if(pid==='openrouter'){const ok=PROVIDERS.openrouter.models.some(m=>m.id===l.dataset.mid);if(!ok){const cb=l.querySelector('input');if(cb)cb.checked=false;l.style.display='none';}}});
   }catch(_){}
   h61PaintUse();
@@ -4576,9 +4575,9 @@ window.addEventListener('load',()=>{setTimeout(()=>{try{h61SetupUi();}catch(e){c
 
 // ===== v61.1 원내용: 모델 직접 추가 · 의료 그림 만들기 · OpenAI 키 · OpenRouter 모델 고르기 · 모델 목록 자동 갱신(24시간) =====
 (function(){
-const H611_PROV=[['gemini','Gemini'],['anthropic','Claude'],['xai','Grok'],['openai','OpenAI'],['openrouter','OpenRouter']];
-const H611_KEY={'gemini':'gemini','anthropic':'anthropic','xai':'xai','openai':'openai','openrouter':'openrouter'};
-const H611_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai']; /* v61.5: 가성비 회사 추가 */
+const H611_PROV=[['gemini','Gemini'],['openai','OpenAI (GPT)'],['meta','Meta Muse'],['xai','Grok'],['anthropic','Claude'],['openrouter','OpenRouter']];
+const H611_KEY={'gemini':'gemini','openai':'openai','meta':'meta','xai':'xai','anthropic':'anthropic','openrouter':'openrouter'};
+const H611_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai']; /* v61.6: 가성비 회사 추가 */
 function h611ls(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(_){return d;}}
 function h611set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
 function h611key(pid){try{return manualKey(H611_KEY[pid])||'';}catch(_){return '';}}
@@ -4619,7 +4618,7 @@ async function h611FetchProv(pid){
   if(pid==='openrouter'){
     const r=await fetch('https://openrouter.ai/api/v1/models');if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
     rows=(j.data||[]).filter(e=>H611_ORV.includes(String(e.id).split('/')[0])&&!/:batch$/.test(e.id)).map(e=>{const o=(e.architecture||{}).output_modalities||[];
-      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6],ctx:e.context_length||0,in:((e.architecture||{}).input_modalities)||[],out:o};}); /* v61.5 */
+      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6],ctx:e.context_length||0,in:((e.architecture||{}).input_modalities)||[],out:o};}); /* v61.6 */
     H611_ML._orImg=rows.filter(x=>x.img).map(x=>({id:x.id,created:x.created}));
     rows=rows.filter(x=>x.txt&&!x.img&&!H611_NOTCHAT.test(x.id));
   }else{
@@ -4627,6 +4626,7 @@ async function h611FetchProv(pid){
     let url,hd={};
     if(pid==='gemini'){url='https://generativelanguage.googleapis.com/v1beta/models?pageSize=200';hd={'x-goog-api-key':key};}
     if(pid==='openai'){url='https://api.openai.com/v1/models';hd={'Authorization':'Bearer '+key};}
+    if(pid==='meta'){url='https://api.meta.ai/v1/models';hd={'Authorization':'Bearer '+key};}
     if(pid==='xai'){url='https://api.x.ai/v1/models';hd={'Authorization':'Bearer '+key};}
     if(pid==='anthropic'){url='https://api.anthropic.com/v1/models?limit=100';hd={'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};}
     const r=await fetch(url,{headers:hd});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
@@ -4637,10 +4637,11 @@ async function h611FetchProv(pid){
     }else if(pid==='anthropic'){rows=(j.data||[]).map(e=>({id:e.id,name:e.display_name||e.id,created:Date.parse(e.created_at||0)/1000||0}));}
     else{rows=(j.data||[]).map(e=>({id:e.id,name:e.id,created:e.created||0}));
       if(pid==='openai'){H611_ML._oaiImg=rows.filter(e=>/^gpt-image/.test(e.id)).map(e=>e.id);rows=rows.filter(e=>/^(gpt-\d|o\d|chatgpt)/.test(e.id)&&!H611_NOTCHAT.test(e.id));}
-      if(pid==='xai')rows=rows.filter(e=>/^grok-/.test(e.id)&&!H611_NOTCHAT.test(e.id)&&!/imagine/i.test(e.id));}
+      if(pid==='xai')rows=rows.filter(e=>/^grok-/.test(e.id)&&!H611_NOTCHAT.test(e.id)&&!/imagine/i.test(e.id));
+      if(pid==='meta')rows=rows.filter(e=>/^muse-/.test(e.id)&&!H611_NOTCHAT.test(e.id)&&!/contributor|wonder|image|voice|sam|glimmer/i.test(e.id));}
   }
   rows.sort((a,b)=>(b.created-a.created)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
-  return rows.slice(0,pid==='openrouter'?300:40) /* v61.5 */;
+  return rows.slice(0,pid==='openrouter'?300:40) /* v61.6 */;
 }
 async function h611Refresh(force){
   const now=Date.now(),jobs=[];
@@ -4717,9 +4718,9 @@ cvmOpts=function(k){let o=_cvmOpts611.apply(this,arguments);
 
 // ---- SOAP AI 목록: 허용 회사만 ----
 function h611SoapFilter(){
-  try{['deepseek','meta'].forEach(pid=>{delete PROVIDERS[pid];});}catch(_){}
+  try{['deepseek'].forEach(pid=>{delete PROVIDERS[pid];});}catch(_){}
   document.querySelectorAll('#modelList .model-cb').forEach(l=>{const pid=l.dataset.pid;const prov=l.closest('.provider');
-    if(!['gemini','anthropic','xai','openai','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
+    if(!['gemini','openai','meta','xai','anthropic','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
     if(prov)prov.style.display='';
     if(pid==='openrouter'){const mm=(PROVIDERS.openrouter.models.find(m=>m.id===l.dataset.mid)||{}).m||'';const ok=H611_ORV.includes(mm.split('/')[0]);if(!ok){const cb=l.querySelector('input');if(cb)cb.checked=false;l.style.display='none';}else l.style.display='';}});
 }
@@ -4832,12 +4833,15 @@ function h611SetupUi(){
   // 키 화면: OpenAI 선택 칸
   const det=document.querySelector('#h61Gate details');
   if(det&&!document.getElementById('h61KeyP')){const i=document.createElement('input');i.id='h61KeyP';i.type='password';i.className='api-inp';i.placeholder='OpenAI 키 (선택 · SOAP · GPT Image)';i.autocomplete='off';i.style.cssText='width:100%;margin-bottom:6px';
-    det.insertBefore(i,det.querySelector('#h61KeyO'));const sm=det.querySelector('summary');if(sm)sm.textContent='선택: Claude · Grok · OpenAI · OpenRouter 키 (SOAP 작성용)';
-    const ok=document.getElementById('h61GateOk');if(ok)ok.addEventListener('click',()=>{const v=(i.value||'').trim();if(v){try{localStorage.setItem('soap_key_openai',v);apiKeys.openai=v;}catch(_){}}},true);}
+    det.insertBefore(i,det.querySelector('#h61KeyO'));
+    const im=document.createElement('input');im.id='h61KeyM';im.type='password';im.className='api-inp';im.placeholder='Meta Muse 키 (선택 · api.meta.ai)';im.autocomplete='off';im.style.cssText='width:100%;margin-bottom:6px';
+    det.insertBefore(im,det.querySelector('#h61KeyO'));
+    const sm=det.querySelector('summary');if(sm)sm.textContent='선택: GPT · Meta Muse · Grok · Claude · OpenRouter 키 (SOAP 작성용)';
+    const ok=document.getElementById('h61GateOk');if(ok)ok.addEventListener('click',()=>{const v=(i.value||'').trim();if(v){try{localStorage.setItem('soap_key_openai',v);apiKeys.openai=v;}catch(_){}}const vm=(im.value||'').trim();if(vm){try{localStorage.setItem('soap_key_meta',vm);apiKeys.meta=vm;}catch(_){}}},true);}
   // 설정 키 칸: OpenAI 보이기
   const wrap=document.getElementById('apiWrap');
-  if(wrap)[...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id==='openai')c.style.display='';});
-  const api=document.getElementById('apiCard');if(api){const ib=api.querySelector('.info-box');if(ib&&!/OpenAI/.test(ib.textContent))ib.innerHTML=ib.innerHTML.replace('Claude · Grok · OpenRouter','Claude · Grok · OpenAI · OpenRouter');}
+  if(wrap)[...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id==='openai'||id==='meta')c.style.display='';});
+  const api=document.getElementById('apiCard');if(api){const ib=api.querySelector('.info-box');if(ib&&!/OpenAI/.test(ib.textContent))ib.innerHTML=ib.innerHTML.replace('Claude · Grok · OpenRouter','GPT · Meta Muse · Grok · Claude · OpenRouter');}
   // 키 지우기에 OpenAI 포함
   const cb=document.getElementById('h61ClearKeys');if(cb)cb.onclick=()=>{if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
     ['gemini','anthropic','xai','openai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
@@ -5001,16 +5005,16 @@ async function h612Render(card){
   box.innerHTML=html;card._h612txt=lines.length?('\n\n[상병코드 KCD-9 — 공식 표 대조]\n'+lines.join('\n')):'';
 }
 const _cvEmrCardDone612=cvEmrCardDone;
-/* v61.5: 별도 코드 칸 없음 */
+/* v61.6: 별도 코드 칸 없음 */
 // 차트 복사 때 검증된 코드 줄을 함께 복사
-/* v61.5: 코드는 A) 안에 있음 */
-/* v61.5: 복사 덧붙임 없음 */
+/* v61.6: 코드는 A) 안에 있음 */
+/* v61.6: 복사 덧붙임 없음 */
 // 스타일
 const st=document.createElement('style');st.textContent='.h612-codes{margin-top:6px;padding:6px 8px;border:1px solid var(--border,#334);border-radius:8px;font-size:12px;line-height:1.5}.h612-h{font-weight:700;margin-top:4px}.h612-h small{font-weight:400;color:var(--dim)}.h612-row.need{color:#fbbf24}.h612-nm{color:var(--dim)}.h612-mk{white-space:nowrap}';document.head.appendChild(st);
 window.__h612={load:h612Kcd,toks:s=>h612Toks(h612Expand(s)),kcd:h612Kcd,checkKcd:h612CheckKcd,search:(k,q,n)=>h612Search('kcd',q,n),render:h612Render,toks0:h612Toks,hit:h612Hit,names:h612Names,simK:h612SimK,get kcdT(){return H612.kcd;}};
 })();
 
-// ===== v61.5 원내용: 검증된 상병(공식 영문명 + KCD-9 코드)을 A) 안에 바로 표기 · AI 제안/확인 필요 문구·별도 코드 칸 제거 =====
+// ===== v61.6 원내용: 검증된 상병(공식 영문명 + KCD-9 코드)을 A) 안에 바로 표기 · AI 제안/확인 필요 문구·별도 코드 칸 제거 =====
 (function(){
 // 바닥글: AI 제안 문구 제거
 try{const f=document.getElementById('aiFoot');if(f)f.textContent=f.textContent.replace(/\s*·\s*진단은 AI 제안\(확인 필요\)/,'');}catch(_){}
@@ -5084,7 +5088,7 @@ cvEmrCardDone=function(card){const r=_cvEmrCardDone613.apply(this,arguments);try
 window.__h613={run:h613Run,lines:h613Lines};
 })();
 
-// ===== v61.5 원내용: OpenRouter ★ 추천 (가성비·최신) — 목록을 새로 받을 때마다 자동 계산 =====
+// ===== v61.6 원내용: OpenRouter ★ 추천 (가성비·최신) — 목록을 새로 받을 때마다 자동 계산 =====
 (function(){
 const H614_V=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai'];
 // 받아오기 실패 때 쓰는 내장 목록 (2026-12-15 공개 목록에서 확인한 ID · 가격은 그날 기준)
@@ -5183,7 +5187,7 @@ try{h614Arrange();if(typeof renderModels==='function')renderModels();}catch(e){c
 window.__h614={rec:h614Recommend,arrange:h614Arrange,score:h614Score,family:h614Family,fallback:H614_FALLBACK,rows:h614Rows};
 })();
 
-// ===== v61.5 원내용: SOAP 응답 JSON 읽기 고침 — 생각(thought) 부분 건너뛰기 · ```json 울타리 제거 · 첫 {…} 덩어리 · 끝 쉼표/둥근 따옴표 · 잘림(MAX_TOKENS) 자동 재시도 · "JSON만" 재시도 · 쉬운 오류 문구 =====
+// ===== v61.6 원내용: SOAP 응답 JSON 읽기 고침 — 생각(thought) 부분 건너뛰기 · ```json 울타리 제거 · 첫 {…} 덩어리 · 끝 쉼표/둥근 따옴표 · 잘림(MAX_TOKENS) 자동 재시도 · "JSON만" 재시도 · 쉬운 오류 문구 =====
 (function(){
 const H615_STRICT='\nIMPORTANT: Reply with ONLY one valid JSON object. Start with { and end with }. No markdown, no code fence, no explanation before or after.';
 const H615_MSG={
@@ -5255,7 +5259,7 @@ async function h615GemOnce(mdl,sys,user,signal,o){
   const c=d.candidates&&d.candidates[0];
   const txt=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('').trim();
   return {txt,fin:h615FinishOf(d)};}
-cvEmrGem=async function(mdl,sys,user,signal,fb){ // v61.5
+cvEmrGem=async function(mdl,sys,user,signal,fb){ // v61.6
   const ab=e=>signal&&signal.aborted;
   let res=null,err=null;
   try{res=await h615GemOnce(mdl,sys,user,signal);}catch(e){if(ab())throw e;
@@ -5344,6 +5348,239 @@ function h615Friendly(){document.querySelectorAll('#cvEmrCards .emr-card').forEa
     else if(/reasoning이 토큰 한도 소진/.test(v))n.nodeValue=H615_MSG.cut;}});}
 try{const box=document.getElementById('cvEmrCards');if(box)new MutationObserver(()=>{try{h615Friendly();}catch(_){}}).observe(box,{childList:true,subtree:true,characterData:true});}catch(_){}
 window.__h615={parse:h615Parse,block:h615Block,msg:H615_MSG,fin:H615_FIN};
+})();
+
+// ===== v61.6 원내용: Meta Muse 지원 + 화면 맨 아래 📄 진료의뢰서 작성 =====
+(function(){
+const H616_CSS=`
+#refCard616{margin:18px 0 8px;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+#refCard616 .ref-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(99,102,241,.16));border-bottom:1px solid var(--border)}
+#refCard616 .ref-hdr b{font-size:13.5px;color:var(--text)}
+#refCard616 .ref-hdr span{font-size:11px;color:var(--dim)}
+#refCard616 .ref-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#refCard616 label.ref-lbl{font-size:11.5px;font-weight:600;color:var(--dim)}
+#refCard616 textarea{width:100%;box-sizing:border-box;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:12.5px;line-height:1.55;resize:vertical;font-family:inherit}
+#refCard616 .ref-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#refCard616 .ref-stat{font-size:11.5px;color:var(--dim);min-height:16px}
+#refCard616 .ref-stat.err{color:#fca5a5}
+#refCard616 .ref-warn{font-size:11px;color:var(--dim);margin-top:2px}
+#refOutWrap616{display:none;flex-direction:column;gap:8px;margin-top:4px;padding-top:8px;border-top:1px dashed var(--border)}
+#refOutWrap616.show{display:flex}
+`;
+const st=document.createElement('style');st.textContent=H616_CSS;document.head.appendChild(st);
+
+const H616_MSG={
+  cut:'응답이 잘렸어요 — 다시 시도하거나 다른 모델을 선택하세요',
+  block:'AI가 안전 필터 등으로 답을 주지 않았어요 — 다시 시도하거나 다른 모델을 선택하세요',
+  empty:'AI가 빈 답을 보냈어요 — 다시 시도하거나 다른 모델을 선택하세요',
+  bad:'AI 답을 읽지 못했어요 — 다시 시도하거나 다른 모델을 선택하세요'};
+const h616Cut=f=>/^(MAX_TOKENS|length|max_tokens)$/i.test(String(f||''));
+const h616Blk=f=>/^(SAFETY|RECITATION|BLOCKLIST|PROHIBITED_CONTENT|SPII|BLOCK|content_filter|refusal)$/i.test(String(f||''));
+
+function h616Strip(t){
+  let s=String(t||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/^\s*<think>[\s\S]*$/i,'').trim();
+  const f=s.match(/^```(?:text|markdown|md)?\s*([\s\S]*?)```$/i);
+  if(f)s=f[1].trim();
+  return s;
+}
+
+function h616Mount(){
+  if(document.getElementById('refCard616'))return;
+  const wrap=document.querySelector('.wrap')||document.body;
+  const card=document.createElement('section');
+  card.id='refCard616';
+  card.innerHTML=
+    '<div class="ref-hdr"><b>📄 진료의뢰서 작성</b><span>대화 내용 · SOAP 바탕 초안</span></div>'+
+    '<div class="ref-body">'+
+      '<label class="ref-lbl" for="refExtra616">추가 지시사항 (선택)</label>'+
+      '<textarea id="refExtra616" rows="2" placeholder="예: 상급병원 정형외과 의뢰, MRI 정밀판독 및 수술 여부 검토 요청"></textarea>'+
+      '<div class="ref-row">'+
+        '<button type="button" class="btn btn-go" id="refGoBtn616">📄 진료의뢰서 작성</button>'+
+        '<span class="ref-stat" id="refStat616" role="status" aria-live="polite"></span>'+
+      '</div>'+
+      '<div id="refOutWrap616">'+
+        '<textarea id="refOut616" rows="13" spellcheck="false" aria-label="진료의뢰서 초안"></textarea>'+
+        '<div class="ref-row">'+
+          '<button type="button" class="btn-sm" id="refCopyBtn616">📋 복사</button>'+
+          '<button type="button" class="btn-sm" id="refPrintBtn616">🖨 인쇄</button>'+
+          '<button type="button" class="btn-sm" id="refClearBtn616">🗑 지우기</button>'+
+        '</div>'+
+        '<div class="ref-warn">※ 의뢰서 초안입니다. 담당 의사가 확인·수정 후 사용하세요.</div>'+
+      '</div>'+
+    '</div>';
+  const foot=document.querySelector('.site-foot');
+  if(foot&&foot.parentElement===wrap)wrap.insertBefore(card,foot);
+  else wrap.appendChild(card);
+
+  document.getElementById('refGoBtn616').onclick=h616Generate;
+  document.getElementById('refCopyBtn616').onclick=h616Copy;
+  document.getElementById('refPrintBtn616').onclick=h616Print;
+  document.getElementById('refClearBtn616').onclick=h616Clear;
+}
+
+function h616Clear(){
+  const out=document.getElementById('refOut616'),wrap=document.getElementById('refOutWrap616'),st=document.getElementById('refStat616'),ex=document.getElementById('refExtra616');
+  if(out)out.value='';
+  if(wrap)wrap.classList.remove('show');
+  if(st){st.textContent='';st.classList.remove('err');}
+  if(ex)ex.value='';
+}
+
+async function h616Copy(){
+  const out=document.getElementById('refOut616');if(!out||!out.value.trim())return;
+  try{await navigator.clipboard.writeText(out.value);showToast('✅ 진료의뢰서를 복사했습니다');}
+  catch(_){out.select();try{document.execCommand('copy');showToast('✅ 진료의뢰서를 복사했습니다');}catch(__){showToast('복사에 실패했습니다 — 직접 선택해 복사하세요');}}
+}
+
+function h616Print(){
+  const out=document.getElementById('refOut616');if(!out||!out.value.trim())return;
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const w=window.open('','_blank','width=760,height=920');
+  if(!w){try{window.print();}catch(_){}return;}
+  w.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>진료의뢰서</title><style>body{font-family:sans-serif;padding:28px;line-height:1.7;color:#111;white-space:pre-wrap;font-size:14px}footer{margin-top:24px;font-size:11px;color:#666;border-top:1px solid #ddd;padding-top:8px}</style></head><body>'+esc(out.value)+'<footer>※ 의뢰서 초안입니다. 담당 의사가 확인·수정 후 사용하세요.</footer></body></html>');
+  w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(_){}},150);
+}
+
+function h616PickSoap(){
+  const prim=document.querySelector('#cvEmrCards .emr-card.ok.primary textarea')||document.querySelector('#cvEmrCards .emr-card.ok textarea');
+  return prim&&prim.value?prim.value.trim():'';
+}
+
+function h616PickSel(){
+  const sels=(typeof cvEmrSelected==='function')?cvEmrSelected():[];
+  if(!sels.length)return null;
+  const withKey=sels.find(s=>getKey(s.prov.keyId));
+  return withKey||sels[0];
+}
+
+async function h616CallOnce(sel,sys,user,signal,big){
+  const pid=sel.pid,prov=sel.prov,mdl=sel.model.m;
+  const key=getKey(prov.keyId);
+  if(!key)throw new Error(prov.name+' API 키 없음 — ⚙️ 세팅에서 키를 넣으세요');
+  if(prov.apiType==='gemini'){
+    const gc=Object.assign({temperature:0.2,maxOutputTokens:big?32768:4096},typeof cvThink==='function'?cvThink(mdl):{});
+    if(big)gc.thinkingConfig={thinkingLevel:'low'};
+    const r=await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/models/'+mdl+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:user}]}],generationConfig:gc})},90000,signal,0);
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(String(d.error&&d.error.message||('HTTP '+r.status)));
+    const c=d.candidates&&d.candidates[0];
+    const fin=(c&&c.finishReason)||(d.promptFeedback&&d.promptFeedback.blockReason?'BLOCK':'')||'';
+    const txt=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('').trim();
+    return {txt:h616Strip(txt),fin};
+  }
+  if(prov.apiType==='anthropic'){
+    const r=await fetchWithTimeout('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:mdl,max_tokens:big?16000:4096,system:sys,messages:[{role:'user',content:user}]})},120000,signal,0);
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||d.error)throw new Error(String(d.error&&d.error.message||('HTTP '+r.status)));
+    const txt=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text||'').join('\n');
+    return {txt:h616Strip(txt),fin:d.stop_reason||''};
+  }
+  // OpenAI-compatible: openai / meta / xai / openrouter
+  const hdrs={'Content-Type':'application/json','Authorization':'Bearer '+key};
+  if(pid==='openrouter'){hdrs['HTTP-Referer']='https://schockwave720.github.io/soap/';hdrs['X-Title']='SOAP Maker';}
+  const body={model:mdl,messages:[{role:'system',content:sys},{role:'user',content:user}]};
+  if(pid==='openai'){body.max_completion_tokens=big?16000:4096;}
+  else if(pid==='meta'){body.max_tokens=big?32000:8000;body.reasoning_effort='minimal';}
+  else if(pid==='openrouter'){body.max_tokens=big?32000:16000;body.reasoning={effort:'low',exclude:true};}
+  else if(pid==='xai'){body.max_tokens=big?16000:6000;if(/grok-(4\.[5-9]|[5-9])/.test(mdl))body.reasoning_effort='low';}
+  else{body.max_tokens=big?16000:4096;}
+  const r=await fetchWithTimeout(prov.baseUrl+'/chat/completions',{method:'POST',headers:hdrs,body:JSON.stringify(body)},120000,signal,0);
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.error)throw new Error(String(d.error&&d.error.message||('HTTP '+r.status)));
+  const ch=d.choices&&d.choices[0]||{};
+  const msg=ch.message||{};
+  const raw=typeof msg.content==='string'?msg.content:Array.isArray(msg.content)?msg.content.map(x=>x.text||'').join('\n'):'';
+  return {txt:h616Strip(raw),fin:ch.finish_reason||''};
+}
+
+async function h616CallText(sel,sys,user,signal){
+  let r=await h616CallOnce(sel,sys,user,signal,false);
+  if(r.txt&&!h616Cut(r.fin))return r.txt;
+  if(h616Cut(r.fin)||!r.txt){
+    const r2=await h616CallOnce(sel,sys,user,signal,true);
+    if(r2.txt)return r2.txt;
+    r=r2;
+  }
+  if(h616Blk(r.fin))throw new Error(H616_MSG.block);
+  if(h616Cut(r.fin))throw new Error(H616_MSG.cut);
+  throw new Error(H616_MSG.empty);
+}
+
+let h616KcdSet=null;
+async function h616LoadKcd(){
+  if(h616KcdSet)return h616KcdSet;
+  try{
+    const url=new URL('data/kcd9.json.gz',location.href).href;
+    const r=await fetch(url);if(!r.ok)return null;
+    const buf=await r.arrayBuffer();const u=new Uint8Array(buf);let j=null;
+    if(u[0]===0x1f&&u[1]===0x8b&&typeof DecompressionStream!=='undefined'){
+      const ds=new DecompressionStream('gzip');const st=new Blob([u]).stream().pipeThrough(ds);
+      j=JSON.parse(await new Response(st).text());
+    }else{j=JSON.parse(new TextDecoder().decode(u));}
+    if(j&&Array.isArray(j.rows)){h616KcdSet=new Set(j.rows.map(x=>x[0]));return h616KcdSet;}
+  }catch(_){}
+  return null;
+}
+async function h616ValidateKcdInText(text){
+  try{
+    const by=await h616LoadKcd();if(!by)return text;
+    return text.replace(/\s*\(([A-Z]\d{2}(?:\.\d{1,2})?)\)/g,(m,code)=>{
+      const norm=code.replace(/\./g,'');
+      if(by.has(norm))return ' ('+code+')';
+      return '';
+    }).replace(/[ \t]+\n/g,'\n');
+  }catch(_){return text;}
+}
+
+let h616Busy=false;
+async function h616Generate(){
+  if(h616Busy)return;
+  const lines=(typeof cvEmrLines==='function')?cvEmrLines():[];
+  const soapTxt=h616PickSoap();
+  if(!lines.length&&!soapTxt){showToast('대화 내용이나 SOAP 결과가 있어야 의뢰서를 쓸 수 있습니다');return;}
+  const sel=h616PickSel();
+  if(!sel){showToast('사용할 AI 모델을 먼저 선택하세요');return;}
+  if(typeof ensureKeyFor==='function')await ensureKeyFor(sel.prov.keyId);
+  if(!getKey(sel.prov.keyId)){showToast(sel.prov.name+' API 키를 먼저 입력하세요');return;}
+
+  const extra=(document.getElementById('refExtra616')||{}).value||'';
+  const dept=(typeof h61Dept==='function'&&h61Dept())||'';
+  const dlg=lines.map(x=>(x.d==='D'?'의사':'환자')+': '+x.t).join('\n');
+  const sys='당신은 한국 임상 의사를 보조하는 진료의뢰서 작성 도우미입니다.\n'+
+    '반드시 제공된 진료 대화와 SOAP 기록에 있는 사실만 바탕으로, 실무에서 바로 다듬어 쓸 수 있는 정중하고 간결한 한국어 진료의뢰서 초안을 작성하세요.\n'+
+    '기록에 없는 검사 수치·약물·과거력은 지어내지 말고, 비어 있으면 "(확인 필요)"로 표시하세요. 개인식별정보(성명·주민번호·연락처·병원명)는 넣지 마세요.\n'+
+    '다음 항목을 순서대로 명확히 포함하세요:\n'+
+    '1. 수신 기관 / 진료과\n2. 환자 주소 및 현병력 요약\n3. 진찰 및 검사 소견\n4. 추정 진단 및 상병명 (KCD-9 코드가 있으면 병기)\n5. 현재 처치 및 경과\n6. 의뢰 사유 및 요청 사항\n'+
+    '마크다운 코드블록(```) 없이 깔끔한 일반 텍스트로만 출력하세요.';
+  let user=(dept?'[의뢰 진료과 참고] '+dept+'\n\n':'')+
+    (dlg?'[진료 대화]\n'+redact(dlg)+'\n\n':'')+
+    (soapTxt?'[생성된 SOAP 기록]\n'+redact(soapTxt)+'\n\n':'')+
+    (extra.trim()?'[의사 추가 지시사항 — 반드시 의뢰서 내용과 요청 사항에 충실히 반영]\n'+redact(extra.trim())+'\n':'');
+
+  const btn=document.getElementById('refGoBtn616'),st=document.getElementById('refStat616'),out=document.getElementById('refOut616'),wrap=document.getElementById('refOutWrap616');
+  h616Busy=true;btn.disabled=true;
+  st.classList.remove('err');st.textContent=(sel.def?sel.model.m:sel.model.name)+'로 의뢰서 작성 중…';
+  try{
+    let txt=await h616CallText(sel,sys,user,null);
+    txt=await h616ValidateKcdInText(txt);
+    out.value=txt;
+    wrap.classList.add('show');
+    st.textContent='✅ 의뢰서 초안 작성 완료 ('+(sel.def?sel.model.m:sel.model.name)+')';
+    wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(err){
+    st.classList.add('err');
+    st.textContent='❌ '+String(err&&err.message||H616_MSG.bad).replace(/^❌\s*/,'');
+  }finally{h616Busy=false;btn.disabled=false;}
+}
+
+// 새 환자 / 대화 지우기 시 의뢰서도 초기화
+try{const _cc=clearConvNow;clearConvNow=function(){h616Clear();return _cc.apply(this,arguments);};}catch(_){}
+try{const _np=newPatient;newPatient=function(){h616Clear();return _np.apply(this,arguments);};}catch(_){}
+
+h616Mount();
+window.__h616={generate:h616Generate,clear:h616Clear,pickSel:h616PickSel};
 })();
 
 init();
