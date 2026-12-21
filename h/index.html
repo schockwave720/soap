@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 · 원내용 v61.6 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 · 원내용 v61.7 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.6</small></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기 · 원내용</span> <small>v61.7</small></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -1046,8 +1046,8 @@ const PROVIDERS = {
     {id:'gem4a',name:'Gemini 4 Argon',m:'gemini-4-argon',tag:'',vis:true,p:[4,20]},
   ]},
   deepseek:{name:'💰 DeepSeek',color:'deepseek',apiType:'openai',baseUrl:'https://api.deepseek.com/v1',keyId:'deepseek',models:[
-    {id:'ds-flash',name:'V4.1 Flash (1017)',m:'deepseek-flash',tag:'best',vis:true,p:[0.15,0.6]},
-    {id:'ds-v4p',name:'V4 Pro (0813)',m:'deepseek-v4-pro',tag:'hot',p:[0.66,1.98]},
+    {id:'ds-chat',name:'DeepSeek Chat (V3) 💰',m:'deepseek-chat',tag:'fast',vis:false,p:[0.27,1.1]},
+    {id:'ds-reasoner',name:'DeepSeek Reasoner (R1)',m:'deepseek-reasoner',tag:'best',vis:false,re:true,p:[0.55,2.19]},
   ]},
   anthropic:{name:'🧠 Claude',color:'anthropic',apiType:'anthropic',baseUrl:'https://api.anthropic.com/v1',keyId:'anthropic',models:[
     {id:'ant-h55',name:'Haiku 5.5',m:'claude-haiku-5-5',tag:'fast',vis:true,p:[0.1,0.5]},
@@ -1094,6 +1094,7 @@ const API_KEYS_CONFIG = [
   {id:'meta',label:'🟦 Meta Muse (Ember·Spark, api.meta.ai) — 선택',placeholder:'meta_...'},
   {id:'gtrans',label:'🌐 Google 번역 (Cloud Translation API) — 외국인 통역 기본 엔진 · 비우면 Gemini 키로 시도',placeholder:'AIza...'},
   {id:'openrouter',label:'🌐 OpenRouter — 키 하나로 10종 + Qwen3-ASR 음성인식 (Claude·DeepSeek·Qwen 등)',placeholder:'sk-or-...'},
+  {id:'nari',label:'🌸 Nari TTS · STT (api.narilabs.com) — 선택 (본인 키, 브라우저에만 저장)',placeholder:'nari_...'},
 ];
 
 const apiKeys = {};
@@ -1626,8 +1627,11 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
     body.max_tokens=2000;
     // DeepSeek V4/V4.1: 기본이 thinking(high) → 2000토큰을 추론에 다 씀. SOAP은 non-thinking으로 충분·빠름·저렴
     if(provKey==='deepseek'){
-      body.thinking={type:'disabled'}; // 공식 스위치. reasoning_effort는 low/high/max만 받으므로 보내지 않음
-      body.max_tokens=6000;
+      if(/reasoner|r1/i.test(modelInfo.m)){
+        body.max_tokens=8000; // DeepSeek Reasoner(R1): reasoning_content는 무시하고 content만 파싱, 충분한 출력 한도
+      }else{
+        body.max_tokens=6000;
+      }
     }
     // xAI Grok 4.6/4.7: 추론 기본 high, 끌 수 없음 → low로 (SOAP엔 충분, 응답시간 수 배 단축)
     if(provKey==='xai'&&/grok-(4\.[5-9]|[5-9])/.test(modelInfo.m)){body.reasoning_effort='low';body.max_tokens=6000;}
@@ -4012,7 +4016,7 @@ function cvEmrBuild(j,L,T){ // 같은 규칙: 의사가 하지 않은 말에 근
   [[H.PMHx,j.pmh],[H.Meds,j.meds],[H.Allergy,j.allergy],[H.SHx||'S/Hx',j.shx],[H.FHx||'F/Hx',j.fhx],[H.ROS,j.ros]].forEach(([k,v])=>{const a=ls(v).map(x=>{try{return redact(x);}catch(_){return x;}});if(a.length)out.push(k+': '+a.join(', '));});
   // A: 의사가 말한 진단 먼저 (근거 인용 확인) → 그 아래 AI 제안 (확인 필요 표시 · 코드 지움) · P·O는 의사 말만
   const aDoc=qs(j.a),aDocN=new Set(aDoc.map(x=>cvKoNorm(x))),aAi=ls(j.a_ai).filter(x=>!aDocN.has(cvKoNorm(x))).slice(0,3).map(x=>/^#/.test(x)?x:'# '+x);
-  const aOut=aDoc.map(x=>'- '+x);aAi.forEach(x=>aOut.push('- '+x)); /* v61.6: 표시 문구 없음 */
+  const aOut=aDoc.map(x=>'- '+x);aAi.forEach(x=>aOut.push('- '+x)); /* v61.7: 표시 문구 없음 */
   out.push('',H.O,sec(qs(j.o)),'',H.A,aOut.length?aOut.join('\n'):M,'',H.P,sec(qs(j.p)));
   return {text:out.join('\n'),map,drop};}
 function cvEmrParseJson(txt){const m=String(txt||'').replace(/<think>[\s\S]*?<\/think>/g,'').match(/\{[\s\S]*\}/);if(!m)throw new Error('JSON 형식이 아닌 응답');try{return JSON.parse(m[0]);}catch(_){throw new Error('JSON 해석 실패');}}
@@ -4058,7 +4062,7 @@ async function cvEmr(){
       if(s.prov.apiType==='gemini')j=await cvEmrGem(s.model.m,sys,user,signal,!!s.def);
       else j=cvEmrParseJson(await callAPI(s.pid,s.model,'',null,null,signal,{sys:sys+CV_EMR_JSON,user}));
       if(run!==EMR_RUN)return; // 늦게 돌아온 이전 환자 응답은 버림
-      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.6: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
+      const r=cvEmrBuild(j,L,T);card._j612=j; /* v61.7: 코드 검증용 원본 JSON */ cvEmrCardDone(card,r.text,r.map,r.drop);ok++;
     }catch(err){if(run!==EMR_RUN||(signal&&signal.aborted))return;cvEmrCardErr(card,String(err&&err.message||err).slice(0,200));bad++;}
   }));
   if(run!==EMR_RUN)return;
@@ -4495,7 +4499,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.6 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.7 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -4532,7 +4536,7 @@ function h61SetupUi(){
   // 진료과 목록: 일반외과 · 내과 · 정형외과 · 기타 (+ 기존 신경외과가 저장돼 있으면 유지)
   const ds=document.getElementById('deptSelect');
   if(ds){const cur=h61Dept();const opts=[['일반외과','🔪 일반외과'],['내과','💊 내과'],['정형외과','🦴 정형외과'],['기타','🏷️ 기타']];
-    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.6: 신경외과 다시 선택 가능 */
+    opts.splice(3,0,['신경외과','🧠 신경외과']); /* v61.7: 신경외과 다시 선택 가능 */
     ds.replaceChildren(new Option('— 진료과 선택 —',''),...opts.map(([v,t])=>new Option(t,v)));ds.value=opts.some(o=>o[0]===cur)?cur:'';}
   // 처음 실행 기본 진료과를 신경외과로 두지 않음
   // 설정: 낡은 내장 키 안내 지우기
@@ -4542,7 +4546,7 @@ function h61SetupUi(){
     const wrap=document.getElementById('apiWrap');
     if(wrap&&!document.getElementById('h61ClearKeys')){const b=document.createElement('button');b.id='h61ClearKeys';b.className='btn-sm';b.type='button';b.textContent='🗑 키 지우기';b.style.cssText='margin-top:8px;border-color:#ef4444;color:#fca5a5';b.onclick=h61ClearKeys;wrap.parentElement.insertBefore(b,wrap.nextSibling);}
     // 키 칸: Gemini · Claude · Grok · OpenRouter 만
-    if(wrap){[...wrap.children].forEach(c=>{const inp=c.querySelector('input[id^="key_"],input[data-key],input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&!['gemini','openai','meta','xai','anthropic','openrouter'].includes(id))c.style.display='none';});}
+    if(wrap){[...wrap.children].forEach(c=>{const inp=c.querySelector('input[id^="key_"],input[data-key],input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&!['gemini','openai','meta','xai','anthropic','deepseek','openrouter','nari'].includes(id))c.style.display='none';});}
   }
   // 표시 이름 설정 + 사용량
   const set=document.getElementById('setCard');
@@ -4561,10 +4565,10 @@ function h61SetupUi(){
   // 2차 정밀 받아쓰기 체크 표시
   const ro=document.getElementById('cvmRefOn');if(ro)ro.checked=CVM.refOn===true;
   // SOAP AI 목록: Gemini · Claude · Grok · OpenRouter(Gemini/Claude/Grok 모델만)
-  try{['deepseek'].forEach(pid=>{delete PROVIDERS[pid];});
+  try{
     if(PROVIDERS.openrouter)PROVIDERS.openrouter.models=PROVIDERS.openrouter.models.filter(m=>/^(google|anthropic|x-ai)\//.test(m.m));
     document.querySelectorAll('#modelList .model-cb').forEach(l=>{const pid=l.dataset.pid;const prov=l.closest('.provider');
-      if(!['gemini','openai','meta','xai','anthropic','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
+      if(!['gemini','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
       if(pid==='openrouter'){const ok=PROVIDERS.openrouter.models.some(m=>m.id===l.dataset.mid);if(!ok){const cb=l.querySelector('input');if(cb)cb.checked=false;l.style.display='none';}}});
   }catch(_){}
   h61PaintUse();
@@ -4575,9 +4579,9 @@ window.addEventListener('load',()=>{setTimeout(()=>{try{h61SetupUi();}catch(e){c
 
 // ===== v61.1 원내용: 모델 직접 추가 · 의료 그림 만들기 · OpenAI 키 · OpenRouter 모델 고르기 · 모델 목록 자동 갱신(24시간) =====
 (function(){
-const H611_PROV=[['gemini','Gemini'],['openai','OpenAI (GPT)'],['meta','Meta Muse'],['xai','Grok'],['anthropic','Claude'],['openrouter','OpenRouter']];
-const H611_KEY={'gemini':'gemini','openai':'openai','meta':'meta','xai':'xai','anthropic':'anthropic','openrouter':'openrouter'};
-const H611_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai']; /* v61.6: 가성비 회사 추가 */
+const H611_PROV=[['gemini','Gemini'],['openai','OpenAI (GPT)'],['meta','Meta Muse'],['xai','Grok'],['anthropic','Claude'],['deepseek','DeepSeek'],['openrouter','OpenRouter']];
+const H611_KEY={'gemini':'gemini','openai':'openai','meta':'meta','xai':'xai','anthropic':'anthropic','deepseek':'deepseek','openrouter':'openrouter'};
+const H611_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai']; /* v61.7: 가성비 회사 추가 */
 function h611ls(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(_){return d;}}
 function h611set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
 function h611key(pid){try{return manualKey(H611_KEY[pid])||'';}catch(_){return '';}}
@@ -4618,7 +4622,7 @@ async function h611FetchProv(pid){
   if(pid==='openrouter'){
     const r=await fetch('https://openrouter.ai/api/v1/models');if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
     rows=(j.data||[]).filter(e=>H611_ORV.includes(String(e.id).split('/')[0])&&!/:batch$/.test(e.id)).map(e=>{const o=(e.architecture||{}).output_modalities||[];
-      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6],ctx:e.context_length||0,in:((e.architecture||{}).input_modalities)||[],out:o};}); /* v61.6 */
+      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6],ctx:e.context_length||0,in:((e.architecture||{}).input_modalities)||[],out:o};}); /* v61.7 */
     H611_ML._orImg=rows.filter(x=>x.img).map(x=>({id:x.id,created:x.created}));
     rows=rows.filter(x=>x.txt&&!x.img&&!H611_NOTCHAT.test(x.id));
   }else{
@@ -4641,7 +4645,7 @@ async function h611FetchProv(pid){
       if(pid==='meta')rows=rows.filter(e=>/^muse-/.test(e.id)&&!H611_NOTCHAT.test(e.id)&&!/contributor|wonder|image|voice|sam|glimmer/i.test(e.id));}
   }
   rows.sort((a,b)=>(b.created-a.created)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
-  return rows.slice(0,pid==='openrouter'?300:40) /* v61.6 */;
+  return rows.slice(0,pid==='openrouter'?300:40) /* v61.7 */;
 }
 async function h611Refresh(force){
   const now=Date.now(),jobs=[];
@@ -4718,9 +4722,9 @@ cvmOpts=function(k){let o=_cvmOpts611.apply(this,arguments);
 
 // ---- SOAP AI 목록: 허용 회사만 ----
 function h611SoapFilter(){
-  try{['deepseek'].forEach(pid=>{delete PROVIDERS[pid];});}catch(_){}
+  try{}catch(_){}
   document.querySelectorAll('#modelList .model-cb').forEach(l=>{const pid=l.dataset.pid;const prov=l.closest('.provider');
-    if(!['gemini','openai','meta','xai','anthropic','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
+    if(!['gemini','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
     if(prov)prov.style.display='';
     if(pid==='openrouter'){const mm=(PROVIDERS.openrouter.models.find(m=>m.id===l.dataset.mid)||{}).m||'';const ok=H611_ORV.includes(mm.split('/')[0]);if(!ok){const cb=l.querySelector('input');if(cb)cb.checked=false;l.style.display='none';}else l.style.display='';}});
 }
@@ -4836,15 +4840,19 @@ function h611SetupUi(){
     det.insertBefore(i,det.querySelector('#h61KeyO'));
     const im=document.createElement('input');im.id='h61KeyM';im.type='password';im.className='api-inp';im.placeholder='Meta Muse 키 (선택 · api.meta.ai)';im.autocomplete='off';im.style.cssText='width:100%;margin-bottom:6px';
     det.insertBefore(im,det.querySelector('#h61KeyO'));
-    const sm=det.querySelector('summary');if(sm)sm.textContent='선택: GPT · Meta Muse · Grok · Claude · OpenRouter 키 (SOAP 작성용)';
-    const ok=document.getElementById('h61GateOk');if(ok)ok.addEventListener('click',()=>{const v=(i.value||'').trim();if(v){try{localStorage.setItem('soap_key_openai',v);apiKeys.openai=v;}catch(_){}}const vm=(im.value||'').trim();if(vm){try{localStorage.setItem('soap_key_meta',vm);apiKeys.meta=vm;}catch(_){}}},true);}
+    const id2=document.createElement('input');id2.id='h61KeyD';id2.type='password';id2.className='api-inp';id2.placeholder='DeepSeek 키 (선택 · api.deepseek.com)';id2.autocomplete='off';id2.style.cssText='width:100%;margin-bottom:6px';
+    det.insertBefore(id2,det.querySelector('#h61KeyO'));
+    const in2=document.createElement('input');in2.id='h61KeyN';in2.type='password';in2.className='api-inp';in2.placeholder='Nari TTS/STT 키 (선택 · api.narilabs.com)';in2.autocomplete='off';in2.style.cssText='width:100%;margin-bottom:6px';
+    det.insertBefore(in2,det.querySelector('#h61KeyO'));
+    const sm=det.querySelector('summary');if(sm)sm.textContent='선택: GPT · Meta Muse · Grok · Claude · DeepSeek · OpenRouter · Nari 키';
+    const ok=document.getElementById('h61GateOk');if(ok)ok.addEventListener('click',()=>{const v=(i.value||'').trim();if(v){try{localStorage.setItem('soap_key_openai',v);apiKeys.openai=v;}catch(_){}}const vm=(im.value||'').trim();if(vm){try{localStorage.setItem('soap_key_meta',vm);apiKeys.meta=vm;}catch(_){}}const vd=(id2.value||'').trim();if(vd){try{localStorage.setItem('soap_key_deepseek',vd);apiKeys.deepseek=vd;}catch(_){}}const vn=(in2.value||'').trim();if(vn){try{localStorage.setItem('soap_key_nari',vn);apiKeys.nari=vn;}catch(_){}}},true);}
   // 설정 키 칸: OpenAI 보이기
   const wrap=document.getElementById('apiWrap');
-  if(wrap)[...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id==='openai'||id==='meta')c.style.display='';});
+  if(wrap)[...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(['openai','meta','deepseek','nari'].includes(id))c.style.display='';});
   const api=document.getElementById('apiCard');if(api){const ib=api.querySelector('.info-box');if(ib&&!/OpenAI/.test(ib.textContent))ib.innerHTML=ib.innerHTML.replace('Claude · Grok · OpenRouter','GPT · Meta Muse · Grok · Claude · OpenRouter');}
   // 키 지우기에 OpenAI 포함
   const cb=document.getElementById('h61ClearKeys');if(cb)cb.onclick=()=>{if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
-    ['gemini','anthropic','xai','openai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
+    ['gemini','anthropic','xai','openai','openrouter','gtrans','deepseek','meta','nari'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
   // 직접 추가 모델 칸 (기존 🔧 칸을 회사·용도별로)
   const cbox=document.getElementById('customBox');
   if(cbox&&!document.getElementById('h611CmUse')){
@@ -5005,16 +5013,16 @@ async function h612Render(card){
   box.innerHTML=html;card._h612txt=lines.length?('\n\n[상병코드 KCD-9 — 공식 표 대조]\n'+lines.join('\n')):'';
 }
 const _cvEmrCardDone612=cvEmrCardDone;
-/* v61.6: 별도 코드 칸 없음 */
+/* v61.7: 별도 코드 칸 없음 */
 // 차트 복사 때 검증된 코드 줄을 함께 복사
-/* v61.6: 코드는 A) 안에 있음 */
-/* v61.6: 복사 덧붙임 없음 */
+/* v61.7: 코드는 A) 안에 있음 */
+/* v61.7: 복사 덧붙임 없음 */
 // 스타일
 const st=document.createElement('style');st.textContent='.h612-codes{margin-top:6px;padding:6px 8px;border:1px solid var(--border,#334);border-radius:8px;font-size:12px;line-height:1.5}.h612-h{font-weight:700;margin-top:4px}.h612-h small{font-weight:400;color:var(--dim)}.h612-row.need{color:#fbbf24}.h612-nm{color:var(--dim)}.h612-mk{white-space:nowrap}';document.head.appendChild(st);
 window.__h612={load:h612Kcd,toks:s=>h612Toks(h612Expand(s)),kcd:h612Kcd,checkKcd:h612CheckKcd,search:(k,q,n)=>h612Search('kcd',q,n),render:h612Render,toks0:h612Toks,hit:h612Hit,names:h612Names,simK:h612SimK,get kcdT(){return H612.kcd;}};
 })();
 
-// ===== v61.6 원내용: 검증된 상병(공식 영문명 + KCD-9 코드)을 A) 안에 바로 표기 · AI 제안/확인 필요 문구·별도 코드 칸 제거 =====
+// ===== v61.7 원내용: 검증된 상병(공식 영문명 + KCD-9 코드)을 A) 안에 바로 표기 · AI 제안/확인 필요 문구·별도 코드 칸 제거 =====
 (function(){
 // 바닥글: AI 제안 문구 제거
 try{const f=document.getElementById('aiFoot');if(f)f.textContent=f.textContent.replace(/\s*·\s*진단은 AI 제안\(확인 필요\)/,'');}catch(_){}
@@ -5088,7 +5096,7 @@ cvEmrCardDone=function(card){const r=_cvEmrCardDone613.apply(this,arguments);try
 window.__h613={run:h613Run,lines:h613Lines};
 })();
 
-// ===== v61.6 원내용: OpenRouter ★ 추천 (가성비·최신) — 목록을 새로 받을 때마다 자동 계산 =====
+// ===== v61.7 원내용: OpenRouter ★ 추천 (가성비·최신) — 목록을 새로 받을 때마다 자동 계산 =====
 (function(){
 const H614_V=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai'];
 // 받아오기 실패 때 쓰는 내장 목록 (2026-12-15 공개 목록에서 확인한 ID · 가격은 그날 기준)
@@ -5187,7 +5195,7 @@ try{h614Arrange();if(typeof renderModels==='function')renderModels();}catch(e){c
 window.__h614={rec:h614Recommend,arrange:h614Arrange,score:h614Score,family:h614Family,fallback:H614_FALLBACK,rows:h614Rows};
 })();
 
-// ===== v61.6 원내용: SOAP 응답 JSON 읽기 고침 — 생각(thought) 부분 건너뛰기 · ```json 울타리 제거 · 첫 {…} 덩어리 · 끝 쉼표/둥근 따옴표 · 잘림(MAX_TOKENS) 자동 재시도 · "JSON만" 재시도 · 쉬운 오류 문구 =====
+// ===== v61.7 원내용: SOAP 응답 JSON 읽기 고침 — 생각(thought) 부분 건너뛰기 · ```json 울타리 제거 · 첫 {…} 덩어리 · 끝 쉼표/둥근 따옴표 · 잘림(MAX_TOKENS) 자동 재시도 · "JSON만" 재시도 · 쉬운 오류 문구 =====
 (function(){
 const H615_STRICT='\nIMPORTANT: Reply with ONLY one valid JSON object. Start with { and end with }. No markdown, no code fence, no explanation before or after.';
 const H615_MSG={
@@ -5259,7 +5267,7 @@ async function h615GemOnce(mdl,sys,user,signal,o){
   const c=d.candidates&&d.candidates[0];
   const txt=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('').trim();
   return {txt,fin:h615FinishOf(d)};}
-cvEmrGem=async function(mdl,sys,user,signal,fb){ // v61.6
+cvEmrGem=async function(mdl,sys,user,signal,fb){ // v61.7
   const ab=e=>signal&&signal.aborted;
   let res=null,err=null;
   try{res=await h615GemOnce(mdl,sys,user,signal);}catch(e){if(ab())throw e;
@@ -5350,7 +5358,7 @@ try{const box=document.getElementById('cvEmrCards');if(box)new MutationObserver(
 window.__h615={parse:h615Parse,block:h615Block,msg:H615_MSG,fin:H615_FIN};
 })();
 
-// ===== v61.6 원내용: Meta Muse 지원 + 화면 맨 아래 📄 진료의뢰서 작성 =====
+// ===== v61.7 원내용: Meta Muse 지원 + 화면 맨 아래 📄 진료의뢰서 작성 =====
 (function(){
 const H616_CSS=`
 #refCard616{margin:18px 0 8px;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
@@ -5485,6 +5493,7 @@ async function h616CallOnce(sel,sys,user,signal,big){
   else if(pid==='meta'){body.max_tokens=big?32000:8000;body.reasoning_effort='minimal';}
   else if(pid==='openrouter'){body.max_tokens=big?32000:16000;body.reasoning={effort:'low',exclude:true};}
   else if(pid==='xai'){body.max_tokens=big?16000:6000;if(/grok-(4\.[5-9]|[5-9])/.test(mdl))body.reasoning_effort='low';}
+  else if(pid==='deepseek'){body.max_tokens=big?32000:(/reasoner|r1/i.test(mdl)?8000:6000);}
   else{body.max_tokens=big?16000:4096;}
   const r=await fetchWithTimeout(prov.baseUrl+'/chat/completions',{method:'POST',headers:hdrs,body:JSON.stringify(body)},120000,signal,0);
   const d=await r.json().catch(()=>({}));
@@ -5581,6 +5590,397 @@ try{const _np=newPatient;newPatient=function(){h616Clear();return _np.apply(this
 
 h616Mount();
 window.__h616={generate:h616Generate,clear:h616Clear,pickSel:h616PickSel};
+})();
+
+// ===== v61.7 원내용: 🌸 Nari TTS/STT (BYO 키) · 🔄 7개 제공자 전체 모델 자동 최신화 · 💰 DeepSeek API =====
+(function(){
+const H617_CSS=`
+#nariCard617{margin:8px 0;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface2)}
+#nariCard617 .n617-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;font-size:12.5px;font-weight:700}
+#nariCard617 .n617-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:5px 0;font-size:11.5px}
+#nariCard617 select,#nariCard617 input[type=file]{font-size:11.5px}
+#nariStat617{font-size:11px;color:var(--dim);min-height:15px;margin-top:4px}
+#nariStat617.err{color:#fca5a5}
+#nariStat617.ok{color:var(--green)}
+#h617RefreshBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0;padding:7px 9px;border-radius:7px;background:var(--surface2);border:1px solid var(--border);font-size:11px}
+#h617RefreshStatus{color:var(--dim);line-height:1.45;flex:1;min-width:180px}
+.h617-new-badge{display:inline-block;padding:1px 6px;border-radius:999px;background:rgba(52,211,153,.18);color:#34d399;font-weight:700;font-size:10px;margin-left:4px}
+`;
+const st=document.createElement('style');st.textContent=H617_CSS;document.head.appendChild(st);
+
+// ---- 1. Nari TTS & STT 설정 (BYO 키: localStorage['soap_key_nari']만 사용, 기본값 비움) ----
+const H617_NARI_KEY='soap_nari_cfg_v617';
+const H617_NARI_VOICES_DEF=['Sohee','Serena','Vivian','Ryan','Aiden','Ono_Anna'];
+function h617NariCfg(){
+  try{return Object.assign({ttsModel:'qwen3-tts-fast',voice:'Sohee',sttModel:'qwen3-asr-fast',voices:H617_NARI_VOICES_DEF},JSON.parse(localStorage.getItem(H617_NARI_KEY)||'{}'));}
+  catch(_){return {ttsModel:'qwen3-tts-fast',voice:'Sohee',sttModel:'qwen3-asr-fast',voices:H617_NARI_VOICES_DEF};}
+}
+function h617SaveNariCfg(patch){
+  const c=Object.assign(h617NariCfg(),patch||{});
+  try{localStorage.setItem(H617_NARI_KEY,JSON.stringify(c));}catch(_){}
+  return c;
+}
+function h617NariKey(){try{return manualKey('nari')||'';}catch(_){return localStorage.getItem('soap_key_nari')||'';}}
+function h617NariStat(msg,cls){
+  const e=document.getElementById('nariStat617');if(!e)return;
+  e.textContent=msg||'';e.className=cls||'';
+}
+
+// Nari TTS 직접 호출 (BYO 키)
+async function h617NariTts(text){
+  const key=h617NariKey();
+  if(!key)throw new Error('NO_KEY');
+  const cfg=h617NariCfg();
+  const r=await fetchWithTimeout('https://api.narilabs.com/v1/audio/speech',{
+    method:'POST',
+    headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+    body:JSON.stringify({model:cfg.ttsModel||'qwen3-tts-fast',input:text,voice:cfg.voice||'Sohee',response_format:'wav',stream:false})
+  },60000,null,0);
+  if(!r.ok){
+    const d=await r.text().catch(()=>'');
+    throw new Error('HTTP '+r.status+(d?' '+d.slice(0,60):''));
+  }
+  return await r.blob();
+}
+
+// Nari 목소리 목록 갱신 (GET /v1/voices)
+async function h617FetchNariVoices(){
+  const key=h617NariKey();if(!key)return null;
+  const cfg=h617NariCfg();
+  const r=await fetch('https://api.narilabs.com/v1/voices?model='+encodeURIComponent(cfg.ttsModel||'qwen3-tts-fast'),{
+    headers:{'Authorization':'Bearer '+key}
+  });
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  const list=(Array.isArray(j)?j:(j.voices||j.data||[])).map(v=>typeof v==='string'?v:(v.id||v.voice_id||v.name||'')).filter(Boolean);
+  if(list.length){
+    h617SaveNariCfg({voices:[...new Set(list)]});
+    h617FillNariVoices();
+    return list.length;
+  }
+  return 0;
+}
+
+function h617FillNariVoices(){
+  const sel=document.getElementById('nariTtsVoice617');if(!sel)return;
+  const cfg=h617NariCfg();
+  const vs=(cfg.voices&&cfg.voices.length)?cfg.voices:H617_NARI_VOICES_DEF;
+  sel.replaceChildren(...vs.map(v=>new Option(v,v)));
+  if(vs.includes(cfg.voice))sel.value=cfg.voice;
+}
+
+// ttsSpeak 훅: CV.cfg.ttsEng === 'nari' 일 때 Nari TTS 사용, 키 없음/실패 시 브라우저 음성으로 자동 대체
+try{
+  const _ttsSpeak617=ttsSpeak;
+  ttsSpeak=async function(text,lang){
+    if(CV&&CV.cfg&&CV.cfg.ttsEng==='nari'){
+      const run=++TTSA.run,ep=PT.ep;
+      const key=h617NariKey();
+      if(!key){
+        showToast('🌸 Nari API 키가 없어 브라우저 음성으로 읽습니다');
+        h617NariStat('Nari API 키 없음 → 브라우저 음성 대체','err');
+        return ttsBrowser(text,lang,run);
+      }
+      try{
+        ttsStat('⏳ 🌸 Nari TTS 음성 생성 중…');
+        h617NariStat('🌸 Nari TTS 음성 생성 중…','');
+        const blob=await h617NariTts(text);
+        if(run!==TTSA.run||ep!==PT.ep)return false;
+        h617NariStat('✓ Nari TTS 재생 중 ('+h617NariCfg().voice+')','ok');
+        await ttsPlayBlob(blob,run);
+        return true;
+      }catch(err){
+        if(run!==TTSA.run||ep!==PT.ep)return false;
+        const msg=String(err&&err.message||err);
+        const corsHint=/Failed to fetch|NetworkError|TypeError/i.test(msg)?' (브라우저 CORS 차단 가능 — 로컬 중계 필요할 수 있음)':'';
+        showToast('🌸 Nari TTS 실패 → 브라우저 음성으로 읽습니다');
+        ttsStat('⚠️ Nari TTS 실패'+corsHint+' → 브라우저 음성으로 읽습니다','warn');
+        h617NariStat('Nari TTS 오류: '+msg.slice(0,60)+corsHint+' → 브라우저 음성 대체','err');
+        return ttsBrowser(text,lang,run);
+      }
+    }
+    return _ttsSpeak617.apply(this,arguments);
+  };
+}catch(e){console.warn('h617 tts hook',e);}
+
+// Nari STT (BYO 키): 오디오 Blob/파일을 전사해 현재 진료 대화 기록에 바로 추가
+async function h617NariSttBlob(blob,filename){
+  const key=h617NariKey();
+  if(!key){
+    const m='🌸 Nari API 키를 ⚙️ 설정에 먼저 입력하세요';
+    showToast(m);h617NariStat(m,'err');throw new Error(m);
+  }
+  const cfg=h617NariCfg();
+  h617NariStat('⏳ 🌸 Nari STT 음성인식 중…','');
+  const fd=new FormData();
+  fd.append('file',blob,filename||'audio.wav');
+  fd.append('model',cfg.sttModel||'qwen3-asr-fast');
+  fd.append('language','ko');
+  try{
+    const r=await fetchWithTimeout('https://api.narilabs.com/v1/audio/transcriptions',{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+key},
+      body:fd
+    },90000,null,0);
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(String((d.error&&d.error.message)||('HTTP '+r.status)));
+    const txt=String(d.text||d.transcript||'').trim();
+    if(!txt)throw new Error('인식된 음성이 없습니다');
+    h617AppendConv(txt);
+    h617NariStat('✅ Nari STT 전사 완료: '+txt.slice(0,40),'ok');
+    showToast('✅ 🌸 Nari STT 전사 완료');
+    return txt;
+  }catch(err){
+    const msg=String(err&&err.message||err);
+    const corsHint=/Failed to fetch|NetworkError|TypeError/i.test(msg)?' (브라우저 CORS 제한 가능 — Gemini STT 또는 로컬 중계 사용)':'';
+    h617NariStat('❌ Nari STT 실패: '+msg.slice(0,80)+corsHint,'err');
+    showToast('⚠️ Nari STT 실패'+corsHint);
+    throw err;
+  }
+}
+
+function h617AppendConv(text){
+  if(!text)return;
+  try{
+    if(typeof cvAdd==='function'){cvAdd('P',text);return;}
+  }catch(_){}
+  try{
+    if(typeof CV!=='undefined'&&Array.isArray(CV.log)){
+      CV.log.push({d:'P',t:text,ts:Date.now()});
+      if(typeof cvRender==='function')cvRender();
+      return;
+    }
+  }catch(_){}
+  const inp=document.getElementById('cvManual')||document.getElementById('inputTxt');
+  if(inp){inp.value=(inp.value?inp.value+'\n':'')+text;inp.dispatchEvent(new Event('input',{bubbles:true}));}
+}
+
+// ---- 2. 7개 제공자 전체 모델 자동 최신화 (12시간 캐시 + 키 저장 시 즉시 + 1클릭 버튼) ----
+const H617_PROVS=['gemini','openai','meta','xai','anthropic','deepseek','openrouter'];
+const H617_ML_KEY='soap_h611_models';
+const H617_STALE_MS=12*60*60*1000; // 12시간
+const H617_NOTCHAT=/(realtime|audio|tts|transcri|whisper|embed|rerank|moderation|image|imagen|veo|sora|video|search|codex|computer|robotic|guard|learnlm|gemma|live|native|batc|preview-tts|lyria|nano-banana|deep-research|ocr)/i;
+const H617_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai'];
+
+function h617ReadCache(){try{return JSON.parse(localStorage.getItem(H617_ML_KEY)||'{}')||{};}catch(_){return {};}}
+function h617WriteCache(obj){try{localStorage.setItem(H617_ML_KEY,JSON.stringify(obj));}catch(_){}}
+function h617KeyOf(pid){try{return manualKey(pid)||'';}catch(_){return localStorage.getItem('soap_key_'+pid)||'';}}
+function h617KstTime(ts){
+  if(!ts)return '미갱신';
+  try{return new Date(ts).toLocaleTimeString('ko-KR',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+  catch(_){return new Date(ts).toISOString().slice(11,19);}
+}
+
+async function h617FetchOne(pid){
+  const key=h617KeyOf(pid);
+  if(pid==='openrouter'){
+    const r=await fetch('https://openrouter.ai/api/v1/models');if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    let rows=(j.data||[]).filter(e=>H617_ORV.includes(String(e.id).split('/')[0])&&!/:batch$/.test(e.id)).map(e=>{
+      const o=(e.architecture||{}).output_modalities||[];
+      return {id:e.id,name:e.name||e.id,created:e.created||0,img:o.includes('image'),txt:o.includes('text'),
+        p:[+(e.pricing||{}).prompt*1e6,+(e.pricing||{}).completion*1e6],ctx:e.context_length||0,
+        in:(e.architecture||{}).input_modalities||['text'],out:o};
+    });
+    rows=rows.filter(x=>x.txt&&!x.img&&!H617_NOTCHAT.test(x.id));
+    rows.sort((a,b)=>(b.created-a.created)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
+    return rows.slice(0,300);
+  }
+  if(!key)return null;
+  let url='',hd={};
+  if(pid==='gemini'){url='https://generativelanguage.googleapis.com/v1beta/models?pageSize=200';hd={'x-goog-api-key':key};}
+  else if(pid==='openai'){url='https://api.openai.com/v1/models';hd={'Authorization':'Bearer '+key};}
+  else if(pid==='meta'){url='https://api.meta.ai/v1/models';hd={'Authorization':'Bearer '+key};}
+  else if(pid==='xai'){url='https://api.x.ai/v1/models';hd={'Authorization':'Bearer '+key};}
+  else if(pid==='anthropic'){url='https://api.anthropic.com/v1/models?limit=100';hd={'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};}
+  else if(pid==='deepseek'){url='https://api.deepseek.com/v1/models';hd={'Authorization':'Bearer '+key};}
+  const r=await fetch(url,{headers:hd});if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  let rows=[];
+  if(pid==='gemini'){
+    rows=(j.models||[]).map(e=>({id:String(e.name||'').replace(/^models\//,''),name:e.displayName||'',meth:e.supportedGenerationMethods||[]}))
+      .filter(e=>e.meth.includes('generateContent')&&/^gemini-\d/.test(e.id)&&!H617_NOTCHAT.test(e.id))
+      .map(e=>({id:e.id,name:e.name||e.id,created:0}));
+  }else if(pid==='anthropic'){
+    rows=(j.data||[]).map(e=>({id:e.id,name:e.display_name||e.id,created:Date.parse(e.created_at||0)/1000||0}));
+  }else{
+    rows=(j.data||[]).map(e=>({id:e.id,name:e.id,created:e.created||0}));
+    if(pid==='openai')rows=rows.filter(e=>/^(gpt-\d|o\d|chatgpt)/.test(e.id)&&!H617_NOTCHAT.test(e.id));
+    if(pid==='meta')rows=rows.filter(e=>/^muse-/.test(e.id)&&!H617_NOTCHAT.test(e.id)&&!/contributor|wonder|image|voice|sam|glimmer/i.test(e.id));
+    if(pid==='xai')rows=rows.filter(e=>/^grok-/.test(e.id)&&!H617_NOTCHAT.test(e.id)&&!/imagine/i.test(e.id));
+    if(pid==='deepseek')rows=rows.filter(e=>/^deepseek/i.test(e.id)&&!H617_NOTCHAT.test(e.id));
+  }
+  rows.sort((a,b)=>(b.created-a.created)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true}));
+  return rows.slice(0,40);
+}
+
+function h617ApplyCache(cache){
+  let totalAdded=0;
+  for(const pid of H617_PROVS){
+    const p=PROVIDERS[pid],c=cache[pid];
+    if(!p||!c||!c.ok||!Array.isArray(c.rows))continue;
+    if(pid==='openrouter'){
+      p.models=c.rows.map(x=>({id:'or611-'+x.id.replace(/[^a-z0-9]+/gi,'-'),m:x.id,name:(x.name||x.id).replace(/^[^:]*:\s*/,'')+(x.p&&x.p[1]>=0?' $'+x.p[0].toFixed(2)+'/'+x.p[1].toFixed(2):''),tag:/lite|mini|nano|luna|haiku|fast/i.test(x.id)?'fast':'',p:x.p,vis:false}));
+    }else{
+      const have=new Set(p.models.map(m=>m.m));
+      const added=[];
+      c.rows.forEach(x=>{
+        if(!have.has(x.id)){
+          added.push({id:'live617-'+x.id.replace(/[^a-z0-9]+/gi,'-'),m:x.id,name:(x.name&&x.name!==x.id?x.name:x.id)+(/lite|mini|nano|luna|haiku|fast|ember|chat/i.test(x.id)?' 💰':''),tag:/lite|mini|nano|luna|haiku|fast|ember|chat/i.test(x.id)?'fast':'',vis:false});
+          have.add(x.id);totalAdded++;
+        }
+      });
+      // 새로 발견된 최신 모델은 해당 제공자 앞쪽에 배치
+      if(added.length)p.models=added.concat(p.models);
+    }
+  }
+  if(typeof renderModels==='function')renderModels();
+  return totalAdded;
+}
+
+let h617Refreshing=false;
+async function h617RefreshAll(force,onlyPid){
+  if(h617Refreshing&&!onlyPid)return;
+  h617Refreshing=true;
+  const statusEl=document.getElementById('h617RefreshStatus');
+  if(statusEl)statusEl.textContent='🔄 모델 목록 최신화 중…';
+  const cache=h617ReadCache();
+  const now=Date.now();
+  const targets=onlyPid?[onlyPid]:H617_PROVS;
+  let newCount=0,okProvs=[];
+  await Promise.allSettled(targets.map(async pid=>{
+    const hasKey=pid==='openrouter'||!!h617KeyOf(pid);
+    if(!hasKey)return;
+    const prev=cache[pid];
+    if(!force&&prev&&prev.ok&&now-(prev.ts||0)<H617_STALE_MS){okProvs.push(pid+':'+prev.rows.length);return;}
+    try{
+      const rows=await h617FetchOne(pid);
+      if(rows&&rows.length){
+        const oldIds=new Set(((prev&&prev.rows)||[]).map(r=>r.id));
+        const builtinIds=new Set(((PROVIDERS[pid]&&PROVIDERS[pid].models)||[]).map(m=>m.m));
+        rows.forEach(r=>{if(!oldIds.has(r.id)&&!builtinIds.has(r.id))newCount++;});
+        cache[pid]={ts:now,rows,ok:true};
+        okProvs.push(pid+':'+rows.length);
+      }
+    }catch(_){
+      cache[pid]=Object.assign({},prev||{},{fail:now});
+    }
+  }));
+  // Nari 키가 있으면 목소리 목록도 함께 갱신
+  let nariCnt=null;
+  if(!onlyPid||onlyPid==='nari'){
+    if(h617NariKey()){try{nariCnt=await h617FetchNariVoices();}catch(_){}}
+  }
+  cache._h617ts=now;
+  h617WriteCache(cache);
+  const added=h617ApplyCache(cache);
+  const showNew=Math.max(newCount,added);
+  h617PaintRefreshStatus(cache,okProvs,showNew,nariCnt);
+  h617Refreshing=false;
+  return {okProvs,newCount:showNew,nariCnt,ts:now};
+}
+
+function h617PaintRefreshStatus(cache,okProvs,newCount,nariCnt){
+  const el=document.getElementById('h617RefreshStatus');if(!el)return;
+  const ts=(cache&&cache._h617ts)||Math.max(0,...H617_PROVS.map(p=>(cache[p]&&cache[p].ts)||0));
+  const summary=(okProvs&&okProvs.length)?okProvs.join(' · '):H617_PROVS.filter(p=>cache[p]&&cache[p].ok).map(p=>p+':'+cache[p].rows.length).join(' · ');
+  el.innerHTML='최근 갱신: <b>'+h617KstTime(ts)+'</b> (KST)'+
+    (summary?' · '+summary:' · 기본 내장 목록')+
+    (nariCnt?' · Nari 음성:'+nariCnt:'')+
+    (newCount>0?' <span class="h617-new-badge">+'+newCount+' 새 모델</span>':'');
+}
+
+// ---- 3. UI 마운트 (설정 내 Nari 패널 + 전체 모델 최신화 버튼 + 키 입력 즉시 갱신) ----
+function h617MountUi(){
+  // (a) 모델 선택 바로 위에 1클릭 전체 최신화 바
+  const ml=document.getElementById('modelList');
+  if(ml&&!document.getElementById('h617RefreshBar')){
+    const bar=document.createElement('div');
+    bar.id='h617RefreshBar';
+    bar.innerHTML=
+      '<button type="button" class="btn-sm" id="h617RefreshAllBtn">🔄 전체 모델 최신화</button>'+
+      '<button type="button" class="btn-sm" id="h617QuickRefreshBtn" title="지금 바로 모든 연결된 제공자의 최신 모델을 불러옵니다">⚡ 빠른 갱신</button>'+
+      '<span id="h617RefreshStatus"></span>';
+    ml.parentElement.insertBefore(bar,ml);
+    bar.querySelector('#h617RefreshAllBtn').onclick=()=>h617RefreshAll(true);
+    bar.querySelector('#h617QuickRefreshBtn').onclick=()=>h617RefreshAll(true);
+    h617PaintRefreshStatus(h617ReadCache(),null,0,null);
+  }
+
+  // (b) Nari TTS · STT (BYO 키) 설정 카드
+  const setInner=document.querySelector('#setCard .set-inner')||document.getElementById('setCard');
+  if(setInner&&!document.getElementById('nariCard617')){
+    const cfg=h617NariCfg();
+    const card=document.createElement('div');
+    card.id='nariCard617';
+    card.innerHTML=
+      '<div class="n617-hdr"><span>🌸 Nari TTS · STT (BYO 키)</span><span style="font-size:10.5px;color:var(--dim);font-weight:400">api.narilabs.com · 키는 브라우저에만 저장</span></div>'+
+      '<div class="n617-row"><label>🔊 읽기 음성 엔진</label>'+
+        '<select id="ttsEng617" class="api-inp" style="width:auto">'+
+          '<option value="ai">💎 Gemini AI 음성</option>'+
+          '<option value="nari">🌸 Nari TTS (BYO 키)</option>'+
+          '<option value="browser">🖥 브라우저 음성</option>'+
+        '</select>'+
+        '<label>모델</label><select id="nariTtsModel617" class="api-inp" style="width:auto"><option value="qwen3-tts-fast">qwen3-tts-fast</option><option value="qwen3-tts">qwen3-tts</option></select>'+
+        '<label>목소리</label><select id="nariTtsVoice617" class="api-inp" style="width:auto"></select>'+
+        '<button type="button" class="btn-sm" id="nariTtsTestBtn617">🔊 Nari 음성 테스트</button>'+
+      '</div>'+
+      '<div class="n617-row"><label>🎙 Nari STT (BYO 키)</label>'+
+        '<select id="nariSttModel617" class="api-inp" style="width:auto"><option value="qwen3-asr-fast">qwen3-asr-fast</option><option value="qwen3-asr">qwen3-asr</option></select>'+
+        '<label class="btn-sm" style="cursor:pointer">📁 오디오 파일 Nari STT 전사<input type="file" id="nariSttFile617" accept="audio/*" style="display:none"></label>'+
+      '</div>'+
+      '<div id="nariStat617"></div>';
+    setInner.appendChild(card);
+
+    const te=card.querySelector('#ttsEng617');
+    te.value=(CV&&CV.cfg&&CV.cfg.ttsEng)||'ai';
+    te.onchange=()=>{if(CV&&CV.cfg){CV.cfg.ttsEng=te.value;if(typeof cvSave==='function')cvSave();}h617NariStat('읽기 음성 엔진: '+te.options[te.selectedIndex].text,'ok');};
+
+    const tm=card.querySelector('#nariTtsModel617');
+    tm.value=cfg.ttsModel||'qwen3-tts-fast';
+    tm.onchange=()=>{h617SaveNariCfg({ttsModel:tm.value});};
+
+    h617FillNariVoices();
+    const tv=card.querySelector('#nariTtsVoice617');
+    tv.onchange=()=>{h617SaveNariCfg({voice:tv.value});};
+
+    const sm=card.querySelector('#nariSttModel617');
+    sm.value=cfg.sttModel||'qwen3-asr-fast';
+    sm.onchange=()=>{h617SaveNariCfg({sttModel:sm.value});};
+
+    card.querySelector('#nariTtsTestBtn617').onclick=()=>{
+      if(CV&&CV.cfg)CV.cfg.ttsEng='nari';
+      te.value='nari';
+      ttsSpeak('안녕하세요. Nari 음성 테스트입니다.','ko-KR');
+    };
+    card.querySelector('#nariSttFile617').onchange=async ev=>{
+      const f=ev.target.files&&ev.target.files[0];if(!f)return;
+      try{await h617NariSttBlob(f,f.name);}catch(_){}
+      ev.target.value='';
+    };
+  }
+
+  // (c) 설정에서 API 키를 입력/저장하면 해당 제공자 모델 목록을 즉시 자동 갱신
+  const wrap=document.getElementById('apiWrap');
+  if(wrap&&!wrap.dataset.h617wired){
+    wrap.dataset.h617wired='1';
+    wrap.addEventListener('change',ev=>{
+      const inp=ev.target;if(!inp||inp.tagName!=='INPUT')return;
+      const pid=String(inp.id||'').replace(/^key_/,'');
+      if((H617_PROVS.includes(pid)||pid==='nari')&&(inp.value||'').trim()){
+        setTimeout(()=>{h617RefreshAll(true,pid);},250);
+      }
+    });
+  }
+}
+
+h617MountUi();
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    try{h617MountUi();h617RefreshAll(false);}catch(e){console.warn(e);}
+  },900);
+});
+window.__h617={refreshAll:h617RefreshAll,nariTts:h617NariTts,nariStt:h617NariSttBlob,nariVoices:h617FetchNariVoices,provs:H617_PROVS};
 })();
 
 init();
