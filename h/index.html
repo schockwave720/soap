@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.9 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.10 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.9</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.10</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -2332,8 +2332,8 @@ async function runGeminiFlashStt(blob,filename,key){
   const dept=document.getElementById('pf-dept')?.value||'외래',voc=getSttVocab().join(', ');
   // v52 외국인 모드: "한국어로 받아 적으세요" 는 외국어를 버리거나 번역함(시험 RU/ZH 원문 보존 0%) → 원문 그대로(번역 금지)
   const prompt=isForeign()
-    ?dept+' 진료 녹음입니다. 의사는 한국어, 환자는 '+foreignLangName()+'로 말할 수 있습니다. 들리는 그대로 정확히 받아 적으세요. 한국어는 한국어로, 외국어는 번역하지 말고 그 언어 원문 그대로 적으세요. 요약·수정·화자표시 없이 전사문만 출력. 말이 없는 구간은 아무것도 쓰지 마세요. 의학용어·약 이름·숫자·영어 약어는 들린 그대로 정확히. 참고 용어(들릴 때만 사용): '+voc
-    :dept+' 진료 녹음입니다. 들리는 그대로 한국어로 정확히 받아 적으세요. 요약·수정·화자표시 없이 전사문만 출력. 말이 없는 구간은 아무것도 쓰지 마세요. '+
+    ?dept+' 진료 녹음입니다. 의사는 한국어, 환자는 '+foreignLangName()+'로 말할 수 있습니다. 들리는 그대로 정확히 받아 적으세요. 한국어는 한국어로, 외국어는 번역하지 말고 그 언어 원문 그대로 적으세요. 요약·수정·화자표시 없이 전사문만 출력. 말이 없는 구간은 아무것도 쓰지 마세요. 말이 아닌 소리(키보드 타이핑, 문 닫는 소리, 배경 잡음 등)는 [background noise], [typing], [키보드 소리], [문 닫는 소리] 같은 표시로 적지 말고 쓰지 마세요. 의학용어·약 이름·숫자·영어 약어는 들린 그대로 정확히. 참고 용어(들릴 때만 사용): '+voc
+    :dept+' 진료 녹음입니다. 들리는 그대로 한국어로 정확히 받아 적으세요. 요약·수정·화자표시 없이 전사문만 출력. 말이 없는 구간은 아무것도 쓰지 마세요. 말이 아닌 소리(키보드 타이핑, 문 닫는 소리, 배경 잡음 등)는 [background noise], [typing], [키보드 소리], [문 닫는 소리] 같은 표시로 적지 말고 쓰지 마세요. '+
     '의학용어·약 이름·영어 약어(MRI, X-ray 등)는 표준 표기로. 참고 용어(들릴 때만 사용): '+voc;
   // v52: 14MB 이하는 파일 업로드 없이 바로 보냄(업로드 경로에서 90초 시간 초과가 났음) · 제한 시간 180초
   let file=null,audioPart;
@@ -3281,7 +3281,7 @@ async function cvKoTurn0(seg,u){
     'lang: the language actually spoken in this segment (ko = Korean; ru, en, zh, vi, mn, uz, ja; other = any other language, then give lang_name in English). If lang is not ko: speaker is patient, src = verbatim in that language, text = src, and ko_full = a COMPLETE faithful natural Korean translation of everything said (no summary).'+' Numbers, time units and sides must be exact (day=일, week=주, month=달/개월, year=년; left/right) — never change them.'+CV_TAGS.replace('Write ko_full in KOREAN only','write it in KOREAN only')+' If lang is ko: ko_full = "". '+
     'speaker: "doctor" or "patient", decided from what is said and the earlier turns — the doctor greets first, asks about symptoms (…세요?, …나요?, …있으세요?), examines, explains, orders tests or drugs, gives instructions; the patient describes their OWN body and symptoms (아파요, 저려요, 먹었는데), answers the previous question, or asks about their own condition. A turn that answers a doctor question is the patient; a turn that asks a new symptom question is the doctor. If unsure, pick the role that best fits as a reply to the previous turn. '+(seg.ph==='plan'?'This segment is from the treatment-plan explanation: most turns are the doctor explaining the plan; the patient may ask short questions. ':'')+
     'src: exact VERBATIM Korean transcript, word for word as heard — never summarise, paraphrase, shorten, correct grammar, make it polite, or merge sentences. Keep numbers exactly as spoken: Korean number words stay as words (사백, 두 번, 일주일) and only spoken digits/units become digits; never convert or round. Keep negations (안, 못, 없어요, 아니요) and sides exactly. Keep medical words, drug names and English terms (MRI, NRS) as said. If a part is unintelligible write [불명확] — never guess. text: the same as src with ONLY pure hesitation sounds removed (어, 음, 으음, 아 when used as filler) — keep every other word, number, repetition and ending exactly; do not rephrase or add. '+CV_KTAGS+
-    ' summary: patient only — one short line of Korean medical terms of only what the patient said IN THIS SEGMENT (never repeat earlier turns, no diagnosis, no codes); doctor: "". The earlier turns are only for deciding the speaker — never copy them into src, text or summary. src must contain only sounds actually heard in THIS audio — never guess an answer from the earlier turns; if the audio is a single unclear word, write just that word in its own language. If there is no speech return speaker "none".'+cvVocHint()+(ctx?'\nEarlier turns (most recent last; "(확정)" = confirmed by the doctor):\n'+ctx:'');
+    ' summary: patient only — one short line of Korean medical terms of only what the patient said IN THIS SEGMENT (never repeat earlier turns, no diagnosis, no codes); doctor: "". The earlier turns are only for deciding the speaker — never copy them into src, text or summary. src must contain only sounds actually heard in THIS audio — never guess an answer from the earlier turns; if the audio is a single unclear word, write just that word in its own language. If there is no speech return speaker "none". Do NOT write non-speech sound tags such as [background noise], [typing], [keyboard typing], [키보드 소리], [타이핑], [문 닫는 소리], [door closing]; if the segment has only such sounds return speaker "none".'+cvVocHint()+(ctx?'\nEarlier turns (most recent last; "(확정)" = confirmed by the doctor):\n'+ctx:'');
   const S={type:'OBJECT',properties:{lang:{type:'STRING',enum:['ko','ru','en','zh','vi','mn','uz','ja','other']},lang_name:{type:'STRING'},speaker:{type:'STRING',enum:['doctor','patient','none']},src:{type:'STRING'},text:{type:'STRING'},ko_full:{type:'STRING'},summary:{type:'STRING'}},required:['lang','speaker','src','text'],propertyOrdering:['lang','lang_name','speaker','src','text','ko_full','summary']};
   try{let j;
     for(let tr=0;;tr++){ // C2: 실패하면 자동으로 두 번 더 시도 (소리는 메모리에 있음)
@@ -4518,7 +4518,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.9 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.10 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -6101,6 +6101,7 @@ async function h618Eleven(blob,filename){
   fd.append('model_id',localStorage.getItem('soap_el_stt_model')||'scribe_v2');
   if(!isForeign())fd.append('language_code','kor');
   fd.append('diarize','true');
+  fd.append('tag_audio_events','false'); // v61.10: [keyboard typing] · [background noise] 같은 소리 표시를 만들지 않음
   let r;try{r=await fetchWithTimeout('https://api.elevenlabs.io/v1/speech-to-text',{method:'POST',headers:{'xi-api-key':key},body:fd},Math.max(TIMEOUT.stt,180000),null,0);}
   catch(e){throw new Error(h618NetErr('🎙 ElevenLabs',e));}
   if(!r.ok){const m=await h618ErrMsg(r);const er=new Error('🎙 ElevenLabs: '+(r.status===401?'키가 올바르지 않아요':r.status===429?'사용 한도를 넘었어요':m));er.status=r.status;throw er;}
@@ -6108,7 +6109,10 @@ async function h618Eleven(blob,filename){
   if(Array.isArray(d.transcripts)&&d.transcripts.length)return d.transcripts.map(t=>h618ElFormat(t)).join('\n').trim();
   return h618ElFormat(d);
 }
-async function h618Transcribe(eng,blob,filename){
+async function h618Transcribe(eng,blob,filename){ // v61.10: 말소리 아닌 소리 표시 제거
+  const r=await h618Transcribe0(eng,blob,filename);return typeof r==='string'&&window.h6110CleanLines?window.h6110CleanLines(r):r;
+}
+async function h618Transcribe0(eng,blob,filename){
   if(eng==='groq-whisper')return h618Groq(blob,filename);
   if(eng==='openai-stt')return h618OpenAI(blob,filename);
   if(eng==='elevenlabs-stt')return h618Eleven(blob,filename);
@@ -6409,8 +6413,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.9';
-  if(!document.title.includes('v61.9'))document.title='비누제조기 v61.9 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.10';
+  if(!document.title.includes('v61.10'))document.title='비누제조기 v61.10 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -6697,6 +6701,16 @@ function h619Strip(t){return String(t||'').replace(H619_MARK,'$2').replace(/\[\[
 function h619IsDocLine(l){const t=l.replace(/^\s*[-•]\s*/,'').trim();return /^(의사|Dr\.?|Doctor|D)\s*[:：]/i.test(t)||/[?？]\s*$/.test(t)||/(세요|나요|까요|십니까|습니까)\s*[.!]?\s*$/.test(t);}
 function h619SRange(lines){let a=-1,b=lines.length;for(let i=0;i<lines.length;i++){if(a<0&&/^\s*S\)/.test(lines[i])){a=i;continue;}if(a>=0&&/^\s*[OAP]\)/.test(lines[i])){b=i;break;}}return [a,b];}
 const H619_ALL=H619_RED.map(x=>[x[0].trim(),x[1],'red']).concat(H619_SYM.map(x=>[x[0].trim(),x[1],'sym'])).sort((a,b)=>b[0].length-a[0].length);
+function h6110PairOk(line,en,i,end){ // v61.10
+  const tail=line.slice(end,end+14).replace(/^\s+/,'');
+  if(/^(없음|없다|없고|없이|없었|없어요|없습니다|호전|좋아졌|좋아짐|나아졌|감소|소실|사라졌|없어졌|아님|아니)/.test(tail))return false;
+  if(/(안|못)\s*$/.test(line.slice(Math.max(0,i-6),i)))return false;
+  const ens=(line.match(/[A-Za-z][A-Za-z\-\/ ]*/g)||[]).join(' ').toLowerCase();
+  const key=en.toLowerCase().split(/[\s\/]+/).filter(w=>w.length>2&&!['pain','the'].includes(w));
+  if(new RegExp('\\b'+en.toLowerCase().replace(/[.*+?^\${}()|[\]\\]/g,'\\$&')+'\\b').test(ens))return false;
+  if(key.length&&key.every(w=>new RegExp('\\b'+w.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&')+'\\b').test(ens)))return false;
+  return true;
+}
 function h619Pair(line){
   let out='',i=0;
   while(i<line.length){
@@ -6707,7 +6721,7 @@ function h619Pair(line){
     if(!noun){while(j<line.length&&/[가-힣]/.test(line[j]))j++;}
     out+=line.slice(i,noun?s0:j);
     let after=line.slice(noun?s0:j);
-    if(hit[1]&&!/^\s*\(/.test(after))out+='('+hit[1]+')';
+    if(hit[1]&&!/^\s*\(/.test(after)&&h6110PairOk(line,hit[1],i,noun?s0:j))out+='('+hit[1]+')';
     if(noun){out+=line.slice(s0,j);}
     i=j;
   }
@@ -6724,6 +6738,12 @@ function h619PairS(text){ // 복사용: S 구간 환자 줄에만 영어 병기
   const lines=h619Strip(text).split('\n');const [a,b]=h619SRange(lines);
   if(a>=0)for(let i=a+1;i<b;i++){if(!lines[i].trim()||h619IsDocLine(lines[i]))continue;lines[i]=h619Pair(lines[i]);}
   return lines.join('\n');}
+function h6110Neg(s,idx,end){ // v61.10: 바로 뒤에 없음/없다/호전/감소/소실 등이 오면 부정·호전
+  const tail=s.slice(end,end+14).replace(/^\s*(\([A-Za-z][A-Za-z \/\-]*\))?\s*/,'');
+  if(/^(없음|없다|없고|없이|없었습니다|없어요|없습니다|없었|호전|좋아졌|좋아짐|나아졌|감소|소실|사라졌|없어졌|아님|아니)/.test(tail))return true;
+  const head=s.slice(Math.max(0,idx-6),idx);
+  return /(안|못)\s*$/.test(head);
+}
 function h619Mark(line,marks){
   const spans=[];const tok=n=>'\u0001'+n+'\u0002';
   const paired=h619Pair(h619Strip(line));
@@ -6742,6 +6762,7 @@ function h619Mark(line,marks){
     while((idx=s.indexOf(t,idx))>=0){const pre=s.slice(0,idx);if(inside(pre)){idx+=t.length;continue;}
       let end=idx+t.length;while(end<s.length&&/[가-힣]/.test(s[end]))end++;
       const mm=s.slice(end).match(/^\([A-Za-z][A-Za-z \/\-]*\)/);if(mm)end+=mm[0].length;
+      if(h6110Neg(s,idx,end)){idx=end;continue;} // v61.10: 통증 없음·호전 같은 부정/호전은 증상으로 칠하지 않음
       const rep=tok(spans.length);spans.push('<span class="s619-'+k+'">'+s.slice(idx,end)+'</span>');s=s.slice(0,idx)+rep+s.slice(end);idx+=rep.length;}
   }
   return s.replace(/\u0001(\d+)\u0002/g,(mm,n)=>spans[+n]);
@@ -6770,7 +6791,7 @@ cvEmrCardDone=function(card,text,map,drop){
 };
 const _plain=cvEmrPlain;
 cvEmrPlain=function(x){const y=_plain(x);try{return /\n\s*O\)/.test(y)||/^S\)/.test(y.trim())?h619PairS(y):h619Strip(y);}catch(_){return h619Strip(y);}};
-const H619_PROMPT=' S section rules (v61.9): record EVERYTHING the patient said faithfully (do not drop minor remarks). Doctor questions stay plain. For clinically meaningful patient-reported symptoms, pain qualities, body sites and red-flag symptoms, add the concise English medical term in parentheses right after the Korean, e.g. 구토(vomiting), 쑤시는 통증(throbbing pain), 다리 방사통(radiating pain), 저림(paresthesia). Wrap red-flag/urgent symptoms in [[red:...]] (vomiting, fever, weakness, dyspnea, chest pain, syncope, bowel/bladder dysfunction) and other key symptoms/pain qualities/sites in [[sym:...]]. Mark only words the patient actually said; never mark doctor questions; never invent symptoms.';
+const H619_PROMPT=' S section rules (v61.9): record EVERYTHING the patient said faithfully (do not drop minor remarks). Doctor questions stay plain. For clinically meaningful patient-reported symptoms, pain qualities, body sites and red-flag symptoms, add the concise English medical term in parentheses right after the Korean, e.g. 구토(vomiting), 쑤시는 통증(throbbing pain), 다리 방사통(radiating pain), 저림(paresthesia). NEVER write the same meaning twice in Korean and English and NEVER append English translations of Korean phrases in parentheses (no \"(pain free while on medication)\", \"(improved vs. prior visit)\", \"(visit for medication refill)\", \"(rest 2 wk)\"); attach at most ONE short 1-2 word English medical term, only for a genuinely important symptom/sign, once per concept; do not add (pain) to 통증 없음 / 통증 호전. NEVER mix Chinese characters (e.g. 疼痛). If a section (O, A, P) or field has nothing to write, leave it completely blank — NEVER write (의사 입력), (직접 입력) or any placeholder. Wrap red-flag/urgent symptoms in [[red:...]] (vomiting, fever, weakness, dyspnea, chest pain, syncope, bowel/bladder dysfunction) and other key symptoms/pain qualities/sites in [[sym:...]]. Mark only words the patient actually said; never mark doctor questions; never invent symptoms.';
 try{const _sys=cvEmrSys;cvEmrSys=function(T){return _sys.apply(this,arguments)+H619_PROMPT;};}catch(_){}
 const h619Obs=new MutationObserver(()=>{document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>{if(c.querySelector('textarea.emr-ta')&&!c.querySelector('.h619-shl'))h619Card(c);});});
 
@@ -6784,6 +6805,158 @@ function h619Init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',h619Init);else h619Init();
 window.addEventListener('load',()=>{setTimeout(h619Init,400);setTimeout(h619Init,1600);setTimeout(h619Init,3000);});
 window.__h619={run:h619Run,chain:h619Chain,process:h619ProcessText,render:h619RenderS,strip:h619Strip,pair:h619Pair,foreign:h619ForeignTurn,badge:h619BadgeText,settings:h619Settings,state:H619};
+})();
+
+
+// ===== v61.10: 대화 녹음에 찍히던 말소리 아닌 소리 표시([background noise] · [키보드 소리] · [typing] · [문 닫는 소리] …) 자동 제거 =====
+(function(){
+'use strict';
+// 괄호/대괄호/별표/음표 안의 글자가 '소리 표시'일 때만 지움. 괄호 밖 말이나 의학 괄호(L4-5, vomiting, 좌측, 3일 전)는 절대 건드리지 않음.
+const KEEP=/불명확|안\s*들림|알아듣기\s*어려|inaudible\s*speech/i; // 앱이 쓰라고 한 '못 알아들은 말' 표시는 그대로 둠
+const KO_END=/(소리|소음|잡음|효과음|배경음)$/;
+const KO_LIST=/^(키보드|타이핑|타자|마우스|클릭|문|발소리|발자국|종이|부스럭|부스럭거림|딸깍|탁|쿵|찰칵|삐|삐빅|전화벨|벨소리|알람|배경음|잡음|소음|침묵|무음|정적|음악|노래|박수|웅성거림|웅성|수군거림|기침|웃음|한숨|한숨소리|재채기|코\s*푸는|전화기|휴대전화|휴대폰|초인종|바람|비|천둥|사이렌|띵동|딸깍거림|키보드음|타자음|숨소리|숨|기계음|전자음|알림음|알림|진동|의자|문소리)$/;
+const EN_WORD=new Set(('background ambient noise noises silence silent blank_audio blank audio no speech nospeech no audio static chatter keyboard typing type keystroke keystrokes keys mouse click clicks clicking door doors closing closes closed opening opens slam slams slamming knock knocking footsteps footstep paper papers rustle rustling rustles shuffling shuffle phone ringing ring rings beep beeps beeping buzz buzzing hum humming thud bang tap taps tapping scratch scratching music musical singing applause clapping bell alarm siren traffic wind rain cough coughing laugh laughs laughing laughter sigh sneezing sneeze breath breathing ding dong sound sounds effect effects indistinct distant loud soft muffled').split(' '));
+const EN_FILLER=new Set(['a','an','the','of','in','on','and','is','are','being','some','someone','something','people','person','background','sound','sounds','noise']);
+const EN_CORE=/\b(noise|silence|silent|blank|static|chatter|keyboard|typing|keystroke|mouse|click|door|closing|opening|slam|knock|footstep|paper|rustl|shuffl|phone|ringing|beep|buzz|hum|thud|bang|tap|scratch|music|singing|applause|clapping|bell|alarm|siren|traffic|wind|rain|cough|laugh|sigh|sneeze|inaudible|unintelligible|background|ambient)\b|blank_audio|no_speech|no speech|inaudible|unintelligible/;
+function norm(s){return String(s||'').replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim();}
+function isNoise(inner){
+  let s=String(inner||'').trim();
+  if(!s||s.length>60)return false;
+  if(KEEP.test(s))return false;
+  s=s.replace(/^[\s.。…,，!！?？~～]+|[\s.。…,，!！?？~～]+$/g,'').trim();
+  if(!s)return false;
+  const k=norm(s);
+  if(/[\uac00-\ud7a3]/.test(k)){
+    if(KO_END.test(k.replace(/\s+/g,''))||KO_END.test(k))return true;
+    const kk=k.replace(/\s*(소리|소음)$/,'').trim();
+    if(KO_LIST.test(k)||KO_LIST.test(kk)||KO_LIST.test(k.replace(/\s+/g,'')))return true;
+    const kw=k.split(/[\s,·\/]+/).filter(Boolean);return kw.length>1&&kw.every(w=>KO_LIST.test(w)||/^(소리|소음|잡음)$/.test(w));
+  }
+  const low=k.toLowerCase();
+  if(/^(inaudible|unintelligible|no speech|no audio|blank audio|blank_audio|silence|silent)$/.test(low))return true;
+  if(!EN_CORE.test(low))return false;
+  const words=low.split(/[\s\/,&]+/).filter(Boolean);
+  if(!words.length)return false;
+  return words.every(w=>EN_WORD.has(w)||EN_FILLER.has(w)||/^\W+$/.test(w));
+}
+const RE=/\[([^\[\]\n]{1,60})\]|【([^【】\n]{1,60})】|\(([^()\n]{1,60})\)|（([^（）\n]{1,60})）|\*([^*\n]{1,60})\*|♪([^♪\n]{1,60})♪|\[([^\[\]\n]{1,60})(?=\n|$)/g;
+function h6110StripNoiseTags(t){
+  let s=String(t==null?'':t);
+  if(!/[\[\]【】()（）*♪]/.test(s))return s;
+  let changed=false;
+  s=s.replace(RE,(m,a,b,c,d,e,f,g,off,all)=>{
+    const inner=[a,b,c,d,e,f,g].find(x=>x!==undefined);
+    const isParen=c!==undefined||d!==undefined;
+    if(isParen){ // 바로 앞 글자에 붙은 괄호 = 의학 병기/설명 괄호 (예: 기침(cough), 구토(vomiting)) → 그대로
+      const prev=off>0?all[off-1]:'';
+      if(prev&&/[0-9A-Za-z\uac00-\ud7a3\u3131-\u318e]/.test(prev))return m;
+    }
+    if(!isNoise(inner))return m;
+    changed=true;return ' ';
+  });
+  if(!changed)return String(t);
+  s=s.split('\n').map(l=>l.replace(/[ \t]{2,}/g,' ').replace(/\s+([.,?!。？！,])/g,'$1').trim()).join('\n');
+  s=s.replace(/\n{3,}/g,'\n\n').trim();
+  return s;
+}
+const SPK=/^\s*(?:화자\s*\d+|speaker\s*\d+|spk[_\s]*\d+|의사|환자|보호자)\s*[:：]\s*/i;
+function h6110Empty(t){ // 소리 표시를 지운 뒤 남은 게 없거나, 빈칸·문장부호·화자 표시만 남았으면 true
+  let s=h6110StripNoiseTags(t);
+  s=s.split('\n').map(l=>{let x=l;for(let i=0;i<3;i++)x=x.replace(SPK,'');return x;}).join('\n');
+  return !/[0-9A-Za-z\uac00-\ud7a3\u3131-\u318e\u0400-\u04ff\u4e00-\u9fff\u3040-\u30ff\u00c0-\u024f]/.test(s);
+}
+function h6110CleanLines(t){ // 여러 줄 받아쓰기: 소리만 있는 줄은 통째로 버림
+  const s=h6110StripNoiseTags(t);
+  return s.split('\n').filter(l=>!h6110Empty(l)).join('\n').trim();
+}
+window.h6110StripNoiseTags=h6110StripNoiseTags;window.h6110Empty=h6110Empty;window.h6110CleanLines=h6110CleanLines;window.h6110IsNoise=isNoise;
+
+// ---- 받아쓰기 엔진 결과 (Groq · OpenAI · ElevenLabs · OpenRouter · Nari) ----
+try{const _t=h618Transcribe;h618Transcribe=async function(){const r=await _t.apply(this,arguments);return typeof r==='string'?h6110CleanLines(r):r;};}catch(_){}
+try{const _n=runNariBridge;runNariBridge=async function(){const r=await _n.apply(this,arguments);return typeof r==='string'?h6110CleanLines(r):r;};}catch(_){}
+// ---- 🎙 병력 녹음 · ➕ 파일 첨부 · 녹음 멈추고 바로 SOAP · 🔁 재시도 ----
+try{const _c=collapseRepeats;collapseRepeats=function(t){const r=_c.apply(this,arguments);return typeof r==='string'?h6110CleanLines(r):r;};}catch(_){}
+try{const _m=medCorrect;medCorrect=async function(t){const r=await _m.apply(this,arguments);return typeof r==='string'?h6110CleanLines(r):r;};}catch(_){}
+try{const _h=histDone;histDone=function(text,autoSoap){return _h.call(this,typeof text==='string'?h6110CleanLines(text):text,autoSoap);};}catch(_){}
+try{const _i=cvImportHistory;cvImportHistory=async function(raw){return _i.call(this,typeof raw==='string'?h6110CleanLines(raw):raw);};}catch(_){}
+
+// ---- 📄 진료 기록 줄: 소리 표시만 있는 줄은 조용히 지움 (모든 대화 받아쓰기 경로 공통) ----
+function fields(e){return ['src','text','ko','full','lit','tr','part'].map(k=>e[k]).filter(x=>typeof x==='string'&&x.trim());}
+function h6110FixEntry(e){
+  if(!e||e.typed||e.pend||e.failed||e.editing)return false;
+  const done=e.final||(!e.live&&(e.src||e.text||e.ko||e.full));
+  if(!done)return false;
+  let hit=false;
+  ['src','text','ko','full','lit','tr','clin','part'].forEach(k=>{if(typeof e[k]==='string'&&e[k]){const v=h6110StripNoiseTags(e[k]);if(v!==e[k]){e[k]=v;hit=true;}}});
+  const main=e.km?[e.text,e.src]:(e.dir==='pat'?[e.src,e.full,e.lit]:[e.ko,e.src,e.tr]);
+  const vals=main.filter(x=>typeof x==='string'&&x.trim());
+  if(!vals.length){if(!hit)return false;}
+  else if(!vals.every(x=>h6110Empty(x)))return false;
+  if(true){try{cvDrop(e);}catch(_){}if(e.el)try{e.el.remove();}catch(_){}return true;}
+  return false;
+}
+try{const _p=cvPaint;cvPaint=function(e){
+  try{if(h6110FixEntry(e)){if(!window.__h6110quiet){try{cvStatus('🔇 말소리가 아닌 소리(타이핑·문·배경 소리)는 기록하지 않았습니다.');}catch(_){}}return;}}catch(_){}
+  return _p.apply(this,arguments);};}catch(_){}
+// 대화 한국어 받아쓰기(Gemini 경로) 결과가 소리 표시뿐이면 '말 없음'으로 처리
+window.__h6110={strip:h6110StripNoiseTags,empty:h6110Empty,clean:h6110CleanLines,isNoise:isNoise,fix:h6110FixEntry};
+})();
+
+
+// ===== v61.10 (추가): SOAP 빈 칸의 (의사 입력) 표시 없애기 · 같은 말 한국어+영어 두 번 적기 막기 =====
+(function(){
+'use strict';
+const PH_LINE=/^\s*[-•*]?\s*[(（]?\s*(의사\s*입력|직접\s*입력|내용\s*없음|기록\s*없음|미기술|MD to enter)\s*[)）]?\s*$/i;
+const PH_FIELD=/^(\s*(?:[-•*]\s*)?(?:C\/C|CC|Onset|P\/I|PI|P\/Hx|PMHx|Med|Meds|Allergy|S\/Hx|SHx|F\/Hx|FHx|ROS)\s*[:：])\s*[(（]?\s*(?:의사\s*입력|직접\s*입력|내용\s*없음|기록\s*없음|미기술|MD to enter)\s*[)）]?\s*$/i;
+function h6110StripPlaceholders(t){
+  const s=String(t==null?'':t);
+  if(!/의사\s*입력|직접\s*입력|내용\s*없음|기록\s*없음|미기술|MD to enter/i.test(s))return s;
+  return s.split('\n').map(l=>{if(PH_LINE.test(l))return '';const m=l.match(PH_FIELD);return m?m[1]:l;}).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+// 영어 괄호가 '문장 번역'인지 (짧은 의학용어 1~3단어는 남김)
+const PHRASE_STOP=/\b(while|vs|versus|for|with|without|during|after|before|since|on|at|in|of|to|from|the|a|an|and|or|is|was|were|be|been|by|as|than|when|if|due|no|not|free)\b/i;
+function isPhraseParen(inner){
+  const x=String(inner||'').trim();
+  if(!/[A-Za-z]/.test(x))return false;
+  if(/[\uac00-\ud7a3]/.test(x))return false; // 한국어가 섞인 괄호(의사 수정 메모 등)는 그대로
+  if(!/^[A-Za-z0-9\s.,'\/:;&+\-]+$/.test(x))return false;
+  if(/^[A-Za-z]?\d/.test(x)&&!/\s/.test(x))return false; // L4-5 등
+  const words=x.split(/\s+/).filter(Boolean);
+  if(words.length>=4)return true;
+  if(words.length>=2&&PHRASE_STOP.test(x))return true;
+  if(words.length>=2&&/\d/.test(x)&&/\b(wk|wks|week|weeks|mo|mos|month|months|d|day|days|yr|yrs)\b/i.test(x))return true;
+  return false;
+}
+function h6110DedupEn(t){
+  return String(t==null?'':t).split('\n').map(line=>{
+    let l=line.replace(/\s*[(（]([^()（）\n]{1,80})[)）]/g,(m,inner,off,all)=>{
+      const prev=off>0?all[off-1]:'';
+      if(!prev||!/[\uac00-\ud7a3A-Za-z0-9]/.test(prev))return m; // 앞에 붙은 말이 있을 때만
+      return isPhraseParen(inner)?'':m;
+    });
+    // 같은 영어 병기가 한 줄에 두 번 이상이면 첫 번째만
+    const seen=new Set();
+    l=l.replace(/([가-힣])\(([A-Za-z][A-Za-z \/\-]{1,40})\)/g,(m,k,en)=>{const key=en.toLowerCase().trim();if(seen.has(key))return k;seen.add(key);return m;});
+    // 한자(중국어) 섞임 제거
+    if(/[\u4e00-\u9fff]/.test(l))l=l.replace(/[\u4e00-\u9fff]+/g,'').replace(/[ \t]{2,}/g,' ').replace(/^\s*[-•]\s*$/,'');
+    return l.replace(/[ \t]+$/,'');
+  }).join('\n');
+}
+function h6110CleanSoap(t){return h6110DedupEn(h6110StripPlaceholders(t));}
+window.h6110StripPlaceholders=h6110StripPlaceholders;window.h6110DedupEn=h6110DedupEn;window.h6110CleanSoap=h6110CleanSoap;
+
+// 생성·업데이트된 SOAP 카드: 자리표시 줄 제거 + 문장 번역 괄호 제거
+try{const _d=cvEmrCardDone;cvEmrCardDone=function(card,text,map,drop){
+  try{if(typeof text==='string')text=h6110CleanSoap(text);}catch(_){}
+  const r=_d.call(this,card,text,map,drop);
+  try{const ta=card&&card.querySelector&&card.querySelector('textarea.emr-ta');if(ta){const v=h6110CleanSoap(ta.value);if(v!==ta.value){ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}));}}}catch(_){}
+  return r;};}catch(_){}
+try{const _b=cvEmrBuild;cvEmrBuild=function(j,L,T){const r=_b.apply(this,arguments);try{if(r&&typeof r.text==='string')r.text=h6110CleanSoap(r.text);}catch(_){}return r;};}catch(_){}
+try{const _m=emrMerge;emrMerge=function(){const r=_m.apply(this,arguments);try{if(r&&typeof r.text==='string')r.text=h6110CleanSoap(r.text);}catch(_){}return r;};}catch(_){}
+
+// 프롬프트
+const H6110_SOAP_RULES=' Output rules (v61.10): (1) NEVER write the same meaning twice in Korean and English, and NEVER append an English translation of a Korean phrase in parentheses (for example do NOT write "통증(pain) 없음(pain free while on medication)", "호전(improved vs. prior visit)", "(visit for medication refill)", "(rest 2 wk)"). At most, attach ONE short 1-2 word English medical term in parentheses, only for a genuinely important clinical symptom or sign (e.g. 구토(vomiting), 방사통(radiating pain), 저림(paresthesia)), and at most once per concept. Do not add (pain) to negated or improving statements such as 통증 없음 or 통증 호전. NEVER mix Chinese characters (e.g. 疼痛). (2) If there is nothing to write under O), A), P), C/C or any other section or field, leave it completely blank: write only the heading (e.g. "O)") followed by a blank line. NEVER write placeholder text such as (의사 입력), (의사입력), (직접 입력), (내용 없음), (MD to enter).';
+try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments).replace(/\(의사 입력\)|\(MD to enter\)/g,'')+H6110_SOAP_RULES;};}catch(_){}
 })();
 
 </script>
