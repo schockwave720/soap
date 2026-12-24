@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.11 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.12 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.11</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.12</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4518,7 +4518,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.11 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.12 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -6413,8 +6413,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.11';
-  if(!document.title.includes('v61.11'))document.title='비누제조기 v61.11 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.12';
+  if(!document.title.includes('v61.11'))document.title='비누제조기 v61.12 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -7049,6 +7049,179 @@ const H6111_SOAP_RULES=' Section language rules (v61.11) — these OVERRIDE any 
 try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments)+H6111_SOAP_RULES;};}catch(_){}
 window.__h6111={parts,join,ceText,layout,rules:H6111_SOAP_RULES};
 })();
+
+// ===== v61.12: S · O · A · P 를 띄어진 4칸으로 · 칸 안에 S) O) A) P) 제목 없음 · 복사하면 내용만 =====
+(function(){
+'use strict';
+const st=document.createElement('style');
+st.textContent=[
+'.emr-card textarea.emr-ta.h6112-hidden{display:none!important}',
+'.emr-card .h6111-oap.h6112-hidden{display:none!important}',
+'.h6112-wrap{display:flex;flex-direction:column;gap:16px;margin:6px 0 4px}',
+'.h6112-box{border:1px solid var(--border,#334);border-radius:10px;background:var(--surface2,rgba(255,255,255,.03));overflow:hidden}',
+'.h6112-s>.h619-shl{margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important}',
+'.h6112-hd{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--border,#334);background:rgba(148,163,184,.08);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}',
+'.h6112-hd *,.h619-shl>summary,.h619-shl>summary *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}',
+'.h619-shl>summary{padding:4px 8px;border-bottom:1px solid var(--border,#334);background:rgba(148,163,184,.08)}',
+'.h6112-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:999px;font-weight:800;font-size:12px;color:#fff}',
+'.h6112-pill.s{background:#2563eb}.h6112-pill.o{background:#0d9488}.h6112-pill.a{background:#d97706}.h6112-pill.p{background:#7c3aed}',
+'.h6112-cp{margin-left:auto;border:1px solid var(--border,#334);background:var(--surface,transparent);color:inherit;border-radius:6px;font-size:11px;padding:2px 9px;cursor:pointer;min-height:24px}',
+'.h6112-cp.done{background:#15803d;color:#fff}',
+'.h6112-body{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;min-height:2.2em;padding:7px 9px;outline:none;cursor:text;overflow:auto}',
+'.h6112-body:focus{box-shadow:0 0 0 2px rgba(56,189,248,.35) inset)',
+'.h6112-s .h619-shl-body{margin:0!important;padding:7px 9px;min-height:2.2em}'
+].join('\n');
+document.head.appendChild(st);
+
+const ceText=(window.__h6111&&window.__h6111.ceText)||function(el){return el.innerText;};
+const HD={
+ S:/^\s*(?:S\s*[\)\:\.]|(?:Subjective|주관적(?:\s*자료)?)\s*(?:[\)\:\.]|$))\s*(.*)$/i,
+ O:/^\s*(?:O\s*[\)\:\.]|(?:Objective|객관적(?:\s*자료)?)\s*(?:[\)\:\.]|$))\s*(.*)$/i,
+ A:/^\s*(?:A\s*[\)\:\.]|(?:Assessment|평가)\s*(?:[\)\:\.]|$))\s*(.*)$/i,
+ P:/^\s*(?:P\s*[\)\:\.]|(?:Plan|계획)\s*(?:[\)\:\.]|$))\s*(.*)$/i
+};
+const ORDER='SOAP';
+function headOf(l){for(const k of ORDER){const m=String(l).match(HD[k]);if(m)return {k,rest:m[1]};}return null;}
+function split(v){ // 기준 글을 제목 앞부분 + S/O/A/P 내용으로 나눔. S) 가 없으면 null
+  const lines=String(v==null?'':v).replace(/\r\n?/g,'\n').split('\n');
+  const pre=[];const sec={S:[],O:[],A:[],P:[]};const has={S:false,O:false,A:false,P:false};let cur=null;
+  for(const l of lines){const h=headOf(l);
+    if(h&&(!cur||ORDER.indexOf(h.k)>=ORDER.indexOf(cur))){cur=h.k;has[cur]=true;if(h.rest.trim())sec[cur].push(h.rest);continue;}
+    (cur?sec[cur]:pre).push(l);}
+  if(!has.S)return null;
+  const out={pre:pre.join('\n').replace(/\n+$/,''),has};
+  for(const k of ORDER)out[k]=sec[k].join('\n').replace(/^\n+/,'').replace(/\n+$/,'');
+  return out;
+}
+function build(s,over){
+  const g=k=>(over&&over[k]!=null?String(over[k]):s[k]).replace(/\r\n?/g,'\n').replace(/^\n+/,'').replace(/\n+$/,'');
+  const blocks=[];for(const k of ORDER){if(k!=='S'&&!s.has[k]&&!(over&&over[k]!=null&&String(over[k]).trim()))continue;const b=g(k);blocks.push(k+')'+(b?'\n'+b:''));}
+  return (s.pre?s.pre+'\n':'')+blocks.join('\n\n');
+}
+function setCanon(card,ta,v){
+  if(ta.value===v)return;
+  ta.value=v;card._h6112sync=1;card._h6111sync=1;
+  try{ta.dispatchEvent(new Event('input',{bubbles:true}));}catch(_){}
+  card._h6112sync=0;card._h6111sync=0;
+}
+function stripHeadLines(t){ // 칸 안에 실수로 들어간 제목 줄 제거
+  return String(t).split('\n').map(l=>{const h=headOf(l);return h&&!h.rest.trim()?'\u0000':(h?h.rest:l);}).filter(l=>l!=='\u0000').join('\n');
+}
+function sHtml(card,ta){
+  let h='';try{h=(window.__h619&&window.__h619.render)?window.__h619.render(ta.value,card._h619marks):'';}catch(_){}
+  if(!h){const s=split(ta.value);return null;}
+  const d=document.createElement('div');d.innerHTML=h;
+  // 첫 줄이 S) 제목이면 그 줄(과 뒤 줄바꿈) 제거
+  const first=d.firstChild;
+  if(first&&first.nodeType===1&&first.tagName==='B'&&headOf(first.textContent)){const nx=first.nextSibling;first.remove();if(nx&&nx.nodeType===3&&nx.nodeValue.startsWith('\n'))nx.nodeValue=nx.nodeValue.slice(1);}
+  else if(first&&first.nodeType===3){const hh=headOf(first.nodeValue.split('\n')[0]);if(hh){const i=first.nodeValue.indexOf('\n');first.nodeValue=hh.rest+(i>=0?first.nodeValue.slice(i+(hh.rest?0:1)):'');}}
+  return d.innerHTML.replace(/^\n/,'');
+}
+function pastePlain(ev){ev.preventDefault();const t=(ev.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t);}
+function onEdit(card,k,el){
+  const ta=card.querySelector('textarea.emr-ta');const s=split(ta.value);if(!s)return;
+  let t=ceText(el);if(k!=='S')t=t; 
+  t=stripHeadLines(t);
+  if(el!==document.activeElement&&!t.trim()&&el.childNodes.length){}
+  setCanon(card,ta,build(s,{[k]:t}));
+}
+function mkHd(k){
+  const hd=document.createElement('div');hd.className='h6112-hd';hd.setAttribute('aria-hidden','false');
+  hd.innerHTML='<span class="h6112-pill '+k.toLowerCase()+'">'+k+'</span><button type="button" class="h6112-cp" data-k="'+k+'" title="'+k+' 내용만 복사">복사</button>';
+  hd.querySelector('button').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();const btn=ev.currentTarget;const card=btn.closest('.emr-card');cvEmrCopySec(k,card.querySelector('.emr-cp[data-k="'+k+'"]')||btn);});
+  hd.addEventListener('mousedown',ev=>{if(ev.target===hd||ev.target.classList.contains('h6112-pill'))ev.preventDefault();});
+  return hd;
+}
+function setup(card){
+  const ta=card.querySelector('textarea.emr-ta');const shl=card.querySelector('.h619-shl');if(!ta||!shl)return null;
+  let wrap=card.querySelector('.h6112-wrap');
+  if(wrap)return wrap;
+  wrap=document.createElement('div');wrap.className='h6112-wrap';
+  const sbox=document.createElement('div');sbox.className='h6112-box h6112-s';sbox.dataset.k='S';
+  shl.parentElement.insertBefore(wrap,shl);
+  sbox.appendChild(mkHd('S'));sbox.appendChild(shl);wrap.appendChild(sbox);
+  const body=shl.querySelector('.h619-shl-body');
+  body._h6111=1; // v61.11 쪽 입력 처리 다시 붙지 않게
+  const nb=body.cloneNode(false);body.replaceWith(nb); // v61.11 입력 처리 떼기
+  nb.setAttribute('contenteditable','true');nb.spellcheck=false;nb.setAttribute('aria-label','S 내용 고치기');nb._h6111=1;
+  nb.addEventListener('focus',()=>{card._h6111focus=1;});
+  nb.addEventListener('input',()=>onEdit(card,'S',nb));
+  nb.addEventListener('blur',()=>{card._h6111focus=0;onEdit(card,'S',nb);layout(card,true);});
+  nb.addEventListener('paste',pastePlain);
+  for(const k of ['O','A','P']){
+    const box=document.createElement('div');box.className='h6112-box h6112-'+k.toLowerCase();box.dataset.k=k;
+    box.appendChild(mkHd(k));
+    const b=document.createElement('div');b.className='h6112-body';b.dataset.k=k;b.setAttribute('contenteditable','true');b.spellcheck=false;b.setAttribute('aria-label',k+' 내용 고치기');
+    b.addEventListener('input',()=>onEdit(card,k,b));
+    b.addEventListener('blur',()=>{onEdit(card,k,b);layout(card,true);});
+    b.addEventListener('paste',pastePlain);
+    box.appendChild(b);wrap.appendChild(box);
+  }
+  if(!ta._h6112){ta._h6112=1;ta.addEventListener('input',()=>{if(card._h6112sync)return;setTimeout(()=>layout(card,true),0);});}
+  return wrap;
+}
+function layout(card,force){
+  try{
+  const ta=card.querySelector('textarea.emr-ta');if(!ta)return;
+  const wrap=setup(card);if(!wrap)return;
+  const oap=card.querySelector('.h6111-oap');
+  const s=split(ta.value);
+  const body=wrap.querySelector('.h619-shl-body');
+  if(!s){ // S 칸을 못 찾으면 v61.11 방식 그대로
+    wrap.classList.remove('on');
+    ta.classList.remove('h6112-hidden');if(oap)oap.classList.remove('h6112-hidden');
+    wrap.querySelectorAll('.h6112-o,.h6112-a,.h6112-p,.h6112-hd').forEach(e=>e.style.display='none');
+    return;
+  }
+  wrap.querySelectorAll('.h6112-o,.h6112-a,.h6112-p,.h6112-hd').forEach(e=>e.style.display='');
+  ta.classList.add('h6112-hidden');if(oap)oap.classList.add('h6112-hidden');
+  const shl=wrap.querySelector('.h619-shl');if(shl&&shl.style.display==='none')shl.style.display='';
+  if(document.activeElement!==body&&!card._h6111focus){
+    const h=sHtml(card,ta);
+    if(h!=null){if(body.innerHTML!==h)body.innerHTML=h;}
+    else if(body.textContent!==s.S)body.textContent=s.S;
+  }
+  for(const k of ['O','A','P']){
+    const b=wrap.querySelector('.h6112-body[data-k="'+k+'"]');if(!b)continue;
+    if(!force&&document.activeElement===b)continue;
+    const want=s[k];
+    if(ceText(b).replace(/\n+$/,'')!==want||(!want&&b.childNodes.length)){b.textContent=want;}
+  }
+  }catch(e){console.warn('h6112',e);}
+}
+window.h6112Layout=layout;
+window.__h6112={split,build,layout,stripHeadLines,headOf};
+
+try{const _d=cvEmrCardDone;cvEmrCardDone=function(card){const r=_d.apply(this,arguments);try{if(card)layout(card,true);}catch(e){console.warn(e);}return r;};}catch(_){}
+try{const _a=h613Apply;h613Apply=function(card){const r=_a.apply(this,arguments);try{if(card)layout(card,true);}catch(_){}return r;};}catch(_){}
+const obs=new MutationObserver(()=>{document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>{if(c.querySelector('textarea.emr-ta')&&c.querySelector('.h619-shl')&&!c.querySelector('.h6112-wrap'))layout(c,true);});});
+function init(){try{const b=document.getElementById('cvEmrCards');if(b&&!b._h6112){b._h6112=1;obs.observe(b,{childList:true,subtree:true});}document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>layout(c,true));}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.addEventListener('load',()=>{setTimeout(init,700);setTimeout(init,1900);});
+
+// ---- 복사: 내용만 (S) O) A) P) · Subjective 등 제목 없이) ----
+function pureSec(v,k){const s=split(v);if(s)return cvEmrPlain(stripHeadLines(s[k]||''));
+  const x=cvEmrSec(v,k);const ls=String(x||'').split('\n');if(ls.length&&headOf(ls[0])&&headOf(ls[0]).k===k){ls[0]=headOf(ls[0]).rest;}return cvEmrPlain(stripHeadLines(ls.join('\n')));}
+function pureAll(v){const s=split(v);if(!s){return cvEmrPlain(String(v||'').split('\n').filter(l=>{const h=headOf(l);return !(h&&!h.rest.trim());}).map(l=>{const h=headOf(l);return h?h.rest:l;}).join('\n'));}
+  return cvEmrPlain(['S','O','A','P'].map(k=>stripHeadLines(s[k]||'').trim()).filter(Boolean).join('\n\n'));}
+window.h6112PureSec=pureSec;window.h6112PureAll=pureAll;
+cvEmrCopySec=function(k,btn){const card=cvEmrCardOf(btn),ta=card&&card.querySelector('textarea');
+  if(!ta||!String(ta.value||'').trim()){cvEmrCopied(card,null,k,false,'⚠️ 아직 결과가 없습니다');return Promise.resolve(false);}
+  const x=pureSec(ta.value,k);
+  if(!x){cvEmrCopied(card,null,k,false,'ℹ️ '+k+' 칸이 비어 있습니다 (복사할 내용 없음)');return Promise.resolve(false);}
+  if(cvEmrWarnGate(card,k,x))return Promise.resolve(false);
+  return cvCopyText(x).then(ok=>{cvEmrCopied(card,btn,k,ok);return ok;});};
+cvEmrCopy=function(btn){const card=cvEmrCardOf(btn),ta=card&&card.querySelector('textarea');const x=pureAll(ta&&ta.value);if(!x){showToast('⚠️ 아직 결과가 없습니다');return Promise.resolve(false);}
+  if(cvEmrWarnGate(card,'ALL',x))return Promise.resolve(false);
+  return cvCopyText(x).then(ok=>{cvEmrCopied(card,btn,'전체 (S·O·A·P 내용)',ok);return ok;});};
+try{actCopy=function(){const card=soapCard(),ta=$cv('cvEmr');const x=pureAll(ta&&ta.value);const m=$cv('actMsg');
+  if(!x){if(m){m.className='emrCopyMsg bad';m.textContent='⚠️ 아직 SOAP이 없습니다';}return Promise.resolve(false);}
+  const lab=emrLangLabel(emrLangOf(card));
+  return cvCopyText(x).then(ok=>{CV.emrCopied=CV.emrCopied||ok;
+    if(m){m.className='emrCopyMsg'+(ok?'':' bad');m.textContent=ok?'✓ '+lab+' 복사됨 — EMR 차트에 붙여넣기':'⚠️ 복사 실패 — SOAP 칸을 길게 눌러 직접 복사';}
+    showToast(ok?'✓ '+lab+' 복사됨':'⚠️ 복사 실패');return ok;});}}catch(_){}
+})();
+
 </script>
 </body>
 </html>
