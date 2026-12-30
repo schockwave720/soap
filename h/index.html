@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.14 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.15 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.14</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.15</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4016,19 +4016,21 @@ function cvEmrCardDone(card,text,map,drop){
   const ex=document.querySelector('#cvEmrCards textarea#cvEmr');if(!ex)cvEmrSetPrimary(card);}
 function cvEmrCardErr(card,msg){const body=card.querySelector('.emr-body');const e=document.createElement('div');e.className='err-box';e.textContent='❌ '+msg;body.replaceChildren(e);card.classList.add('bad');}
 function cvEmrBuild(j,L,T){ // 같은 규칙: 의사가 하지 않은 말에 근거 없는 O/A/P 는 버림 · ICD 코드 제거 · 없으면 (의사 입력)
-  const docT=cvKoNorm(L.filter(x=>x.d==='D').map(x=>x.t).join(' '));let drop=0;
-  // A2: 근거(인용)가 4글자 이상이고 의사 말에 실제로 있어야 하며, 줄의 숫자·좌우(·영문)가 인용에도 있어야 통과
-  const ok=q=>{const quote=String(q&&q.quote||''),qn=cvKoNorm(quote);let g=qn.length>=4&&docT.includes(qn);
-    if(g){const line=String(q.line||''),ln=cvNums(line),qnu=cvNums(quote);
-      if(ln.length&&!ln.some(x=>qnu.indexOf(x)>=0))g=false;
-      const ls=cvSideSet(line),qs=cvSideSet(quote);if(g&&ls.size&&[...ls].some(x=>!qs.has(x)))g=false;
-      const ll=cvLatin(line),ql=cvLatin(quote);if(g&&ql.length&&ll.length&&!ll.some(x=>ql.indexOf(x)>=0))g=false;}
-    if(!g)drop++;return g;};
+  const docT=cvKoNorm(L.filter(x=>x.d==='D').map(x=>x.t).join(' '));
+  const allT=cvKoNorm(L.map(x=>x.t).join(' '));
+  const refT=docT||allT;let drop=0;
   // A1: 병명 코드만 지움 — 점 찍힌 코드(M51.16)·괄호 안 비척추 코드. T12·L4-5·C5-6·B12 같은 척추 분절/검사 표기는 남김
   const code=t=>String(t||'').replace(/\b[A-TV-Z]\d{2}\.\d{1,4}[A-Z]?\b/g,'').replace(/\(\s*[AD-KM-RU-Z]\d{2}\s*\)/g,'').replace(/\bICD(?:-?10)?\s*[:：]?\s*/gi,'').replace(/\(\s*\)/g,'').replace(/\s+,/g,',').trim();
+  // A2 (v61.15): 근거(인용)가 4글자 이상이고 의사 말에 있어야 통과 · KCD 코드 숫자는 빼고 숫자 비교 · 영문 의학용어 치환(SLR↔Straight leg raise 등)은 막지 않음
+  const ok=q=>{const rawQ=String(q&&q.quote||'').replace(/^\s*(?:의사|환자|Doctor|Dr\.?|Patient)\s*[:：]\s*/i,'').replace(/^\s*\(치료 계획 설명\)\s*/,'').trim();
+    const qn=cvKoNorm(rawQ);let g=qn.length>=4&&refT.includes(qn);
+    if(g){const line=String((q&&(q.line||q.text))||''),ln=cvNums(code(line)),qnu=cvNums(rawQ);
+      if(ln.length&&!ln.some(x=>qnu.indexOf(x)>=0))g=false;
+      const ls=cvSideSet(line),qs=cvSideSet(rawQ);if(g&&ls.size&&[...ls].some(x=>!qs.has(x)))g=false;}
+    if(!g)drop++;return g;};
   const clean=t=>code(String(t||'').replace(/[*#`]/g,'').replace(/^\s*[-•]\s*/,'').trim());
   const map={};const arr=a=>Array.isArray(a)?a:[];
-  const ls=a=>arr(a).map(x=>typeof x==='string'?x:(x&&x.line)||'').map(clean).filter(Boolean),qs=a=>arr(a).filter(q=>q&&typeof q==='object'&&ok(q)).map(q=>{const l=clean(q.line);if(l)map[l]=String(q.quote||'').trim();return l;}).filter(Boolean);
+  const ls=a=>arr(a).map(x=>typeof x==='string'?x:(x&&(x.line||x.text))||'').map(clean).filter(Boolean),qs=a=>arr(a).filter(q=>q&&typeof q==='object'&&ok(q)).map(q=>{const l=clean(q.line||q.text);if(l)map[l]=String(q.quote||'').trim();return l;}).filter(Boolean);
   const H=T.h,M=T.missing,sec=a=>a.length?a.map(x=>'- '+x).join('\n'):M;
   const out=[H.S,H.CC+': '+(ls(j.cc).join(', ')||M)];{const on=ls(j.onset);if(on.length)out.push((H.Onset||'Onset')+': '+on.join(', '));}out.push(H.PI+':',sec(ls(j.pi)));
   // v60.7: 소소한 일상(직업·거주 지역·같이 사는 사람·흡연·음주·운동)은 S/Hx, 가족력은 F/Hx — 주민번호·전화번호는 한 번 더 가림
@@ -4518,7 +4520,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.14 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.15 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -5085,7 +5087,7 @@ function h613Apply(card,lines,expect){
   if(expect!=null&&ta.value!==expect)return false; // 의사가 고쳤으면 덮어쓰지 않음
   const s=h613Split(ta.value);if(!s)return false;
   const head=s.L[s.a].replace(/^\s*(A\)).*$/,'$1');
-  const body=lines.length?lines:(s.L.slice(s.a+1,s.p).filter(l=>l.trim()).length?s.L.slice(s.a+1,s.p):['(의사 입력)']);
+  const body=lines.length?lines:(s.L.slice(s.a+1,s.p).filter(l=>l.trim()).length?s.L.slice(s.a+1,s.p):[]);
   const nv=s.L.slice(0,s.a).concat([head],body,s.p<s.L.length?['']:[] ,s.L.slice(s.p)).join('\n');
   if(nv===ta.value)return true;
   ta.value=nv;try{ta.dispatchEvent(new Event('input',{bubbles:true}));}catch(_){}
@@ -5098,7 +5100,7 @@ async function h613Run(card){
   const info=h613DxList(card,s.L.slice(s.a+1,s.p));
   if(!info.dxs.length){ // 진단이 없어도 태그 줄은 지움
     const body=s.L.slice(s.a+1,s.p).filter(l=>!/AI\s*제안|확인 필요/.test(l));
-    if(body.length!==s.p-s.a-1){ta.value=s.L.slice(0,s.a+1).concat(body,s.L.slice(s.p)).join('\n');}
+    if(body.length!==s.p-s.a-1){ta.value=s.L.slice(0,s.a+1).concat(body,s.L.slice(s.p)).join('\n');try{ta.dispatchEvent(new Event('input',{bubbles:true}));}catch(_){}try{if(window.h6112Layout)window.h6112Layout(card,true);}catch(_){}}
     return;}
   // 표가 아직 없으면 코드 없이 이름만 먼저
   const H=window.__h612;const loaded=!!H.kcdT;
@@ -6413,8 +6415,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.14';
-  if(!document.title.includes('v61.14'))document.title='비누제조기 v61.14 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.15';
+  if(!document.title.includes('v61.15'))document.title='비누제조기 v61.15 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -6756,7 +6758,7 @@ function h619RenderS(text,marks){
   const lines=String(text||'').split('\n');const [a,b]=h619SRange(lines);if(a<0)return '';
   return lines.slice(a,b).map((l,idx)=>{if(idx===0)return '<b>'+h619Esc(l)+'</b>';if(h619IsDocLine(l))return '<span class="doc">'+h619Esc(h619Strip(l))+'</span>';return h619Mark(l,marks);}).join('\n');
 }
-function h619Paint(card){const ta=card.querySelector('textarea.emr-ta');const box=card.querySelector('.h619-shl');if(!ta||!box)return;if(card._h6111focus&&document.activeElement===box.querySelector('.h619-shl-body'))return; /* v61.11: S 고치는 중에는 다시 그리지 않음 */const h=h619RenderS(ta.value,card._h619marks);box.querySelector('.h619-shl-body').innerHTML=h;box.style.display=h?'':'none';}
+function h619Paint(card){const ta=card.querySelector('textarea.emr-ta');const box=card.querySelector('.h619-shl');if(!ta||!box)return;if(card.querySelector('.h6112-wrap')){if(!card._h6112sync&&window.h6112Layout)window.h6112Layout(card,true);return;}if(card._h6111focus&&document.activeElement===box.querySelector('.h619-shl-body'))return; /* v61.11: S 고치는 중에는 다시 그리지 않음 */const h=h619RenderS(ta.value,card._h619marks);box.querySelector('.h619-shl-body').innerHTML=h;box.style.display=h?'':'none';}
 function h619Card(card){
   const ta=card.querySelector('textarea.emr-ta');if(!ta)return;
   if(!card.querySelector('.h619-shl')){
@@ -6997,6 +6999,7 @@ function paintS(card,ta,body){
   else{const p=parts(ta.value);body.textContent=p?p.s:'';}
 }
 function layout(card,force){
+  if(card&&card.querySelector&&card.querySelector('.h6112-wrap')){if(!card._h6112sync&&window.h6112Layout)window.h6112Layout(card,!!force);return;}
   const ta=card.querySelector('textarea.emr-ta');if(!ta)return;
   const box=card.querySelector('.h619-shl');if(!box)return;
   const body=box.querySelector('.h619-shl-body');
@@ -7045,7 +7048,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',()=>{setTimeout(init,600);setTimeout(init,1800);});
 
 // 프롬프트
-const H6111_SOAP_RULES=' Section language rules (v61.11) — these OVERRIDE any earlier instruction that told you to add English terms in S: (S) Write S) in natural KOREAN when the conversation is in Korean. Do NOT append English translations or English medical terms in parentheses after Korean symptom words: never write 통증(pain), 구토(vomiting), 저림(paresthesia), 쑤시는 통증(throbbing pain), (pain free while on medication), (improved vs. prior visit) or similar. Keep only abbreviations, codes, drug names or English words that are normally used as-is or were actually spoken (e.g. MRI, NRS 7, HTN, L4-5, drug names). (O/A/P) Write O), A) and P) primarily in concise ENGLISH / standard medical terminology, in clinical EMR style. O): only physical-exam or objective findings the doctor actually stated or examined (e.g. BP 130/80, HR 72; SLR (+) Lt 40°; Lt L5 dermatome hypesthesia). A): official English diagnosis names with # or r/o and the official KCD-9 code when available (e.g. # Lumbar and other intervertebral disc disorders with radiculopathy (M51.1)). P): concise English plans, imaging, medications and follow-up the doctor actually planned (e.g. L-spine MRI; Pregabalin 75mg bid; Refill current meds x 2 mo; RTC 2 wk). Never invent findings, diagnoses or plans. If O), A) or P) has nothing to write, leave it completely blank (heading only). NEVER write placeholder text such as (의사 입력), (직접 입력) or (MD to enter). NEVER mix Chinese characters (e.g. 疼痛) and never write the same content twice.';
+const H6111_SOAP_RULES=' Section language rules (v61.11) — these OVERRIDE any earlier instruction that told you to add English terms in S: (S) Write S) in natural KOREAN when the conversation is in Korean. Do NOT append English translations or English medical terms in parentheses after Korean symptom words: never write 통증(pain), 구토(vomiting), 저림(paresthesia), 쑤시는 통증(throbbing pain), (pain free while on medication), (improved vs. prior visit) or similar. Keep only abbreviations, codes, drug names or English words that are normally used as-is or were actually spoken (e.g. MRI, NRS 7, HTN, L4-5, drug names). (O/A/P) Write O), A) and P) primarily in concise ENGLISH / standard medical terminology, in clinical EMR style. O): only physical-exam or objective findings the doctor actually stated or examined (e.g. BP 130/80, HR 72; SLR (+) Lt 40°; Lt L5 dermatome hypesthesia). A): official English diagnosis names with # or r/o and the official KCD-9 code when available (e.g. # Lumbar and other intervertebral disc disorders with radiculopathy (M51.1)). P): concise English plans, imaging, medications and follow-up the doctor actually planned (e.g. L-spine MRI; Pregabalin 75mg bid; Refill current meds x 2 mo; RTC 2 wk). Never invent findings, diagnoses or plans. If O), A) or P) has nothing to write, leave it completely blank (heading only). NEVER write placeholder text such as (의사 입력), (직접 입력) or (MD to enter). NEVER mix Chinese characters (e.g. 疼痛) and never write the same content twice. Plain text only — never wrap S), O), A), P) headings in markdown (** or ###). For every o, a and p item, copy quote verbatim from the doctor\'s spoken line (without adding a speaker prefix such as "의사:") so nothing is dropped; put candidate KCD-9 codes in the dx array so the app verifies and attaches them cleanly.';
 try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments)+H6111_SOAP_RULES;};}catch(_){}
 window.__h6111={parts,join,ceText,layout,rules:H6111_SOAP_RULES};
 })();
@@ -7075,13 +7078,37 @@ document.head.appendChild(st);
 
 const ceText=(window.__h6111&&window.__h6111.ceText)||function(el){return el.innerText;};
 const HD={
- S:/^\s*(?:S\s*[\)\:\.]|(?:Subjective|주관적(?:\s*자료)?)\s*(?:[\)\:\.]|$))\s*(.*)$/i,
- O:/^\s*(?:O\s*[\)\:\.]|(?:Objective|객관적(?:\s*자료)?)\s*(?:[\)\:\.]|$))\s*(.*)$/i,
- A:/^\s*(?:A\s*[\)\:\.]|(?:Assessment|평가)\s*(?:[\)\:\.]|$))\s*(.*)$/i,
- P:/^\s*(?:P\s*[\)\:\.]|(?:Plan|계획)\s*(?:[\)\:\.]|$))\s*(.*)$/i
+ S:/^(?:S\s*(?:[\)\:]|\.(?=\s|$)|-\s+)|(?:Subjective|주관적(?:\s*자료)?)\s*(?:[\)\:\.\-]|$))\s*(.*)$/i,
+ O:/^(?:O\s*(?:[\)\:]|\.(?=\s|$)|-\s+)|(?:Objective|객관적(?:\s*자료)?)\s*(?:[\)\:\.\-]|$))\s*(.*)$/i,
+ A:/^(?:A\s*(?:[\)\:]|\.(?=\s|$)|-\s+)|(?:Assessment|평가)\s*(?:[\)\:\.\-]|$))\s*(.*)$/i,
+ P:/^(?:P\s*(?:[\)\:]|\.(?=\s|$)|-\s+)|(?:Plan|계획)\s*(?:[\)\:\.\-]|$))\s*(.*)$/i
 };
+const HD_BARE=/^([SOAP])(?:\s*\((?:Subjective|Objective|Assessment|Plan|주관적(?:\s*자료)?|객관적(?:\s*자료)?|평가|계획)\))?\s*(?:[\)\:\.\-]\s*)?(.*)$/i;
+const HD_KO={'주':'S','객':'O','평':'A','계':'P'};
 const ORDER='SOAP';
-function headOf(l){for(const k of ORDER){const m=String(l).match(HD[k]);if(m)return {k,rest:m[1]};}return null;}
+function headOf(l){
+  let s=String(l==null?'':l).trim();
+  if(!s)return null;
+  let wrapped=false;
+  const mHash=s.match(/^#{1,6}\s+(.*)$/);if(mHash){s=mHash[1].trim();wrapped=true;}
+  const mNum=s.match(/^\d+\.\s+(.*)$/);if(mNum&&/^(?:\*{1,2}|_{1,2}|\[)?(?:[SOAP]\s*(?:[\)\:]|\.(?=\s|$))|Subjective|Objective|Assessment|Plan|주관적|객관적|평가|계획)/i.test(mNum[1])){s=mNum[1].trim();}
+  const mBr=s.match(/^\[([SOAP]|Subjective|Objective|Assessment|Plan|주관적(?:\s*자료)?|객관적(?:\s*자료)?|평가|계획)\]\s*(?:[\)\:\.\-]\s*)?(.*)$/i);
+  if(mBr){const c=mBr[1][0];return {k:HD_KO[c]||c.toUpperCase(),rest:mBr[2]||''};}
+  const mBold=s.match(/^(\*{1,2}|_{1,2})([^*_]+?)\1\s*(?:[:：\-]\s*)?(.*)$/);
+  if(mBold){
+    const inner=mBold[2].trim(),after=mBold[3]||'';
+    for(const k of ORDER){const m=inner.match(HD[k]);if(m)return {k,rest:[m[1],after].filter(Boolean).join(' ').trim()};}
+    const mb=inner.match(HD_BARE);
+    if(mb&&(!mb[2]||/^[\)\:\.\-]/.test(mb[2])))return {k:mb[1].toUpperCase(),rest:after.trim()};
+  }
+  s=s.replace(/^(?:\*{1,2}|_{1,2})\s*([SOAP]\s*[\)\:]|(?:Subjective|Objective|Assessment|Plan|주관적(?:\s*자료)?|객관적(?:\s*자료)?|평가|계획)\s*[\)\:]?)\s*(?:\*{1,2}|_{1,2})\s*/i,'$1 ');
+  for(const k of ORDER){const m=s.match(HD[k]);if(m)return {k,rest:m[1]};}
+  if(wrapped){
+    const mb=s.match(HD_BARE);
+    if(mb&&(!mb[2]||/^[\)\:\.\-]/.test(mb[2])))return {k:mb[1].toUpperCase(),rest:mb[2].replace(/^[\)\:\.\-]\s*/,'')};
+  }
+  return null;
+}
 function split(v){ // 기준 글을 제목 앞부분 + S/O/A/P 내용으로 나눔. S) 가 없으면 null
   const lines=String(v==null?'':v).replace(/\r\n?/g,'\n').split('\n');
   const pre=[];const sec={S:[],O:[],A:[],P:[]};const has={S:false,O:false,A:false,P:false};let cur=null;
@@ -7107,11 +7134,12 @@ function setCanon(card,ta,v){
 function stripHeadLines(t){ // 칸 안에 실수로 들어간 제목 줄 제거
   return String(t).split('\n').map(l=>{const h=headOf(l);return h&&!h.rest.trim()?'\u0000':(h?h.rest:l);}).filter(l=>l!=='\u0000').join('\n');
 }
-function sHtml(card,ta){
-  let h='';try{h=(window.__h619&&window.__h619.render)?window.__h619.render(ta.value,card._h619marks):'';}catch(_){}
-  if(!h){const s=split(ta.value);return null;}
+function sHtml(card,ta,s){
+  s=s||split(ta.value);if(!s)return null;
+  if(!s.S)return '';
+  let h='';try{h=(window.__h619&&window.__h619.render)?window.__h619.render('S)\n'+s.S,card._h619marks):'';}catch(_){}
+  if(!h)return null;
   const d=document.createElement('div');d.innerHTML=h;
-  // 첫 줄이 S) 제목이면 그 줄(과 뒤 줄바꿈) 제거
   const first=d.firstChild;
   if(first&&first.nodeType===1&&first.tagName==='B'&&headOf(first.textContent)){const nx=first.nextSibling;first.remove();if(nx&&nx.nodeType===3&&nx.nodeValue.startsWith('\n'))nx.nodeValue=nx.nodeValue.slice(1);}
   else if(first&&first.nodeType===3){const hh=headOf(first.nodeValue.split('\n')[0]);if(hh){const i=first.nodeValue.indexOf('\n');first.nodeValue=hh.rest+(i>=0?first.nodeValue.slice(i+(hh.rest?0:1)):'');}}
@@ -7157,7 +7185,22 @@ function setup(card){
     b.addEventListener('paste',pastePlain);
     box.appendChild(b);wrap.appendChild(box);
   }
-  if(!ta._h6112){ta._h6112=1;ta.addEventListener('input',()=>{if(card._h6112sync)return;setTimeout(()=>layout(card,true),0);});}
+  function hookTa(el){
+    if(!el||el._h6112)return;
+    el._h6112=1;
+    el.addEventListener('input',()=>{if(card._h6112sync)return;layout(card,true);});
+    try{
+      const desc=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
+      if(desc&&desc.get&&desc.set&&!el._h6112valHook){
+        el._h6112valHook=1;
+        Object.defineProperty(el,'value',{configurable:true,enumerable:true,
+          get(){return desc.get.call(this);},
+          set(v){const prev=desc.get.call(this);desc.set.call(this,v);
+            if(!card._h6112sync&&prev!==desc.get.call(this)){queueMicrotask(()=>{if(card.isConnected&&!card._h6112sync)layout(card,true);});}}});
+      }
+    }catch(_){}
+  }
+  hookTa(ta);card._h6112ta=ta;
   return wrap;
 }
 function layout(card,force){
@@ -7167,17 +7210,29 @@ function layout(card,force){
   const oap=card.querySelector('.h6111-oap');
   const s=split(ta.value);
   const body=wrap.querySelector('.h619-shl-body');
-  if(!s){ // S 칸을 못 찾으면 v61.11 방식 그대로
+  if(card._h6112ta!==ta&&!ta._h6112){
+    ta._h6112=1;ta.addEventListener('input',()=>{if(card._h6112sync)return;layout(card,true);});
+    try{const desc=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
+      if(desc&&desc.get&&desc.set&&!ta._h6112valHook){ta._h6112valHook=1;
+        Object.defineProperty(ta,'value',{configurable:true,enumerable:true,
+          get(){return desc.get.call(this);},
+          set(v){const prev=desc.get.call(this);desc.set.call(this,v);
+            if(!card._h6112sync&&prev!==desc.get.call(this)){queueMicrotask(()=>{if(card.isConnected&&!card._h6112sync)layout(card,true);});}}});}}catch(_){}
+    card._h6112ta=ta;
+  }
+  if(!s){ // S 칸을 못 찾으면 원래 글상자를 반드시 보이게 함 (h6111-hidden까지 해제)
     wrap.classList.remove('on');
-    ta.classList.remove('h6112-hidden');if(oap)oap.classList.remove('h6112-hidden');
+    ta.classList.remove('h6112-hidden','h6111-hidden');if(oap){oap.classList.remove('h6112-hidden');oap.style.display='none';}
     wrap.querySelectorAll('.h6112-o,.h6112-a,.h6112-p,.h6112-hd').forEach(e=>e.style.display='none');
+    const shl0=wrap.querySelector('.h619-shl');if(shl0)shl0.style.display='none';
     return;
   }
+  wrap.classList.add('on');
   wrap.querySelectorAll('.h6112-o,.h6112-a,.h6112-p,.h6112-hd').forEach(e=>e.style.display='');
   ta.classList.add('h6112-hidden');if(oap)oap.classList.add('h6112-hidden');
   const shl=wrap.querySelector('.h619-shl');if(shl&&shl.style.display==='none')shl.style.display='';
   if(document.activeElement!==body&&!card._h6111focus){
-    const h=sHtml(card,ta);
+    const h=sHtml(card,ta,s);
     if(h!=null){if(body.innerHTML!==h)body.innerHTML=h;}
     else if(body.textContent!==s.S)body.textContent=s.S;
   }
@@ -7194,7 +7249,7 @@ window.__h6112={split,build,layout,stripHeadLines,headOf};
 
 try{const _d=cvEmrCardDone;cvEmrCardDone=function(card){const r=_d.apply(this,arguments);try{if(card)layout(card,true);}catch(e){console.warn(e);}return r;};}catch(_){}
 try{const _a=h613Apply;h613Apply=function(card){const r=_a.apply(this,arguments);try{if(card)layout(card,true);}catch(_){}return r;};}catch(_){}
-const obs=new MutationObserver(()=>{document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>{if(c.querySelector('textarea.emr-ta')&&c.querySelector('.h619-shl')&&!c.querySelector('.h6112-wrap'))layout(c,true);});});
+const obs=new MutationObserver(()=>{document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>{const ta=c.querySelector('textarea.emr-ta');if(ta&&c.querySelector('.h619-shl')&&(!c.querySelector('.h6112-wrap')||c._h6112ta!==ta))layout(c,true);});});
 function init(){try{const b=document.getElementById('cvEmrCards');if(b&&!b._h6112){b._h6112=1;obs.observe(b,{childList:true,subtree:true});}document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>layout(c,true));}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{setTimeout(init,700);setTimeout(init,1900);});
@@ -7231,7 +7286,7 @@ const DEF_BASE='https://api.wavespeed.ai';
 const PATH='/api/v3/wavespeed-ai/qwen3-tts/text-to-speech';
 const VOICES=[['Vivian','Vivian (여성)'],['Serena','Serena (여성)'],['Ono_Anna','Ono_Anna (여성)'],['Sohee','Sohee (여성)'],['Uncle_Fu','Uncle_Fu (남성)'],['Dylan','Dylan (남성)'],['Eric','Eric (남성)'],['Ryan','Ryan (남성)'],['Aiden','Aiden (남성)']];
 const LANGMAP={ko:'Korean',en:'English',ja:'Japanese',zh:'Chinese',cmn:'Chinese',de:'German',it:'Italian',pt:'Portuguese',es:'Spanish',fr:'French',ru:'Russian'};
-const POLL_MS=900, MAX_WAIT=20000;
+const POLL_MS=900, MAX_WAIT=60000;
 const W={audio:null,urls:[],last:null};
 function ls(k){try{return localStorage.getItem(k)||'';}catch(_){return '';}}
 function lset(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch(_){}}
@@ -7416,8 +7471,8 @@ function css(){if($('h6113Css'))return;const st=document.createElement('style');
  '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
  '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
  document.head.appendChild(st);}
-function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.14')sm.textContent='v61.14';
-  if(!/v61\.14/.test(document.title))document.title='비누제조기 v61.14 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.15')sm.textContent='v61.15';
+  if(!/v61\.15/.test(document.title))document.title='비누제조기 v61.15 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
 function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
