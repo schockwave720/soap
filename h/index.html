@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.13 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.14 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.13</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.14</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4518,7 +4518,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.13 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.14 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -6413,8 +6413,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.13';
-  if(!document.title.includes('v61.13'))document.title='비누제조기 v61.13 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.14';
+  if(!document.title.includes('v61.14'))document.title='비누제조기 v61.14 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -7366,7 +7366,7 @@ try{
 try{const _stop=ttsStop;ttsStop=function(){const r=_stop.apply(this,arguments);try{wsStopAudio();}catch(_){}return r;};}catch(_){}
 try{const _cp=cvStopPlay;cvStopPlay=function(){const r=_cp.apply(this,arguments);try{wsStopAudio();}catch(_){}return r;};}catch(_){}
 
-// ---- 설정 화면 (🔊 통역 음성 읽어주기 접힌 칸 안) ----
+// ---- v61.14: 설정 화면 맨 위 (접힌 칸 밖) ----
 function paintKey(){
   const i=$('h6113WsKey'),s=$('h6113WsKeySt');if(!i||!s)return;
   const k=wsKey();s.textContent=k?'✓ 저장됨':'미입력';s.className='api-st '+(k?'ok':'no');
@@ -7376,16 +7376,20 @@ function addOpt(sel){if(!sel)return;if(![...sel.options].some(o=>o.value==='wave
 function syncSel(){addOpt($('cvTtsEng'));addOpt($('ttsEng617'));}
 function mount(){
   syncSel();
-  const fold=$('h618TtsCard');if(!fold||$('h6113Ws'))return;
+  const panel=document.querySelector('#setCard > .set-inner')||document.querySelector('#setCard .set-inner');
+  if(!panel)return;
+  const existing=$('h6113Ws');
+  if(existing){if(panel.firstElementChild!==existing)panel.insertBefore(existing,panel.firstElementChild);return;}
   const box=document.createElement('div');box.id='h6113Ws';
   box.innerHTML=
-   '<div class="h6113-h">🔊 WaveSpeed Qwen3 읽어주기 <small>본인 WaveSpeed 키 · 11개 언어 · 안 되면 다른 음성으로 자동 대체</small></div>'+
+   '<div class="h6113-h">🔊 WaveSpeed Qwen3 읽어주기 (신규)</div>'+
+   '<div class="h6113-sub">외국인 환자 통역할 때 의사 말을 11개 언어 자연스러운 목소리로 읽어줍니다 · 본인 WaveSpeed 키(브라우저에만 저장) · 안 되면 기존 음성으로 자동 대체</div>'+
    '<div class="h6113-row"><label for="h6113WsKey">WaveSpeed 키</label><input type="password" id="h6113WsKey" class="api-inp" placeholder="WaveSpeed API 키" autocomplete="off" spellcheck="false"><span id="h6113WsKeySt" class="api-st no">미입력</span></div>'+
    '<div class="h6113-row"><label for="h6113WsVoice">목소리</label><select id="h6113WsVoice" class="api-inp">'+VOICES.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')+'</select>'+
      '<label for="h6113WsStyle">말투 (선택)</label><input type="text" id="h6113WsStyle" class="api-inp" maxlength="200" placeholder="예: 천천히 친절하게"></div>'+
    '<div class="h6113-row"><button type="button" class="btn-sm" id="h6113WsUse">이 음성으로 읽기</button><button type="button" class="btn-sm" id="h6113WsTest">🔊 시험 듣기</button><span id="h6113WsStat"></span></div>'+
    '<details class="h6113-adv"><summary>연결 주소 (보통 그대로 두기) ▾</summary><div class="h6113-row"><input type="text" id="h6113WsBase" class="api-inp" placeholder="https://api.wavespeed.ai" autocomplete="off" spellcheck="false"><button type="button" class="btn-sm" id="h6113WsBaseReset">기본값</button></div></details>';
-  const nari=$('nariCard617');if(nari&&nari.parentElement===fold)nari.insertAdjacentElement('afterend',box);else fold.appendChild(box);
+  panel.insertBefore(box,panel.firstElementChild);
   const k=box.querySelector('#h6113WsKey');k.value=wsKey();
   const saveK=()=>{const v=(k.value||'').replace(/[\s\u200b\u200c\u200d\ufeff\u00a0]/g,'').trim();if(v.length>5){lset('soap_key_wavespeed',v);try{apiKeys.wavespeed=v;}catch(_){}}else{lset('soap_key_wavespeed','');try{delete apiKeys.wavespeed;}catch(_){}}paintKey();};
   k.addEventListener('input',saveK);k.addEventListener('change',saveK);
@@ -7402,8 +7406,9 @@ function mount(){
   paintKey();
 }
 function css(){if($('h6113Css'))return;const st=document.createElement('style');st.id='h6113Css';st.textContent=
- '#h6113Ws{margin-top:8px;border:1px solid var(--border,#334);border-radius:10px;padding:8px 10px}'+
- '#h6113Ws .h6113-h{font-size:12.5px;font-weight:700;margin-bottom:4px}#h6113Ws .h6113-h small{font-weight:400;font-size:10.5px;color:var(--dim);margin-left:4px}'+
+ '#h6113Ws{margin:0;border:1px solid var(--border,#334);border-left:4px solid #22c55e;border-radius:12px;padding:10px 12px;background:var(--surface2,rgba(255,255,255,.03));box-sizing:border-box;min-width:0}'+
+ '#h6113Ws .h6113-sub{font-size:12.5px;line-height:1.5;color:var(--text,#ddd);margin:2px 0 8px;word-break:keep-all;overflow-wrap:anywhere}'+
+ '#h6113Ws .h6113-h{font-size:14.5px;font-weight:700;margin-bottom:4px}#h6113Ws .h6113-h small{font-weight:400;font-size:10.5px;color:var(--dim);margin-left:4px}'+
  '#h6113Ws .h6113-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0;font-size:12px}'+
  '#h6113Ws .h6113-row label{color:var(--dim);white-space:nowrap}'+
  '#h6113Ws input.api-inp{flex:1 1 160px;min-width:120px;max-width:320px}'+
@@ -7411,8 +7416,8 @@ function css(){if($('h6113Css'))return;const st=document.createElement('style');
  '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
  '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
  document.head.appendChild(st);}
-function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.13')sm.textContent='v61.13';
-  if(!/v61\.13/.test(document.title))document.title='비누제조기 v61.13 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.14')sm.textContent='v61.14';
+  if(!/v61\.14/.test(document.title))document.title='비누제조기 v61.14 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
 function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
