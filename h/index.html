@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.12 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.13 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.12</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.13</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4518,9 +4518,9 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.12 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.13 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
-  ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
+  ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
 function h61Gate(show){let g=document.getElementById('h61Gate');
   if(!show){if(g)g.remove();return;}
@@ -4871,7 +4871,7 @@ function h611SetupUi(){
   const api=document.getElementById('apiCard');if(api){const ib=api.querySelector('.info-box');if(ib&&!/OpenAI/.test(ib.textContent))ib.innerHTML=ib.innerHTML.replace('Claude · Grok · OpenRouter','GPT · Meta Muse · Grok · Claude · OpenRouter');}
   // 키 지우기에 OpenAI 포함
   const cb=document.getElementById('h61ClearKeys');if(cb)cb.onclick=()=>{if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
-    ['gemini','anthropic','xai','openai','openrouter','gtrans','deepseek','meta','nari','groq','el'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
+    ['gemini','anthropic','xai','openai','openrouter','gtrans','deepseek','meta','nari','groq','el','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
   // 직접 추가 모델 칸 (기존 🔧 칸을 회사·용도별로)
   const cbox=document.getElementById('customBox');
   if(cbox&&!document.getElementById('h611CmUse')){
@@ -6413,8 +6413,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.12';
-  if(!document.title.includes('v61.11'))document.title='비누제조기 v61.12 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.13';
+  if(!document.title.includes('v61.13'))document.title='비누제조기 v61.13 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -7220,6 +7220,203 @@ try{actCopy=function(){const card=soapCard(),ta=$cv('cvEmr');const x=pureAll(ta&
   return cvCopyText(x).then(ok=>{CV.emrCopied=CV.emrCopied||ok;
     if(m){m.className='emrCopyMsg'+(ok?'':' bad');m.textContent=ok?'✓ '+lab+' 복사됨 — EMR 차트에 붙여넣기':'⚠️ 복사 실패 — SOAP 칸을 길게 눌러 직접 복사';}
     showToast(ok?'✓ '+lab+' 복사됨':'⚠️ 복사 실패');return ok;});}}catch(_){}
+})();
+
+
+// ===== v61.13: 🔊 WaveSpeed Qwen3 읽어주기 (본인 WaveSpeed 키 · 브라우저에만 저장 · 실패하면 기존 음성으로 자동 대체) =====
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const DEF_BASE='https://api.wavespeed.ai';
+const PATH='/api/v3/wavespeed-ai/qwen3-tts/text-to-speech';
+const VOICES=[['Vivian','Vivian (여성)'],['Serena','Serena (여성)'],['Ono_Anna','Ono_Anna (여성)'],['Sohee','Sohee (여성)'],['Uncle_Fu','Uncle_Fu (남성)'],['Dylan','Dylan (남성)'],['Eric','Eric (남성)'],['Ryan','Ryan (남성)'],['Aiden','Aiden (남성)']];
+const LANGMAP={ko:'Korean',en:'English',ja:'Japanese',zh:'Chinese',cmn:'Chinese',de:'German',it:'Italian',pt:'Portuguese',es:'Spanish',fr:'French',ru:'Russian'};
+const POLL_MS=900, MAX_WAIT=20000;
+const W={audio:null,urls:[],last:null};
+function ls(k){try{return localStorage.getItem(k)||'';}catch(_){return '';}}
+function lset(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch(_){}}
+function wsKey(){return ls('soap_key_wavespeed').replace(/[\s\u200b\u200c\u200d\ufeff\u00a0]/g,'').trim();}
+function wsVoice(){const v=ls('soap_h6113_ws_voice');return VOICES.some(x=>x[0]===v)?v:'Vivian';}
+function wsStyle(){return ls('soap_h6113_ws_style').trim();}
+function wsBase(){let b=ls('soap_h6113_ws_base').trim().replace(/\/+$/,'');if(!/^https?:\/\//i.test(b))b=DEF_BASE;return b;}
+function wsLang(lang){const p=String(lang||'').toLowerCase().replace('_','-').split('-')[0];return LANGMAP[p]||'auto';}
+function fixUrl(u){ // 결과 주소가 WaveSpeed 기본 주소면, 사용자가 넣은 중계 주소로 바꿔서 물어봄
+  u=String(u||'');const b=wsBase();
+  if(!u)return '';
+  if(u.startsWith('/'))return b+u;
+  if(b!==DEF_BASE&&u.startsWith(DEF_BASE))return b+u.slice(DEF_BASE.length);
+  return u;
+}
+function cancelled(run,ep){try{return run!==TTSA.run||(typeof PT!=='undefined'&&ep!==PT.ep);}catch(_){return run!==TTSA.run;}}
+function mkErr(kind,status,msg){const e=new Error(msg||kind);e.kind=kind;e.status=status||0;return e;}
+function koReason(e){
+  const k=e&&e.kind,s=e&&e.status;
+  if(k==='nokey')return 'WaveSpeed 키가 없어요';
+  if(s===401||s===403)return 'WaveSpeed 키가 올바르지 않아요';
+  if(s===402)return 'WaveSpeed 잔액(크레딧)이 부족해요';
+  if(s===429)return 'WaveSpeed 사용 한도를 넘었어요';
+  if(k==='timeout')return 'WaveSpeed 응답이 너무 늦어요';
+  if(k==='net')return 'WaveSpeed에 연결하지 못했어요 (인터넷 또는 접속 차단)';
+  if(k==='failed')return 'WaveSpeed 음성 만들기가 실패했어요';
+  if(k==='noaudio')return 'WaveSpeed가 소리 파일을 주지 않았어요';
+  if(k==='play')return 'WaveSpeed 소리를 재생하지 못했어요';
+  return 'WaveSpeed 오류'+(s?' ('+s+')':'');
+}
+async function jfetch(url,opt,ms,sig){
+  const ctrl=new AbortController();let timed=false;
+  const t=setTimeout(()=>{timed=true;try{ctrl.abort();}catch(_){}},ms);
+  const onSig=()=>{try{ctrl.abort();}catch(_){}};
+  if(sig){if(sig.aborted)onSig();else sig.addEventListener('abort',onSig,{once:true});}
+  let r;
+  try{r=await fetch(url,Object.assign({},opt,{signal:ctrl.signal}));}
+  catch(e){clearTimeout(t);if(sig&&sig.aborted)throw mkErr('cancel');if(timed)throw mkErr('timeout');throw mkErr('net',0,String(e&&e.message||e));}
+  clearTimeout(t);
+  let d=null;try{d=await r.json();}catch(_){d=null;}
+  if(!r.ok)throw mkErr('http',r.status,(d&&(d.message||d.error))||('HTTP '+r.status));
+  return d||{};
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function unwrap(d){return (d&&typeof d==='object'&&d.data&&typeof d.data==='object')?d.data:d;}
+function outUrl(t){const o=t&&t.outputs;if(!Array.isArray(o)||!o.length)return '';const x=o[0];if(typeof x==='string')return x;if(x&&typeof x==='object')return x.url||x.audio_url||x.output||'';return '';}
+const BAD=['failed','cancelled','timeout','deleted'];
+// 음성 만들기: POST → (바로 결과가 오면 사용) → 아니면 결과 주소에 약 0.9초마다 물어봄 (최대 약 20초)
+async function h6113WsSynth(text,lang,alive){
+  const key=wsKey();if(!key)throw mkErr('nokey');
+  const base=wsBase();
+  const body={text:String(text).slice(0,3000),language:wsLang(lang),voice:wsVoice(),enable_sync_mode:true};
+  const st=wsStyle();if(st)body.style_instruction=st;
+  const H={'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+  W.last={body:Object.assign({},body),posts:0,polls:0};
+  const ac=new AbortController();
+  const guard=setInterval(()=>{if(alive&&!alive()){try{ac.abort();}catch(_){}}},200);
+  try{
+    W.last.posts++;
+    let d=unwrap(await jfetch(base+PATH,{method:'POST',headers:H,body:JSON.stringify(body)},45000,ac.signal));
+    if(alive&&!alive())throw mkErr('cancel');
+    let u=outUrl(d);
+    if(d.status==='completed'&&u)return u;
+    if(BAD.includes(d.status))throw mkErr('failed',0,d.error||d.status);
+    const id=d.id;
+    let get=(d.urls&&d.urls.get)||'';
+    if(!get&&id)get=base+'/api/v3/predictions/'+encodeURIComponent(id)+'/result';
+    if(!get)throw mkErr('noaudio');
+    get=fixUrl(get);
+    const t0=Date.now();
+    while(Date.now()-t0<MAX_WAIT){
+      await sleep(POLL_MS);
+      if(alive&&!alive())throw mkErr('cancel');
+      let q;
+      try{W.last.polls++;q=unwrap(await jfetch(get,{method:'GET',headers:{'Authorization':'Bearer '+key}},15000,ac.signal));}
+      catch(e){if(e&&e.kind==='http'&&(e.status===429||e.status>=500))continue;throw e;} // 잠깐 막히면 다시 물어봄
+      if(alive&&!alive())throw mkErr('cancel');
+      u=outUrl(q);
+      if(q.status==='completed'){if(u)return u;throw mkErr('noaudio');}
+      if(BAD.includes(q.status))throw mkErr('failed',0,q.error||q.status);
+    }
+    throw mkErr('timeout');
+  }finally{clearInterval(guard);}
+}
+function wsStopAudio(){const a=W.audio;if(!a)return;W.audio=null;try{a.onended=null;a.onerror=null;a.pause();}catch(_){}if(VO&&VO.cur==='ai'){VO.busy=false;VO.cur=null;VO.tail=Date.now()+700;}}
+function wsPlayUrl(url,run){return new Promise((res,rej)=>{
+  wsStopAudio();
+  let a;try{a=new Audio(url);}catch(e){rej(mkErr('play'));return;}
+  W.audio=a;W.urls.push(url);a.setAttribute&&a.setAttribute('playsinline','');
+  let done=false;const fin=()=>{if(done)return;done=true;if(W.audio===a)W.audio=null;if(VO.cur==='ai'){VO.busy=false;VO.cur=null;}VO.tail=Date.now()+700;setTimeout(()=>{try{voPump();}catch(_){}},720);try{cvIndPaint();}catch(_){}};
+  VO.busy=true;VO.cur='ai';TTSA.via='wavespeed';
+  a.onended=()=>{fin();if(run===TTSA.run)ttsStat('✓ 다 읽었습니다 (WaveSpeed Qwen3)','ok');res(true);};
+  a.onerror=()=>{fin();rej(mkErr('play'));};
+  try{a.playbackRate=+((typeof CVM!=='undefined'&&CVM.rate)||1)||1;}catch(_){}
+  let p;try{p=a.play();}catch(e){fin();rej(mkErr('play'));return;}
+  Promise.resolve(p).then(()=>{if(run===TTSA.run)ttsStat('🔊 읽는 중… (WaveSpeed Qwen3)','ok');}).catch(e=>{fin();rej(mkErr('play',0,e&&e.name==='NotAllowedError'?'폰이 자동 재생을 막음':''));});
+});}
+function wsStat(msg,cls){const e=$('h6113WsStat');if(e){e.textContent=msg||'';e.className=cls||'';}}
+
+// ---- ttsSpeak 연결 ----
+try{
+  const _prevSpeak=ttsSpeak;
+  ttsSpeak=async function(text,lang){
+    if(!(CV&&CV.cfg&&CV.cfg.ttsEng==='wavespeed'))return _prevSpeak.apply(this,arguments);
+    text=String(text||'').replace(/\s+/g,' ').trim();if(!text){ttsStat('⚠️ 읽어줄 글이 없습니다','bad');return false;}
+    ttsStop(true);wsStopAudio();
+    const run=TTSA.run,ep=PT.ep;lang=lang||'ko-KR';
+    const alive=()=>!cancelled(run,ep);
+    const fallback=async(e)=>{
+      const why=koReason(e);
+      showToast('🔊 '+why+' → 다른 음성으로 읽습니다');
+      ttsStat('⚠️ '+why+' → 다른 음성으로 읽습니다','warn');
+      wsStat(why+' → 다른 음성으로 대체','err');
+      const keep=CV.cfg.ttsEng;CV.cfg.ttsEng='ai'; // 다음 순서: 기존 AI 음성(Gemini) → 브라우저 음성
+      try{return await _prevSpeak.call(this,text,lang);}finally{CV.cfg.ttsEng=keep;}
+    };
+    if(!wsKey())return fallback(mkErr('nokey'));
+    try{
+      ttsStat('⏳ WaveSpeed Qwen3 음성 만드는 중…');wsStat('WaveSpeed Qwen3 음성 만드는 중…','');
+      const url=await h6113WsSynth(text,lang,alive);
+      if(!alive())return false;
+      wsStat('✓ WaveSpeed Qwen3 재생 ('+wsVoice()+' · '+wsLang(lang)+')','ok');
+      await wsPlayUrl(url,run);
+      return true;
+    }catch(e){
+      if((e&&e.kind==='cancel')||!alive())return false;
+      return fallback(e);
+    }
+  };
+}catch(e){console.warn('h6113 tts hook',e);}
+// 멈추기: WaveSpeed 소리도 같이 멈춤 (TTSA.run 이 올라가 물어보기도 멈춤)
+try{const _stop=ttsStop;ttsStop=function(){const r=_stop.apply(this,arguments);try{wsStopAudio();}catch(_){}return r;};}catch(_){}
+try{const _cp=cvStopPlay;cvStopPlay=function(){const r=_cp.apply(this,arguments);try{wsStopAudio();}catch(_){}return r;};}catch(_){}
+
+// ---- 설정 화면 (🔊 통역 음성 읽어주기 접힌 칸 안) ----
+function paintKey(){
+  const i=$('h6113WsKey'),s=$('h6113WsKeySt');if(!i||!s)return;
+  const k=wsKey();s.textContent=k?'✓ 저장됨':'미입력';s.className='api-st '+(k?'ok':'no');
+}
+function addOpt(sel){if(!sel)return;if(![...sel.options].some(o=>o.value==='wavespeed')){const o=new Option('🔊 WaveSpeed Qwen3 읽어주기 (본인 WaveSpeed 키)','wavespeed');sel.appendChild(o);}
+  const cur=(CV&&CV.cfg&&CV.cfg.ttsEng)||'ai';if(sel.value!==cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;}
+function syncSel(){addOpt($('cvTtsEng'));addOpt($('ttsEng617'));}
+function mount(){
+  syncSel();
+  const fold=$('h618TtsCard');if(!fold||$('h6113Ws'))return;
+  const box=document.createElement('div');box.id='h6113Ws';
+  box.innerHTML=
+   '<div class="h6113-h">🔊 WaveSpeed Qwen3 읽어주기 <small>본인 WaveSpeed 키 · 11개 언어 · 안 되면 다른 음성으로 자동 대체</small></div>'+
+   '<div class="h6113-row"><label for="h6113WsKey">WaveSpeed 키</label><input type="password" id="h6113WsKey" class="api-inp" placeholder="WaveSpeed API 키" autocomplete="off" spellcheck="false"><span id="h6113WsKeySt" class="api-st no">미입력</span></div>'+
+   '<div class="h6113-row"><label for="h6113WsVoice">목소리</label><select id="h6113WsVoice" class="api-inp">'+VOICES.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')+'</select>'+
+     '<label for="h6113WsStyle">말투 (선택)</label><input type="text" id="h6113WsStyle" class="api-inp" maxlength="200" placeholder="예: 천천히 친절하게"></div>'+
+   '<div class="h6113-row"><button type="button" class="btn-sm" id="h6113WsUse">이 음성으로 읽기</button><button type="button" class="btn-sm" id="h6113WsTest">🔊 시험 듣기</button><span id="h6113WsStat"></span></div>'+
+   '<details class="h6113-adv"><summary>연결 주소 (보통 그대로 두기) ▾</summary><div class="h6113-row"><input type="text" id="h6113WsBase" class="api-inp" placeholder="https://api.wavespeed.ai" autocomplete="off" spellcheck="false"><button type="button" class="btn-sm" id="h6113WsBaseReset">기본값</button></div></details>';
+  const nari=$('nariCard617');if(nari&&nari.parentElement===fold)nari.insertAdjacentElement('afterend',box);else fold.appendChild(box);
+  const k=box.querySelector('#h6113WsKey');k.value=wsKey();
+  const saveK=()=>{const v=(k.value||'').replace(/[\s\u200b\u200c\u200d\ufeff\u00a0]/g,'').trim();if(v.length>5){lset('soap_key_wavespeed',v);try{apiKeys.wavespeed=v;}catch(_){}}else{lset('soap_key_wavespeed','');try{delete apiKeys.wavespeed;}catch(_){}}paintKey();};
+  k.addEventListener('input',saveK);k.addEventListener('change',saveK);
+  const v=box.querySelector('#h6113WsVoice');v.value=wsVoice();v.onchange=()=>{lset('soap_h6113_ws_voice',v.value);wsStat('목소리: '+v.value,'ok');};
+  const s=box.querySelector('#h6113WsStyle');s.value=ls('soap_h6113_ws_style');s.oninput=()=>{try{if(s.value.trim())localStorage.setItem('soap_h6113_ws_style',s.value.trim());else localStorage.removeItem('soap_h6113_ws_style');}catch(_){}};
+  const b=box.querySelector('#h6113WsBase');const sb=ls('soap_h6113_ws_base');b.value=sb||'';
+  const saveB=()=>{const x=(b.value||'').trim().replace(/\/+$/,'');if(x&&/^https?:\/\//i.test(x)&&x!==DEF_BASE)lset('soap_h6113_ws_base',x);else lset('soap_h6113_ws_base','');};
+  b.addEventListener('change',saveB);
+  box.querySelector('#h6113WsBaseReset').onclick=()=>{b.value='';lset('soap_h6113_ws_base','');wsStat('연결 주소: 기본값','ok');};
+  const use=()=>{if(CV&&CV.cfg){CV.cfg.ttsEng='wavespeed';try{cvSave();}catch(_){}}syncSel();};
+  box.querySelector('#h6113WsUse').onclick=()=>{use();wsStat(wsKey()?'✓ 이제 WaveSpeed Qwen3 음성으로 읽습니다':'WaveSpeed 키를 먼저 넣어 주세요 (키 없으면 다른 음성으로 읽음)',wsKey()?'ok':'err');};
+  box.querySelector('#h6113WsTest').onclick=()=>{use();try{ttsUnlock();}catch(_){}ttsSpeak('안녕하세요. 어디가 불편해서 오셨어요?','ko-KR');};
+  ['cvTtsEng','ttsEng617'].forEach(id=>{const el=$(id);if(el&&!el.dataset.h6113){el.dataset.h6113='1';el.addEventListener('change',()=>setTimeout(syncSel,0));}});
+  paintKey();
+}
+function css(){if($('h6113Css'))return;const st=document.createElement('style');st.id='h6113Css';st.textContent=
+ '#h6113Ws{margin-top:8px;border:1px solid var(--border,#334);border-radius:10px;padding:8px 10px}'+
+ '#h6113Ws .h6113-h{font-size:12.5px;font-weight:700;margin-bottom:4px}#h6113Ws .h6113-h small{font-weight:400;font-size:10.5px;color:var(--dim);margin-left:4px}'+
+ '#h6113Ws .h6113-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0;font-size:12px}'+
+ '#h6113Ws .h6113-row label{color:var(--dim);white-space:nowrap}'+
+ '#h6113Ws input.api-inp{flex:1 1 160px;min-width:120px;max-width:320px}'+
+ '#h6113Ws select.api-inp{width:auto}'+
+ '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
+ '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
+ document.head.appendChild(st);}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.13')sm.textContent='v61.13';
+  if(!/v61\.13/.test(document.title))document.title='비누제조기 v61.13 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
+window.__h6113={lang:wsLang,synth:h6113WsSynth,key:wsKey,voice:wsVoice,style:wsStyle,base:wsBase,voices:VOICES.map(v=>v[0]),state:W,mount:mount};
 })();
 
 </script>
