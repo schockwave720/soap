@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
-<title>비누제조기 사용 설명서 v7.17 (v61.18) | SOAP Maker</title>
+<title>비누제조기 사용 설명서 v7.18 (v61.19) | SOAP Maker</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap');
 :root{--bg:#080d1a;--surface:#0f1525;--surface2:#161d30;--border:#1e3050;--accent:#00b4d8;--green:#06d6a0;--text:#e2e8f0;--dim:#64748b;--guri:#0ea5e9;--warn:#f59e0b}
@@ -53,7 +53,7 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
 <div class="wrap">
 <a href="./index.html" class="back">← 비누제조기로 돌아가기</a>
 <h1>🧼 <span>비누제조기</span> 사용 설명서</h1>
-<p class="ver">v7.17 · 2026년 12월 31일 · 앱 v61.18 · 구리센트럴병원 내부용 · 할 일은 두 가지: ① 환자와 대화 → ② SOAP 변환</p>
+<p class="ver">v7.18 · 2026년 12월 31일 · 앱 v61.19 · 구리센트럴병원 내부용 · 할 일은 두 가지: ① 환자와 대화 → ② SOAP 변환</p>
 
 <h2 id="key">0. 시작 — 내 Gemini 키 넣기 (처음 한 번)</h2>
 <div class="card">
@@ -93,6 +93,7 @@ p,li{font-size:14px;line-height:1.75}.card{padding:14px}.big{font-size:16px;font
     <li><b>S)</b> C/C · Onset · P/I · P/Hx · Med · Allergy · <b>S/Hx</b>(직업·사는 지역·같이 사는 사람·흡연·음주·운동) · <b>F/Hx</b>(가족력) · ROS</li>
     <li><b>v61.11 S) 증상 색 표시</b>: 환자가 말한 중요한 내용을 이해하기 쉽게 요약하고, 의사 질문은 색 없이 둡니다. 환자가 말한 증상 중 의미 있는 것(쑤심·방사통·저림 같은 통증 양상, 부위)은 <b>노란색</b>, 구토·발열·호흡곤란·마비·실신·흉통·대소변 장애 같은 위험 신호는 <b>붉은색</b>으로 표시합니다. S는 <b>🎨 S 증상 강조</b> 칸에 보이고, 그 칸에서 바로 고칠 수 있습니다. S)에서 C/C는 <b>영어</b>로, P/I와 나머지 내용은 <b>한국어 위주</b>로 적고, 영어 의학용어를 괄호로 덧붙이지 않습니다 (MRI · NRS · L4-5 · 약 이름처럼 원래 그렇게 쓰는 말은 그대로). <b>📋 차트에 복사</b>나 <b>S 복사</b>를 누르면 색이나 표시 없이 깨끗한 글자만 복사됩니다.</li>
     <li><b>v61.12 S · O · A · P 4칸 분리</b>: SOAP 결과는 <b>S · O · A · P 네 칸</b>으로 나뉘어 서로 떨어져 보입니다. 각 칸 안에는 <b>S) · O) · A) · P)</b> 같은 제목 없이 <b>내용만</b> 들어 있고, 칸마다 바로 고칠 수 있습니다. 칸 위의 작은 <b>S · O · A · P</b> 표시는 글자가 선택되지 않아서, 마우스로 끌어서 복사해도 함께 복사되지 않습니다. 각 칸 오른쪽의 <b>복사</b> 버튼이나 위의 <b>S 복사 · O 복사 · A 복사 · P 복사</b>를 누르면 그 칸의 <b>내용만</b> 복사됩니다. <b>📋 차트에 복사</b>(전체 복사)를 누르면 내용이 있는 칸만 빈 줄로 띄워서 이어 붙이고, 제목은 넣지 않습니다. 내용이 없는 칸은 비워 둡니다.</li>
+    <li><b>v61.19 EMR 차팅 문체 · 진단명 · 빈 C/C·P/I 수정</b>: 일부 AI(예: GPT-OSS 120B, Muse Ember)가 C/C와 P/I를 다른 이름이나 다른 모양으로 보내면 <b>C/C:</b>·<b>P/I:</b>가 비어서 나오던 문제를 고쳤습니다. 이제 그런 답도 C/C와 P/I 내용이 제대로 보입니다. S에는 <b>(의사 언급)</b>·<b>(환자 진술)</b> 같은 꼬리표나 줄마다 붙는 <b>~라고 함</b> 없이, 증상을 짧고 바로 적은 <b>EMR 차팅 문체</b>로 적습니다. <b>A)</b>에는 대화 내용으로 볼 때 <b>가장 가능성 높은 진단</b>을 <b>#</b>로 맨 위에 적고, 그 아래에 감별 진단을 <b>r/o</b>로 적습니다. 결과는 AI 기록 보조이며 의사가 최종 확인합니다.</li>
     <li><b>v61.18 SOAP 작성 방식</b>: <b>C/C</b>(가장 불편한 증상)는 정확하게 <b>영어</b>로, <b>P/I</b>(환자 설명)는 이해하기 쉽게 <b>한글로 요약</b>하고, <b>O·A·P</b>는 적절한 <b>영어 의학용어</b>로 적습니다. P/Hx 등 S의 나머지 항목도 쉬운 한글로 적습니다. English EMR을 직접 고르면 전체가 영어로 나옵니다. 대화에 없는 내용은 지어내지 않고 빈칸으로 둡니다.</li>
     <li><b>v61.17 ⚡ Cerebras 초고속 SOAP·번역</b>: 다른 AI가 느릴 때 <b>Cerebras</b>를 쓰면 SOAP 만들기와 외국인 환자 통역이 아주 빨라집니다. <b>⚙️ 세팅</b>의 <b>1단계 · AI 키 넣기</b>에서 Gemini 키 바로 아래에 있는 <b>⚡ Cerebras 키 (초고속 SOAP·번역 · 선택)</b> 칸에 본인 Cerebras 키를 넣으세요 (<a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">키 받기</a>). 키는 <b>이 브라우저에만</b> 저장되고, <b>🗑 키 지우기</b>를 누르면 같이 지워집니다. 그다음 <b>2단계</b>의 <b>🧾 SOAP 변환 AI 선택</b>에서 <b>⚡ Cerebras 초고속</b> 묶음의 모델(추천: <b>GPT-OSS 120B</b>)을 고르면 됩니다. 외국인 통역은 <b>3단계</b>의 통역 엔진에서 <b>⚡ Cerebras 초고속</b>을 고를 수 있고, 키가 없거나 오류가 나면 다른 통역 엔진으로 자동으로 바뀝니다. <b>🔄 모델 목록 새로고침</b>을 누르면 Cerebras 최신 모델 목록도 받아옵니다. 결과는 늘 의사가 직접 확인하세요.</li>
     <li><b>v61.16 ⚙️ 세팅 단계별 정리 · WaveSpeed 잔액 확인</b>: <b>⚙️ 세팅</b>을 열면 위에서부터 <b>1단계 필수 · AI 키 넣기(Gemini 키)</b> → <b>2단계 기본 확인 · 진료과 · 앱 이름 · 사용 모델</b> → <b>3단계 선택 · 외국인 환자 읽어주기와 WaveSpeed Qwen3</b> → <b>4단계 관리 · 선택 키, 🗑 키 지우기, 고급 설정</b> 순서로 보입니다. 맨 위 안내 줄에 이 순서가 적혀 있어 처음 보는 사람도 순서대로 따라 하면 됩니다. WaveSpeed 칸의 <b>💰 잔액 확인</b>을 누르면 키가 맞는지와 남은 잔액을 무료로 확인할 수 있고, 잔액이 부족하면 충전하라는 안내가 바로 보입니다. 오류가 날 때도 <b>잔액 부족</b>인지 다른 요청 문제인지 이유가 한국어로 보입니다.</li>
