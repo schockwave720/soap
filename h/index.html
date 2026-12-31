@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.15 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.16 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -647,7 +647,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.15</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.16</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4520,7 +4520,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.15 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.16 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -6415,8 +6415,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.15';
-  if(!document.title.includes('v61.15'))document.title='비누제조기 v61.15 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.16';
+  if(!document.title.includes('v61.16'))document.title='비누제조기 v61.16 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -7308,13 +7308,15 @@ function koReason(e){
   const k=e&&e.kind,s=e&&e.status;
   if(k==='nokey')return 'WaveSpeed 키가 없어요';
   if(s===401||s===403)return 'WaveSpeed 키가 올바르지 않아요';
-  if(s===402)return 'WaveSpeed 잔액(크레딧)이 부족해요';
+  const msg=String((e&&e.message)||'');
+  if(s===402||/balance|credit|insufficient|quota|fund/i.test(msg))return 'WaveSpeed 잔액(크레딧)이 부족해요 (충전 후 다시 시도)'; // v61.16: 잔액 부족이 400 으로 오기도 함
   if(s===429)return 'WaveSpeed 사용 한도를 넘었어요';
   if(k==='timeout')return 'WaveSpeed 응답이 너무 늦어요';
   if(k==='net')return 'WaveSpeed에 연결하지 못했어요 (인터넷 또는 접속 차단)';
   if(k==='failed')return 'WaveSpeed 음성 만들기가 실패했어요';
   if(k==='noaudio')return 'WaveSpeed가 소리 파일을 주지 않았어요';
   if(k==='play')return 'WaveSpeed 소리를 재생하지 못했어요';
+  if(s===400){const m=msg.trim();if(m&&!/^HTTP\s*400$/i.test(m))return 'WaveSpeed 요청 오류 (400): '+(m.length>80?m.slice(0,80)+'…':m);} // v61.16
   return 'WaveSpeed 오류'+(s?' ('+s+')':'');
 }
 async function jfetch(url,opt,ms,sig){
@@ -7434,7 +7436,7 @@ function mount(){
   const panel=document.querySelector('#setCard > .set-inner')||document.querySelector('#setCard .set-inner');
   if(!panel)return;
   const existing=$('h6113Ws');
-  if(existing){if(panel.firstElementChild!==existing)panel.insertBefore(existing,panel.firstElementChild);return;}
+  if(existing){const s3=document.querySelector('#h6116Step3 > .h6116-body');if(s3){if(existing.parentElement!==s3)s3.appendChild(existing);}else if(panel.firstElementChild!==existing)panel.insertBefore(existing,panel.firstElementChild);return;}
   const box=document.createElement('div');box.id='h6113Ws';
   box.innerHTML=
    '<div class="h6113-h">🔊 WaveSpeed Qwen3 읽어주기 (신규)</div>'+
@@ -7442,7 +7444,7 @@ function mount(){
    '<div class="h6113-row"><label for="h6113WsKey">WaveSpeed 키</label><input type="password" id="h6113WsKey" class="api-inp" placeholder="WaveSpeed API 키" autocomplete="off" spellcheck="false"><span id="h6113WsKeySt" class="api-st no">미입력</span></div>'+
    '<div class="h6113-row"><label for="h6113WsVoice">목소리</label><select id="h6113WsVoice" class="api-inp">'+VOICES.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')+'</select>'+
      '<label for="h6113WsStyle">말투 (선택)</label><input type="text" id="h6113WsStyle" class="api-inp" maxlength="200" placeholder="예: 천천히 친절하게"></div>'+
-   '<div class="h6113-row"><button type="button" class="btn-sm" id="h6113WsUse">이 음성으로 읽기</button><button type="button" class="btn-sm" id="h6113WsTest">🔊 시험 듣기</button><span id="h6113WsStat"></span></div>'+
+   '<div class="h6113-row"><button type="button" class="btn-sm" id="h6113WsUse">이 음성으로 읽기</button><button type="button" class="btn-sm" id="h6113WsTest">🔊 시험 듣기</button><button type="button" class="btn-sm" id="h6113WsBal">💰 잔액 확인</button><span id="h6113WsStat"></span></div>'+
    '<details class="h6113-adv"><summary>연결 주소 (보통 그대로 두기) ▾</summary><div class="h6113-row"><input type="text" id="h6113WsBase" class="api-inp" placeholder="https://api.wavespeed.ai" autocomplete="off" spellcheck="false"><button type="button" class="btn-sm" id="h6113WsBaseReset">기본값</button></div></details>';
   panel.insertBefore(box,panel.firstElementChild);
   const k=box.querySelector('#h6113WsKey');k.value=wsKey();
@@ -7457,6 +7459,26 @@ function mount(){
   const use=()=>{if(CV&&CV.cfg){CV.cfg.ttsEng='wavespeed';try{cvSave();}catch(_){}}syncSel();};
   box.querySelector('#h6113WsUse').onclick=()=>{use();wsStat(wsKey()?'✓ 이제 WaveSpeed Qwen3 음성으로 읽습니다':'WaveSpeed 키를 먼저 넣어 주세요 (키 없으면 다른 음성으로 읽음)',wsKey()?'ok':'err');};
   box.querySelector('#h6113WsTest').onclick=()=>{use();try{ttsUnlock();}catch(_){}ttsSpeak('안녕하세요. 어디가 불편해서 오셨어요?','ko-KR');};
+  // v61.16: 💰 잔액 확인 (읽기 전용 · 무료)
+  const balBtn=box.querySelector('#h6113WsBal');
+  if(balBtn)balBtn.onclick=async()=>{
+    const key=wsKey();
+    if(!key){wsStat('WaveSpeed 키를 먼저 입력해 주세요','err');return;}
+    wsStat('잔액 확인 중…','');
+    let r,d=null;
+    try{r=await fetch(wsBase()+'/api/v3/balance',{method:'GET',headers:{'Authorization':'Bearer '+key}});}
+    catch(_){wsStat('WaveSpeed에 연결하지 못했어요 (인터넷 또는 접속 차단)','err');return;}
+    try{d=await r.json();}catch(_){d=null;}
+    if(r.status===401||r.status===403){wsStat('WaveSpeed 키가 올바르지 않아요','err');return;}
+    if(!r.ok){const m=String((d&&(d.message||(typeof d.error==='string'?d.error:'')))||'').trim();wsStat('잔액을 확인하지 못했어요 ('+r.status+(m&&!/^HTTP/.test(m)?': '+(m.length>60?m.slice(0,60)+'…':m):'')+')','err');return;}
+    let bal=(d&&d.data&&typeof d.data==='object')?d.data.balance:undefined;
+    if(bal===undefined||bal===null)bal=d&&d.balance;
+    bal=(bal===undefined||bal===null||bal==='')?NaN:Number(bal);
+    if(!isFinite(bal)){wsStat('잔액 정보를 읽지 못했어요','err');return;}
+    const balStr=String(Math.round(bal*1e6)/1e6);
+    if(bal<0.005)wsStat('⚠️ 잔액 $'+balStr+' — 최소 $0.005 이상 충전해야 읽을 수 있어요','err');
+    else wsStat('✓ 키 정상 · 잔액 $'+balStr+' (약 '+Math.floor(bal/0.005)+'회 이상)','ok');
+  };
   ['cvTtsEng','ttsEng617'].forEach(id=>{const el=$(id);if(el&&!el.dataset.h6113){el.dataset.h6113='1';el.addEventListener('change',()=>setTimeout(syncSel,0));}});
   paintKey();
 }
@@ -7471,14 +7493,125 @@ function css(){if($('h6113Css'))return;const st=document.createElement('style');
  '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
  '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
  document.head.appendChild(st);}
-function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.15')sm.textContent='v61.15';
-  if(!/v61\.15/.test(document.title))document.title='비누제조기 v61.15 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.16')sm.textContent='v61.16';
+  if(!/v61\.16/.test(document.title))document.title='비누제조기 v61.16 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
 function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
 window.__h6113={lang:wsLang,synth:h6113WsSynth,key:wsKey,voice:wsVoice,style:wsStyle,base:wsBase,voices:VOICES.map(v=>v[0]),state:W,mount:mount};
 })();
 
+
+// ===== v61.16: ⚙️ 세팅을 1→2→3→4 단계 순서로 (처음 보는 사람도 순서대로) =====
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const STEPS=[
+ ['h6116Step1','1단계 · 필수 (처음 한 번)','🔑 AI 키 넣기 (Gemini 키)','환자 말 받아쓰기·번역·SOAP 만들기에 꼭 필요한 키입니다. 이 브라우저에만 저장됩니다.'],
+ ['h6116Step2','2단계 · 기본 확인','🩺 진료과 · 앱 이름 · 사용 모델','기본값이 맞춰져 있어 그대로 쓰셔도 됩니다. 바꿀 때만 수정하세요.'],
+ ['h6116Step3','3단계 · 선택 · 음성','🔊 외국인 환자 읽어주기 · WaveSpeed Qwen3','외국인 환자에게 번역한 말을 소리로 읽어줄 때 쓰는 설정입니다. WaveSpeed 키를 넣으면 더 자연스러운 Qwen3 음성으로 읽고, 문제가 생기면 다른 음성으로 자동 전환됩니다.'],
+ ['h6116Step4','4단계 · 관리','🧰 관리 · 고급 (필요할 때만)','다른 AI 키, 키 지우기, 설정 옮기기, 고급 설정은 필요할 때만 보세요.']
+];
+function mkStep(s){
+  let el=$(s[0]);
+  if(el)return el;
+  el=document.createElement('section');el.id=s[0];el.className='h6116-step s'+s[0].slice(-1);
+  el.innerHTML='<div class="h6116-hd"><span class="h6116-badge">'+s[1]+'</span><span class="h6116-title">'+s[2]+'</span></div><p class="h6116-desc">'+s[3]+'</p><div class="h6116-body"></div>';
+  return el;
+}
+function body(id){const s=$(id);return s&&s.querySelector(':scope > .h6116-body');}
+function put(el,to){if(el&&to&&el.parentElement!==to)to.appendChild(el);}
+function css(){
+  if($('h6116Css'))return;const st=document.createElement('style');st.id='h6116Css';
+  st.textContent=[
+  '#h6116Guide{border:1px solid rgba(96,165,250,.45);border-radius:12px;padding:10px 12px;background:rgba(96,165,250,.10);font-size:13px;line-height:1.6;word-break:keep-all}',
+  '#h6116Guide b{color:#93c5fd}',
+  '.h6116-step{border:1px solid var(--border,#334);border-radius:14px;padding:12px;background:rgba(255,255,255,.02);box-sizing:border-box;min-width:0}',
+  '.h6116-step.s1{border-left:4px solid #22c55e}.h6116-step.s2{border-left:4px solid #60a5fa}.h6116-step.s3{border-left:4px solid #f59e0b}.h6116-step.s4{border-left:4px solid #94a3b8}',
+  '.h6116-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}',
+  '.h6116-badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}',
+  '.s1 .h6116-badge{background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.5)}',
+  '.s2 .h6116-badge{background:rgba(96,165,250,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.5)}',
+  '.s3 .h6116-badge{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.5)}',
+  '.s4 .h6116-badge{background:rgba(148,163,184,.18);color:#cbd5e1;border:1px solid rgba(148,163,184,.5)}',
+  '.h6116-title{font-size:15px;font-weight:800}',
+  '.h6116-desc{font-size:12.5px;line-height:1.55;color:var(--dim,#9aa);margin:0 0 10px;word-break:keep-all}',
+  '.h6116-body{display:flex;flex-direction:column;gap:10px;min-width:0}',
+  '.h6116-body>.card,.h6116-body>#h61Box{margin:0}',
+  '#h6116ExtraKeys{border:1px solid var(--border,#334);border-radius:12px;padding:8px 12px}',
+  '#h6116ExtraKeys>summary{cursor:pointer;font-size:13px;font-weight:700}',
+  '#h6116ExtraKeys .api-wrap{margin-top:6px}',
+  '#h6116Manage{display:flex;gap:6px;flex-wrap:wrap;align-items:center}',
+  '#h6116Manage #h61ClearKeys{margin-top:0!important}',
+  '#h6116Step3 #h6113Ws{margin:0}',
+  '@media(max-width:480px){.h6116-step{padding:10px 8px}.h6116-title{font-size:14px}#h6116Guide{font-size:12.5px}}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+let opened1=false;
+function layout(){
+  const panel=document.querySelector('#setCard > .set-inner');if(!panel)return;
+  css();
+  let guide=$('h6116Guide');
+  if(!guide){guide=document.createElement('div');guide.id='h6116Guide';guide.setAttribute('role','note');
+    guide.innerHTML='👋 <b>처음 쓰시나요?</b> ① AI 키(필수) → ② 기본 확인 → ③ 외국인 음성·WaveSpeed(선택) → ④ 관리 순서로 보시면 됩니다.';}
+  const steps=STEPS.map(mkStep);
+  // 순서 맞추기 (이미 맞으면 건드리지 않음)
+  const want=[guide,...steps];
+  const cur=[...panel.children].filter(c=>want.includes(c));
+  if(cur.length!==want.length||want.some((w,i)=>cur[i]!==w)||panel.firstElementChild!==guide){
+    want.forEach(w=>panel.appendChild(w));
+  }
+  const b1=body('h6116Step1'),b2=body('h6116Step2'),b3=body('h6116Step3'),b4=body('h6116Step4');
+  // 1단계: Gemini 키
+  const api=$('apiCard');
+  put(api,b1);
+  if(api&&!opened1){opened1=true;api.open=true;
+    const ib=api.querySelector('.info-box');if(ib&&!/4단계/.test(ib.textContent)){ib.innerHTML='🔑 의사마다 <b>자기 키</b>를 넣습니다. 키는 <b>이 브라우저에만</b> 저장됩니다. <b>Gemini 키</b>는 꼭 필요합니다. 다른 AI 키(선택)는 아래 <b>4단계 · 관리</b>에 있습니다. <a href="./guide.html?v=610#key" target="_blank" rel="noopener">Gemini 키 받는 방법</a>';}}
+
+  // 2단계: 진료과 · 앱 이름 · 사용 모델
+  const rb=$('refreshModelsBtn');const mc=rb&&rb.closest('.card');
+  const ord=[$('profileCard'),$('h61Box'),mc];
+  if(b2&&ord.every(Boolean)){const now=[...b2.children].filter(c=>ord.includes(c));if(now.length!==3||ord.some((e,i)=>now[i]!==e))ord.forEach(el=>b2.appendChild(el));} // 진료과 → 앱 이름 → 사용 모델
+  else ord.forEach(el=>put(el,b2));
+  // 3단계: 음성·통역 + WaveSpeed
+  const ws=$('h6113Ws'),vc=$('voiceCard');
+  if(ws&&b3&&b3.firstElementChild!==ws)b3.insertBefore(ws,b3.firstElementChild);
+  if(vc&&b3&&vc.parentElement!==b3)b3.appendChild(vc);
+  else if(vc&&ws&&b3&&[...b3.children].indexOf(vc)<[...b3.children].indexOf(ws))b3.appendChild(vc);
+  // 4단계: 선택 키 · 키 지우기 · 설정 내보내기/가져오기 · 고급 설정
+  const wrap=$('apiWrap');
+  if(wrap){
+    let ex=$('h6116ExtraKeys');
+    if(!ex){ex=document.createElement('details');ex.id='h6116ExtraKeys';ex.open=true;ex.innerHTML='<summary>🔑 선택 키 (SOAP 작성·받아쓰기용 · 없어도 됩니다) ▾</summary><div class="api-wrap" id="h6116ExtraWrap"></div>';}
+    put(ex,b4);
+    const ew=$('h6116ExtraWrap');
+    if(ew){const w=document.createTreeWalker(ew,NodeFilter.SHOW_TEXT);let n;const ns=[];while((n=w.nextNode()))ns.push(n);ns.forEach(t=>{if(/\b(TTS|STT|ASR)\b/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/Nari TTS · STT/g,'Nari 읽어주기 · 받아쓰기').replace(/\bTTS\b/g,'읽어주기').replace(/\bSTT\b/g,'받아쓰기').replace(/\bASR\b/g,'받아쓰기');});}
+    [...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&id!=='gemini')ew.appendChild(c);});
+    if(!ew.dataset.h6116){ew.dataset.h6116='1';ew.addEventListener('change',ev=>{try{wrap.dispatchEvent(new Event('change',{bubbles:false}));}catch(_){}});}
+    // 선택 키 입력 후 모델 목록 자동 갱신이 끊기지 않게: 원래 apiWrap 의 change 처리와 같게 전달
+    let mg=$('h6116Manage');
+    if(!mg){mg=document.createElement('div');mg.id='h6116Manage';}
+    const clr=$('h61ClearKeys');if(clr)mg.appendChild(clr);
+    const sf=$('settingsFile');const row=sf&&sf.parentElement;if(row&&row!==mg)mg.appendChild(row);
+    put($('advCard'),b4);
+    put(mg,b4);
+  }
+}
+// 선택 키 칸에서 바뀐 값은 원래 처리(자동 모델 갱신)가 apiWrap 에 붙어 있으므로 직접 이어 줌
+function wireExtra(){
+  const ew=$('h6116ExtraWrap');if(!ew||ew.dataset.h6116w)return;ew.dataset.h6116w='1';
+  ew.addEventListener('change',ev=>{
+    const inp=ev.target;if(!inp||inp.tagName!=='INPUT')return;
+    const pid=String(inp.id||'').replace(/^key_/,'');
+    try{const f=(window.__h617&&window.__h617.refreshAll);if(typeof f==='function'&&(inp.value||'').trim()&&(['gemini','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)||pid==='nari'))setTimeout(()=>{try{f(true,pid);}catch(_){}},250);}catch(_){}
+  });
+}
+function run(){try{layout();}catch(e){console.warn('h6116 layout',e);}try{wireExtra();}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',()=>{[200,800,1600,2800,4200].forEach(t=>setTimeout(run,t));});
+window.__h6116={layout:run};
+})();
 </script>
 </body>
 </html>
