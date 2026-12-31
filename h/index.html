@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.18 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.19 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -648,7 +648,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.18</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.19</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -4537,7 +4537,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.18 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.19 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','cerebras','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -5091,7 +5091,7 @@ function h613DxList(card,aLines){
   return {dxs:dx,remarks:rem};
 }
 function h613Lines(info,coded){
-  const out=[];const seen=new Set();let main=false;
+  let out=[];const seen=new Set();let main=false;
   info.dxs.slice().sort((a,b)=>(a.ro?1:0)-(b.ro?1:0)).slice(0,6).forEach(d=>{
     let name=d.name,code='';
     if(coded){const v=window.__h612.checkKcd(d.kcd,d.name);if(v.st!=='need'&&v.code){code=String(v.code).length>3?String(v.code).slice(0,3)+'.'+String(v.code).slice(3):String(v.code);if(v.en)name=h613EnName(v.en);}}
@@ -5099,7 +5099,7 @@ function h613Lines(info,coded){
     const ro=d.ro||(!main&&false);if(!ro)main=true;
     const line=(ro?'r/o ':'# ')+name+(code?' ('+code+')':'');
     const k=line.toLowerCase();if(seen.has(k))return;seen.add(k);out.push(line);});
-  return out.concat(info.remarks||[]);}
+  out=out.concat(info.remarks||[]);try{if(window.h6119Primary)out=window.h6119Primary(out);}catch(_){}return out;} // v61.19: 전부 r/o 이면 첫 진단을 # 로
 function h613Apply(card,lines,expect){
   const ta=card.querySelector('textarea');if(!ta)return false;
   if(expect!=null&&ta.value!==expect)return false; // 의사가 고쳤으면 덮어쓰지 않음
@@ -5267,8 +5267,9 @@ function h615Parse(txt){
   let t=h615Strip(txt);
   // 통째로 JSON 문자열인 경우 ("{\"cc\":…}")
   try{const z=JSON.parse(t.trim());if(typeof z==='string')t=h615Strip(z);else if(z&&typeof z==='object'&&!Array.isArray(z))return z;}catch(_){}
-  let rest=t,blk,last;
-  while((blk=h615Block(rest))!==null){const j=h615Try(blk);if(j!==undefined&&!Array.isArray(j))return j;rest=rest.slice(rest.indexOf('{')+1);}
+  let rest=t,blk,last;const found=[]; // v61.19: 앞쪽의 작은 JSON(분석 메모 등)이 아니라 SOAP 모양의 객체를 고름
+  while((blk=h615Block(rest))!==null){const j=h615Try(blk);if(j!==undefined&&!Array.isArray(j))found.push(j);rest=rest.slice(rest.indexOf('{')+1);}
+  if(found.length){const sc=o=>{try{return window.h6119Score?window.h6119Score(o):0;}catch(_){return 0;}};let best=found[0],bs=sc(best);for(const o of found.slice(1)){const v=sc(o);if(v>bs){best=o;bs=v;}}return best;}
   // 둥근 따옴표로만 된 JSON
   if(!/\{/.test(t)&&/[｛]/.test(t))t=t.replace(/｛/g,'{').replace(/｝/g,'}');
   const e=new Error('h615 parse');e.h615parse=true;e.h615cut=/\{/.test(t)&&h615Block(t)===null;e.h615empty=!t.trim();throw e;}
@@ -6434,8 +6435,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.18';
-  if(!document.title.includes('v61.18'))document.title='비누제조기 v61.18 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.19';
+  if(!document.title.includes('v61.19'))document.title='비누제조기 v61.19 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -7531,8 +7532,8 @@ function css(){if($('h6113Css'))return;const st=document.createElement('style');
  '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
  '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
  document.head.appendChild(st);}
-function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.18')sm.textContent='v61.18';
-  if(!/v61\.18/.test(document.title))document.title='비누제조기 v61.18 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.19')sm.textContent='v61.19';
+  if(!/v61\.19/.test(document.title))document.title='비누제조기 v61.19 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
 function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
@@ -7665,6 +7666,198 @@ const h6118SoapRules=T=>{const en=!!(T&&T.lang==='English');
  +' P): workup, medications and plan (e.g. L-spine MRI, P.O. Pregabalin 75 mg bid, RTC 2 wk).'
  +' These examples illustrate format only: never copy their content unless it was actually said. Never fabricate unmentioned findings, diagnoses, codes, tests, drugs or plans. Keep all existing evidence and verbatim quote requirements. If a field or section has no information, return an empty list and leave it blank; never write placeholders such as (의사 입력), (직접 입력) or (MD to enter).';};
 try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments)+h6118SoapRules(T);};}catch(_){}
+
+// ===== v61.19: 빈 C/C·P/I 수정 · EMR 차팅 문체 · A) 가장 가능성 높은 진단(#) 먼저 =====
+(function(){
+'use strict';
+const nk=k=>String(k||'').toLowerCase().replace(/[\s_\-\/\.()（）:：]/g,'');
+const ALIAS={
+ cc:['cc','chiefcomplaint','chiefcomplaints','chiefcomplaintcc','주호소','ccchiefcomplaint'],
+ onset:['onset','onsettime','시작','발병'],
+ pi:['pi','presentillness','historyofpresentillness','hpi','presentillnesspi','현병력'],
+ pmh:['pmh','phx','pasthistory','pastmedicalhistory','pastmedicalhistorypmh','pmhx','pastmedhx','과거력'],
+ meds:['meds','med','medication','medications','currentmedication','currentmedications','약물','복용약'],
+ allergy:['allergy','allergies','알레르기'],
+ shx:['shx','socialhistory','socialhx','사회력'],
+ fhx:['fhx','familyhistory','familyhx','가족력'],
+ ros:['ros','reviewofsystems'],
+ o:['o','objective','objectivefindings','exam','examination','physicalexam'],
+ a:['a','assessment','impression','diagnosis'],
+ a_ai:['aai','aisuggestion','suggesteddiagnosis','suggesteddiagnoses','differential','differentials','ddx'],
+ p:['p','plan','treatmentplan'],
+ dx:['dx','diagnoses','diagnosiscodes','kcd','codes']
+};
+const LOOK={};Object.keys(ALIAS).forEach(f=>ALIAS[f].forEach(a=>{if(!(a in LOOK))LOOK[a]=f;}));
+const CONT=['s','subjective','soap','soapnote','emr','note','record','data','result','output','history'];
+const TEXTK=['line','text','content','value','sentence','symptom','item','description','desc','name','statement','summary'];
+function isObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x);}
+function fieldOf(k){return LOOK[nk(k)];}
+function hasSoap(o){if(!isObj(o))return false;return Object.keys(o).some(k=>{const f=fieldOf(k);return f==='cc'||f==='pi'||f==='pmh'||f==='dx'||f==='a_ai';})||Object.keys(o).some(k=>CONT.includes(nk(k))&&(isObj(o[k])||typeof o[k]==='string'));}
+window.h6119Score=function(o){if(!isObj(o))return 0;let n=0;const keys=Object.keys(o);keys.forEach(k=>{if(fieldOf(k))n+=2;});keys.forEach(k=>{if(CONT.includes(nk(k))){const v=o[k];if(isObj(v))n+=Object.keys(v).filter(x=>fieldOf(x)).length*2+1;else if(typeof v==='string'&&/C\/C|P\/I|chief/i.test(v))n+=3;}});return n;};
+function itemText(x){
+  if(x==null)return [];
+  if(typeof x==='string'||typeof x==='number')return [String(x)];
+  if(Array.isArray(x))return x.flatMap(itemText);
+  if(isObj(x)){
+    for(const k of TEXTK){const kk=Object.keys(x).find(q=>nk(q)===k);if(kk&&(typeof x[kk]==='string'||typeof x[kk]==='number')&&String(x[kk]).trim()){const qk=Object.keys(x).find(q=>nk(q)==='quote');return [qk&&typeof x[qk]==='string'?{line:String(x[kk]),quote:x[qk]}:String(x[kk])];}}
+    const vals=Object.values(x).filter(v=>typeof v==='string'&&v.trim());
+    if(vals.length===1)return [vals[0]];
+    return [];
+  }
+  return [];
+}
+function toList(v){
+  if(v==null)return [];
+  if(typeof v==='string'){
+    let t=v.trim();if(!t)return [];
+    if(/^\[/.test(t)){try{const y=JSON.parse(t);if(Array.isArray(y))return y.flatMap(itemText);}catch(_){}}
+    const lines=t.split(/\r?\n/).map(l=>l.replace(/^\s*(?:[-•*]|\d+[.)])\s*/,'').trim()).filter(Boolean);
+    return lines.length>1?lines:[t.replace(/^\s*[-•*]\s*/,'').trim()];
+  }
+  if(Array.isArray(v))return v.flatMap(itemText);
+  if(isObj(v)){
+    const direct=itemText(v);if(direct.length&&TEXTK.some(k=>Object.keys(v).some(q=>nk(q)===k)))return direct;
+    return Object.values(v).flatMap(x=>typeof x==='string'||typeof x==='number'||Array.isArray(x)||isObj(x)?itemText(x):[]);
+  }
+  return [String(v)];
+}
+function emptyVal(v){return v==null||(typeof v==='string'&&!v.trim())||(Array.isArray(v)&&!v.flatMap(itemText).length);}
+// "S": "C/C: ...\nP/I: ..." 같은 글자 덩어리에서 항목 뽑기
+function parseSText(t){
+  const out={};let cur=null;
+  const lab=/^\s*(?:[-•*]\s*)?(C\/C|CC|Chief complaint|Onset|P\/I|PI|Present illness|P\/Hx|PMHx|PMH|Meds?|Medication|Allergy|S\/Hx|SHx|F\/Hx|FHx|ROS)\s*[:：]\s*(.*)$/i;
+  String(t||'').split(/\r?\n/).forEach(l=>{const m=l.match(lab);
+    if(m){const f=fieldOf(m[1])||({medication:'meds'})[nk(m[1])];cur=f;if(f){out[f]=out[f]||[];if(m[2].trim())out[f].push(m[2].trim());}return;}
+    if(/^\s*[SOAP]\s*\)/.test(l)){cur=null;return;}
+    if(cur&&l.trim()){out[cur]=out[cur]||[];out[cur].push(l.replace(/^\s*[-•*]\s*/,'').trim());}});
+  return out;
+}
+function h6119Norm(j){
+  if(!isObj(j))return j;
+  // 한 겹 감싼 경우 {"soap": {...}} 이고 바깥에 SOAP 항목이 없을 때
+  const topHas=Object.keys(j).some(k=>{const f=fieldOf(k);return f&&f!=='a'&&!emptyVal(j[k]);});
+  const srcs=[j];
+  Object.keys(j).forEach(k=>{if(!CONT.includes(nk(k)))return;const v=j[k];
+    if(isObj(v)){srcs.push(v);Object.keys(v).forEach(k2=>{if(CONT.includes(nk(k2))&&isObj(v[k2]))srcs.push(v[k2]);});}
+    else if(typeof v==='string'&&/C\/C|CC|P\/I|PI\s*[:：]/i.test(v)){const ps=parseSText(v);srcs.push(ps);}
+    else if(Array.isArray(v)&&v.every(x=>typeof x==='string')&&v.some(x=>/^\s*(C\/C|P\/I)\s*[:：]/i.test(x))){srcs.push(parseSText(v.join('\n')));}
+  });
+  Object.keys(ALIAS).forEach(f=>{
+    const cur=j[f];
+    const curList=toList(cur);
+    let pick=null;
+    for(const src of srcs){
+      const kk=Object.keys(src).filter(k=>fieldOf(k)===f);
+      // 표준 키가 내용이 있으면 우선, 없으면 다른 이름
+      kk.sort((a,b)=>(a===f?-1:0)-(b===f?-1:0));
+      for(const k of kk){const lst=toList(src[k]);if(lst.length){pick={src,k,lst};break;}}
+      if(pick)break;
+    }
+    if(!pick){ if(cur!==undefined&&!Array.isArray(cur)) j[f]=curList; return; }
+    if(f==='o'||f==='a'||f==='p'){
+      // 근거(quote) 확인이 필요한 칸: 원래 객체 모양 유지. 표준 키가 비었을 때만 다른 이름에서 가져옴
+      if(Array.isArray(cur)&&cur.length)return;
+      const v=pick.src[pick.k];
+      if(Array.isArray(v))j[f]=v;else if(typeof v==='string'&&v.trim())j[f]=[];
+      return;
+    }
+    if(f==='dx'){
+      if(Array.isArray(cur)&&cur.length){j.dx=cur.map(normDx).filter(Boolean);return;}
+      const v=pick.src[pick.k];
+      if(Array.isArray(v))j.dx=v.map(normDx).filter(Boolean);
+      return;
+    }
+    j[f]=pick.lst.map(x=>typeof x==='string'?x:(x&&x.line)||'').filter(x=>String(x).trim());
+  });
+  if(Array.isArray(j.dx))j.dx=j.dx.map(normDx).filter(Boolean);
+  return j;
+}
+function normDx(d){
+  if(typeof d==='string'){const ro=/^\s*(?:#\s*)?(?:r\/o|rule out)\b/i.test(d);const code=(d.match(/\b([A-Z]\d{2}(?:\.\d{1,4})?)\b/)||[])[1]||'';return {dx:d.replace(/\s*\(\s*[A-Z]\d{2}(?:\.\d{1,4})?\s*\)\s*$/,''),kcd:code,ro:ro,src:'ai'};}
+  if(!isObj(d))return null;
+  const g=names=>{for(const n of names){const k=Object.keys(d).find(q=>nk(q)===n);if(k&&d[k]!=null&&d[k]!=='')return d[k];}return undefined;};
+  const name=g(['dx','name','diagnosis','disease','term']);
+  const code=g(['kcd','code','kcdcode','icd','icd10']);
+  let ro=g(['ro','ruleout','isro','rulout']);
+  if(typeof ro==='string')ro=/^(true|yes|y|1|r\/o)$/i.test(ro.trim());
+  const src=g(['src','source']);
+  const o=Object.assign({},d,{dx:name!=null?String(name):(d.dx||''),kcd:code!=null?String(code):(d.kcd||''),ro:!!ro||/^\s*(?:#\s*)?(?:r\/o|rule out)\b/i.test(String(name||''))});
+  if(src!=null)o.src=src;
+  return (o.dx||o.kcd)?o:null;
+}
+window.h6119Norm=h6119Norm;
+try{const _b=cvEmrBuild;cvEmrBuild=function(j,L,T){try{h6119Norm(j);}catch(e){console.warn('h6119 norm',e);}const r=_b.apply(this,arguments);try{if(r&&typeof r.text==='string')r.text=h6119ChartClean(r.text);}catch(_){}return r;};}catch(_){} // v61.19: 차팅 문체 정리는 카드 표시 전(코드 적용 전)에
+
+// ---- 차팅 문체: (의사 언급)·(환자 진술) 같은 꼬리표와 줄끝 "~라고 함" 정리 ----
+const META=/\s*[\(（]\s*(?:의사|환자|보호자|Dr\.?|doctor|patient)\s*(?:가|이)?\s*(?:언급|기술|반영|설명|기록|진술|호소|말함|발언|stated|mentioned|reported|said)\s*[\)）]/gi;
+const META2=/\s*[\(（]\s*(?:의사가\s*(?:기술|언급|반영|설명)함?|환자가\s*(?:진술|호소|설명)함?|보호자가\s*진술함?)\s*[\)）]/g;
+const META_BARE=/(?:^|\s)(?:의사가\s*(?:기술|언급|반영)함|환자가\s*(?:진술|호소)함)\.?(?=\s|$)/g;
+function hearsay(l){
+  // 줄 끝(또는 문장 끝)의 "~라고 함" 류를 짧은 차팅 종결로
+  const rules=[
+    [/한다고\s*(?:함|합니다|함\.)/g,'함'],
+    [/된다고\s*함/g,'됨'],
+    [/없다고\s*함/g,'없음'],
+    [/있다고\s*함/g,'있음'],
+    [/됐다고\s*함/g,'됐음'],
+    [/했다고\s*함/g,'했음'],
+    [/였다고\s*함/g,'였음'],
+    [/았다고\s*함/g,'았음'],
+    [/었다고\s*함/g,'었음'],
+    [/됐다고\s*함/g,'됐음'],
+    [/다고\s*함/g,'음'],
+    [/이라고\s*함/g,'임'],
+    [/라고\s*함/g,'임'],
+    [/(?:이)?라고\s*하고/g,'이며'],
+    [/다고\s*하고/g,'고']
+  ];
+  // 문장 끝에서만: 뒤에 문장부호/줄끝/쉼표 정도
+  return l.replace(/(한다고|된다고|없다고|있다고|됐다고|했다고|였다고|았다고|었다고|다고|이라고|라고)\s*(?:함|합니다)(?=\s*(?:[.。,，;；]|$))/g,(m,stem)=>{
+    if(stem==='한다고')return '함';
+    if(stem==='된다고')return '됨';
+    if(stem==='없다고')return '없음';
+    if(stem==='있다고')return '있음';
+    if(stem==='이라고'||stem==='라고')return '임';
+    return stem.slice(0,-2)+'음'; // 했다고 → 했음, 됐다고 → 됐음, 갔다고 → 갔음
+  });
+}
+function h6119ChartClean(t){
+  return String(t==null?'':t).split('\n').map(l=>{
+    let x=l.replace(META,'').replace(META2,'').replace(META_BARE,'');
+    if(/[가-힣]/.test(x)){x=hearsay(x);x=x.replace(/(이라고|라고)\s*하고(?=\s*[,，])/g,'이며').replace(/다고\s*하고(?=\s*[,，])/g,'고');}
+    return x.replace(/[ \t]{2,}/g,' ').replace(/\s+([,.])/g,'$1').replace(/[ \t]+$/,'');
+  }).join('\n');
+}
+window.h6119ChartClean=h6119ChartClean;
+try{const _c=h6110CleanSoap;h6110CleanSoap=function(t){return h6119ChartClean(_c.apply(this,arguments));};window.h6110CleanSoap=h6110CleanSoap;}catch(_){}
+// v61.19: 카드 표시 뒤에 글상자를 다시 쓰면 상병코드 적용이 건너뛰어질 수 있어, 정리는 h6110CleanSoap 단계에서만 함
+
+// ---- A) 전부 r/o 이면 첫 번째(가장 가능성 높은) 진단을 # 로 ----
+function h6119Primary(lines){
+  const L=(lines||[]).slice();
+  const isRo=l=>/^\s*(?:#\s*)?(?:r\/o|rule out)\b/i.test(String(l||''));
+  const isDx=l=>/^\s*(?:#|r\/o|rule out)\b/i.test(String(l||''));
+  const hasPrimary=L.some(l=>/^\s*#/.test(l)&&!isRo(l));
+  if(hasPrimary)return L;
+  const i=L.findIndex(l=>isDx(l)&&isRo(l));
+  if(i<0)return L;
+  const name=String(L[i]).replace(/^\s*(?:#\s*)?(?:r\/o|rule out)\s*/i,'').trim();
+  if(!name)return L;
+  L.splice(i,1);L.unshift('# '+name);
+  return L;
+}
+window.h6119Primary=h6119Primary;
+try{const _l=h613Lines;h613Lines=function(){const out=_l.apply(this,arguments);try{return h6119Primary(out);}catch(_){return out;}};}catch(_){}
+
+// ---- 프롬프트 ----
+const H6119_RULES=' FINAL EMR charting rules (v61.19):'
+ +' Write clean, direct, concise real EMR charting of the symptoms themselves. NEVER write meta-attribution labels such as (의사 언급), (의사 기술), (의사 반영), (의사 설명), (의사 기록), (환자 진술), (환자 호소), (환자 설명), (보호자 진술), 의사가 기술함, or 환자가 진술함.'
+ +' NEVER end lines with repetitive hearsay such as ~라고 함, ~했다고 함, ~한다고 함, ~라고 하고. State the symptom directly in charting style, for example: "손발 저림·시림 지속됨", "발바닥 통증 호전, 현재 발등·발목으로 저림·찌릿한 통증 진행", "취침 시 장딴지 저림", "약 복용 시 일부 호전".'
+ +' Summarize the symptoms in the way that best fits an EMR chart: group related symptoms, keep the course (onset, change, current state), and drop conversational filler.'
+ +' A): when the dialogue supports a most likely diagnosis, list that single most likely primary diagnosis FIRST with # (example format: # Diabetic polyneuropathy (G63.2)), then reasonable differential diagnoses with r/o (example format: r/o Lumbar radiculopathy (M54.16)). Do NOT downgrade every diagnosis to r/o when one diagnosis is clearly the most likely from the symptoms and history. In the dx array, set ro=false for that one most likely primary diagnosis and ro=true only for the differentials, and put the primary diagnosis first. If the doctor explicitly stated a diagnosis, keep the doctor wording and certainty. This is a documentation aid only: the clinician reviews and confirms everything, and the app does not make the diagnosis. Never invent a diagnosis, examination finding, imaging finding, or KCD code that has no basis in the dialogue. If O), A) or P) has no clinical basis in the dialogue, leave that section blank.'
+ +' JSON shape: put cc and pi at the TOP LEVEL of the JSON object as arrays of strings. Do not nest them under "S", "subjective" or "soap", do not rename the keys (not "C/C", "CC", "P/I", "PI", "chief_complaint", "present_illness"), and do not return cc or pi as a single string or as objects. Always fill cc and pi when the patient described symptoms.';
+try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments)+H6119_RULES;};}catch(_){}
+})();
 </script>
 </body>
 </html>
