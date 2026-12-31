@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.16 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.17 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -64,6 +64,7 @@ details.card>summary::-webkit-details-marker{display:none}
 .prov-anthropic .prov-hdr{background:linear-gradient(135deg,#d97706,#b45309)}
 .prov-openrouter .prov-hdr{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
 .prov-meta .prov-hdr{background:linear-gradient(135deg,#0866ff,#00c2ff)}
+.prov-cerebras .prov-hdr{background:linear-gradient(135deg,#f97316,#facc15)}
 .tag-cost{background:rgba(255,255,255,.08);color:#a3b3c9;font-family:'JetBrains Mono',monospace;font-size:8px}
 .tag-vis{background:#0ea5e9;color:#fff}.tag-free{background:#22c55e;color:#000}
 .model-cb{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;background:var(--surface2);border-radius:3px;cursor:pointer;font-size:10px;border:1.5px solid transparent;white-space:nowrap}
@@ -647,7 +648,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.16</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.17</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -1072,6 +1073,12 @@ const PROVIDERS = {
 };
 
 // OpenRouter — 키 하나로 쓰는 추천 10종 (2026-12-02 카탈로그 확인분, 전부 실호출 확인). 이름의 $입력/출력 = 1M 토큰당
+PROVIDERS.cerebras={name:'⚡ Cerebras 초고속',color:'cerebras',apiType:'openai',baseUrl:'https://api.cerebras.ai/v1',keyId:'cerebras',models:[
+  {id:'cb-gptoss120',name:'GPT-OSS 120B ★ 추천 (초고속)',m:'gpt-oss-120b',tag:'best',vis:false},
+  {id:'cb-qw3827',name:'Qwen 3.8 27B ⚡',m:'qwen-3.8-27b',tag:'fast',vis:false},
+  {id:'cb-inkling2s',name:'Inkling 2 Small',m:'inkling-2-small',tag:'fast',vis:false},
+]};
+
 PROVIDERS.openrouter={name:'🌐 OpenRouter (추천 10종 · 클릭해서 펼치기)',collapsed:true,color:'openrouter',apiType:'openai',baseUrl:'https://openrouter.ai/api/v1',keyId:'openrouter',models:[
   {id:'or-dsv41f',name:'DeepSeek V4.1 Flash (1017) $0.02/0.2',m:'deepseek/deepseek-v4.1-flash-1017',tag:'best',vis:true,re:true},
   {id:'or-solarm45',name:'Upstage Solar Mini 4.5 한국산 $0.01/0.04',m:'upstage/solar-mini-4-5',tag:'fast'},
@@ -1095,6 +1102,7 @@ function costTag(m){const w=estCost(m);if(w===null)return '';if(w===0)return '<s
 
 const API_KEYS_CONFIG = [
   {id:'gemini',label:'💎 Gemini — ⭐ 이것 하나로 SOAP + 음성인식 + 이미지',placeholder:'AIza...'},
+  {id:'cerebras',label:'⚡ Cerebras 키 (초고속 SOAP·번역 · 선택) · <a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">키 받기</a>',placeholder:'csk-...'},
   {id:'deepseek',label:'💰 DeepSeek — 가장 싼 고품질 SOAP',placeholder:'sk-...'},
   {id:'anthropic',label:'🧠 Claude',placeholder:'sk-ant-...'},
   {id:'xai',label:'🤖 xAI (Grok) — 텍스트 + Grok Imagine',placeholder:'xai-...'},
@@ -1332,7 +1340,7 @@ async function importSettings(e){
 
 // ===== 구버전 잔재 청소 (v42 이하: Cerebras·Groq·NovelAI 키, 삭제된 회사의 커스텀 모델) =====
 function purgeLegacy(){
-  ['cerebras','novelai'].forEach(k=>localStorage.removeItem('soap_key_'+k)); /* v61.8: Groq 키 다시 사용 (purgeLegacy 가 지우던 것 중단) */ /* v61.1: OpenAI 키 다시 사용 */
+  ['novelai'].forEach(k=>localStorage.removeItem('soap_key_'+k)); /* v61.17: Cerebras 키 다시 사용 */ /* v61.8: Groq 키 다시 사용 (purgeLegacy 가 지우던 것 중단) */ /* v61.1: OpenAI 키 다시 사용 */
   localStorage.removeItem('soap_models_live'); // v47 이하 모델 캐시
   localStorage.removeItem('soap_models_live_v48'); // v48 캐시(옛 Grok 4.6·GPT 목록 포함) 버림
   if(localStorage.getItem('soap_stt_engine')&&/^(gpt|openai)$/.test(localStorage.getItem('soap_stt_engine'))) /* v61.8: openai-stt 선택은 유지 */localStorage.removeItem('soap_stt_engine');
@@ -1635,6 +1643,7 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
     const body={model:modelInfo.m,messages};
     body.max_tokens=2000;
     // DeepSeek V4/V4.1: 기본이 thinking(high) → 2000토큰을 추론에 다 씀. SOAP은 non-thinking으로 충분·빠름·저렴
+    if(provKey==='cerebras'){body.max_tokens=8000;} // v61.17: 추론 토큰 몫까지 여유
     if(provKey==='deepseek'){
       if(/reasoner|r1/i.test(modelInfo.m)){
         body.max_tokens=8000; // DeepSeek Reasoner(R1): reasoning_content는 무시하고 content만 파싱, 충분한 출력 한도
@@ -1661,11 +1670,19 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
       r=await fetchWithTimeout(`${prov.baseUrl}/chat/completions`,{method:'POST',headers:hdrs,body:JSON.stringify(slim)},TIMEOUT.text,signal);
       d=await r.json().catch(()=>({error:{message:'HTTP '+r.status+' (JSON 아님)'}}));
     }
+    if(provKey==='cerebras'&&(!r.ok||d.error)){ // v61.17: Cerebras 오류를 쉬운 한국어로
+      const cm=String((d.error&&(d.error.message||d.error))||d.message||'');
+      const ko=r.status===401||r.status===403?'⚡ Cerebras 키가 올바르지 않거나 권한이 없어요 — ⚙️ 세팅 1단계에서 Cerebras 키를 다시 넣어 주세요'
+        :r.status===404?'⚡ Cerebras 모델을 찾을 수 없어요 ('+modelInfo.m+') — 🔄 모델 목록 새로고침 후 다른 모델을 골라 주세요'
+        :r.status===429?'⚡ Cerebras 사용 한도를 넘었어요 — 잠시 뒤 다시 시도하거나 다른 AI를 골라 주세요'
+        :r.status===402||/credit|balance|payment|quota/i.test(cm)?'⚡ Cerebras 잔액(크레딧)이 부족해요 — cloud.cerebras.ai 에서 확인해 주세요'
+        :'⚡ Cerebras 오류 (HTTP '+r.status+')'+(cm?': '+cm.slice(0,120):'');
+      throw new Error(ko);}
     if(d.error)throw new Error((d.error.message||JSON.stringify(d.error))+(r.status>=500?' — 서버 오류(HTTP '+r.status+'). 🔄 모델 갱신으로 모델 ID가 바뀌었는지 확인':''));
     // <think> 태그 제거 (reasoning 모델 대응)
     const msg=d.choices?.[0]?.message||{};
     let result=(typeof msg.content==='string'?msg.content:Array.isArray(msg.content)?msg.content.map(x=>x.text||'').join('\n'):'')||'';
-    result=result.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
+    result=result.replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/^\s*<think>[\s\S]*$/i,'').trim();
     if(!result&&d.choices?.[0]?.finish_reason==='length')throw new Error('reasoning이 토큰 한도 소진 — max_tokens 부족');
     if(!result)throw new Error('빈 응답 (reasoning 파라미터 확인 필요)');
     return result;
@@ -4520,9 +4537,9 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.16 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.17 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
-  ['gemini','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
+  ['gemini','cerebras','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
 function h61Gate(show){let g=document.getElementById('h61Gate');
   if(!show){if(g)g.remove();return;}
@@ -4567,7 +4584,7 @@ function h61SetupUi(){
     const wrap=document.getElementById('apiWrap');
     if(wrap&&!document.getElementById('h61ClearKeys')){const b=document.createElement('button');b.id='h61ClearKeys';b.className='btn-sm';b.type='button';b.textContent='🗑 키 지우기';b.style.cssText='margin-top:8px;border-color:#ef4444;color:#fca5a5';b.onclick=h61ClearKeys;wrap.parentElement.insertBefore(b,wrap.nextSibling);}
     // 키 칸: Gemini · Claude · Grok · OpenRouter 만
-    if(wrap){[...wrap.children].forEach(c=>{const inp=c.querySelector('input[id^="key_"],input[data-key],input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&!['gemini','openai','meta','xai','anthropic','deepseek','openrouter','nari','groq','el'].includes(id))c.style.display='none';});}
+    if(wrap){[...wrap.children].forEach(c=>{const inp=c.querySelector('input[id^="key_"],input[data-key],input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&!['gemini','cerebras','openai','meta','xai','anthropic','deepseek','openrouter','nari','groq','el'].includes(id))c.style.display='none';});}
   }
   // 표시 이름 설정 + 사용량
   const set=document.getElementById('setCard');
@@ -4589,7 +4606,7 @@ function h61SetupUi(){
   try{
     if(PROVIDERS.openrouter)PROVIDERS.openrouter.models=PROVIDERS.openrouter.models.filter(m=>/^(google|anthropic|x-ai)\//.test(m.m));
     document.querySelectorAll('#modelList .model-cb').forEach(l=>{const pid=l.dataset.pid;const prov=l.closest('.provider');
-      if(!['gemini','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
+      if(!['gemini','cerebras','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
       if(pid==='openrouter'){const ok=PROVIDERS.openrouter.models.some(m=>m.id===l.dataset.mid);if(!ok){const cb=l.querySelector('input');if(cb)cb.checked=false;l.style.display='none';}}});
   }catch(_){}
   h61PaintUse();
@@ -4600,8 +4617,8 @@ window.addEventListener('load',()=>{setTimeout(()=>{try{h61SetupUi();}catch(e){c
 
 // ===== v61.1 원내용: 모델 직접 추가 · 의료 그림 만들기 · OpenAI 키 · OpenRouter 모델 고르기 · 모델 목록 자동 갱신(24시간) =====
 (function(){
-const H611_PROV=[['gemini','Gemini'],['openai','OpenAI (GPT)'],['meta','Meta Muse'],['xai','Grok'],['anthropic','Claude'],['deepseek','DeepSeek'],['openrouter','OpenRouter']];
-const H611_KEY={'gemini':'gemini','openai':'openai','meta':'meta','xai':'xai','anthropic':'anthropic','deepseek':'deepseek','openrouter':'openrouter'};
+const H611_PROV=[['gemini','Gemini'],['cerebras','Cerebras 초고속'],['openai','OpenAI (GPT)'],['meta','Meta Muse'],['xai','Grok'],['anthropic','Claude'],['deepseek','DeepSeek'],['openrouter','OpenRouter']];
+const H611_KEY={'gemini':'gemini','cerebras':'cerebras','openai':'openai','meta':'meta','xai':'xai','anthropic':'anthropic','deepseek':'deepseek','openrouter':'openrouter'};
 const H611_ORV=['google','anthropic','x-ai','openai','qwen','nvidia','deepseek','z-ai','moonshotai','mistralai']; /* v61.7: 가성비 회사 추가 */
 function h611ls(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(_){return d;}}
 function h611set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
@@ -4651,6 +4668,7 @@ async function h611FetchProv(pid){
     let url,hd={};
     if(pid==='gemini'){url='https://generativelanguage.googleapis.com/v1beta/models?pageSize=200';hd={'x-goog-api-key':key};}
     if(pid==='openai'){url='https://api.openai.com/v1/models';hd={'Authorization':'Bearer '+key};}
+    if(pid==='cerebras'){url='https://api.cerebras.ai/v1/models';hd={'Authorization':'Bearer '+key};}
     if(pid==='meta'){url='https://api.meta.ai/v1/models';hd={'Authorization':'Bearer '+key};}
     if(pid==='xai'){url='https://api.x.ai/v1/models';hd={'Authorization':'Bearer '+key};}
     if(pid==='anthropic'){url='https://api.anthropic.com/v1/models?limit=100';hd={'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};}
@@ -4745,7 +4763,7 @@ cvmOpts=function(k){let o=_cvmOpts611.apply(this,arguments);
 function h611SoapFilter(){
   try{}catch(_){}
   document.querySelectorAll('#modelList .model-cb').forEach(l=>{const pid=l.dataset.pid;const prov=l.closest('.provider');
-    if(!['gemini','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
+    if(!['gemini','cerebras','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)){if(prov)prov.style.display='none';return;}
     if(prov)prov.style.display='';
     if(pid==='openrouter'){const mm=(PROVIDERS.openrouter.models.find(m=>m.id===l.dataset.mid)||{}).m||'';const ok=H611_ORV.includes(mm.split('/')[0]);if(!ok){const cb=l.querySelector('input');if(cb)cb.checked=false;l.style.display='none';}else l.style.display='';}});
 }
@@ -4873,7 +4891,7 @@ function h611SetupUi(){
   const api=document.getElementById('apiCard');if(api){const ib=api.querySelector('.info-box');if(ib&&!/OpenAI/.test(ib.textContent))ib.innerHTML=ib.innerHTML.replace('Claude · Grok · OpenRouter','GPT · Meta Muse · Grok · Claude · OpenRouter');}
   // 키 지우기에 OpenAI 포함
   const cb=document.getElementById('h61ClearKeys');if(cb)cb.onclick=()=>{if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
-    ['gemini','anthropic','xai','openai','openrouter','gtrans','deepseek','meta','nari','groq','el','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
+    ['gemini','cerebras','anthropic','xai','openai','openrouter','gtrans','deepseek','meta','nari','groq','el','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});location.reload();};
   // 직접 추가 모델 칸 (기존 🔧 칸을 회사·용도별로)
   const cbox=document.getElementById('customBox');
   if(cbox&&!document.getElementById('h611CmUse')){
@@ -5777,7 +5795,7 @@ function h617AppendConv(text){
 }
 
 // ---- 2. 7개 제공자 전체 모델 자동 최신화 (12시간 캐시 + 키 저장 시 즉시 + 1클릭 버튼) ----
-const H617_PROVS=['gemini','openai','meta','xai','anthropic','deepseek','openrouter'];
+const H617_PROVS=['gemini','cerebras','openai','meta','xai','anthropic','deepseek','openrouter'];
 const H617_ML_KEY='soap_h611_models';
 const H617_STALE_MS=12*60*60*1000; // 12시간
 const H617_NOTCHAT=/(realtime|audio|tts|transcri|whisper|embed|rerank|moderation|image|imagen|veo|sora|video|search|codex|computer|robotic|guard|learnlm|gemma|live|native|batc|preview-tts|lyria|nano-banana|deep-research|ocr)/i;
@@ -5810,6 +5828,7 @@ async function h617FetchOne(pid){
   if(!key)return null;
   let url='',hd={};
   if(pid==='gemini'){url='https://generativelanguage.googleapis.com/v1beta/models?pageSize=200';hd={'x-goog-api-key':key};}
+  else if(pid==='cerebras'){url='https://api.cerebras.ai/v1/models';hd={'Authorization':'Bearer '+key};}
   else if(pid==='openai'){url='https://api.openai.com/v1/models';hd={'Authorization':'Bearer '+key};}
   else if(pid==='meta'){url='https://api.meta.ai/v1/models';hd={'Authorization':'Bearer '+key};}
   else if(pid==='xai'){url='https://api.x.ai/v1/models';hd={'Authorization':'Bearer '+key};}
@@ -6415,8 +6434,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.16';
-  if(!document.title.includes('v61.16'))document.title='비누제조기 v61.16 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.17';
+  if(!document.title.includes('v61.17'))document.title='비누제조기 v61.17 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -6461,7 +6480,7 @@ function h619Settings(){
   h619TrOptions();
   const vc=$('voiceCard');const sum=vc&&vc.querySelector('.card-hdr span:nth-child(2)');if(sum)sum.textContent='1 받아쓰기(한국인 환자) · 2 외국인 통역';
 }
-const H619_OPTS=[['auto','자동 (추천 — 가진 키로 안 끊기게 자동 전환)'],['groq','⚡ Groq (무료 · 초고속 실시간 통역)'],['openai','🤖 OpenAI (GPT-4o-mini / 기존 GPT 키)'],['deepseek','💰 DeepSeek (초저렴)'],['anthropic','🧠 Claude'],['xai','⚡ Grok'],['meta','✨ Meta Muse'],['openrouter','🌐 OpenRouter'],['google','Google 번역 (Cloud Translation API)'],['gemini','💎 Gemini']];
+const H619_OPTS=[['auto','자동 (추천 — 가진 키로 안 끊기게 자동 전환)'],['cerebras','⚡ Cerebras 초고속 (SOAP·번역)'],['groq','⚡ Groq (무료 · 초고속 실시간 통역)'],['openai','🤖 OpenAI (GPT-4o-mini / 기존 GPT 키)'],['deepseek','💰 DeepSeek (초저렴)'],['anthropic','🧠 Claude'],['xai','⚡ Grok'],['meta','✨ Meta Muse'],['openrouter','🌐 OpenRouter'],['google','Google 번역 (Cloud Translation API)'],['gemini','💎 Gemini']];
 function h619TrOptions(){
   const sel=$('cvTrEng');if(!sel)return;
   if(!sel.dataset.h619){sel.dataset.h619='1';
@@ -6469,15 +6488,15 @@ function h619TrOptions(){
     sel.innerHTML=H619_OPTS.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
     sel.value=H619_OPTS.some(o=>o[0]===cur)?cur:'auto';if(sel.value!==cur){CV.cfg.trEng='auto';}
   }
-  if(!$('h619TrNote')){const n=document.createElement('div');n.id='h619TrNote';n.textContent='자동: 넣어 둔 키 중 빠른 순서로 (Groq → OpenAI → DeepSeek → Google 번역 → OpenRouter → Meta Muse → Grok → Claude → Gemini). 한 엔진이 한도 초과·오류로 안 되면 다음 엔진으로 자동 전환됩니다. Groq 키 하나로 무료 받아쓰기 + 무료 통역 둘 다 됩니다.';
+  if(!$('h619TrNote')){const n=document.createElement('div');n.id='h619TrNote';n.textContent='자동: 넣어 둔 키 중 빠른 순서로 (Cerebras → Groq → OpenAI → DeepSeek → Google 번역 → OpenRouter → Meta Muse → Grok → Claude → Gemini). 한 엔진이 한도 초과·오류로 안 되면 다음 엔진으로 자동 전환됩니다. Groq 키 하나로 무료 받아쓰기 + 무료 통역 둘 다 됩니다.';
     const row=$('cvTrRow');if(row&&row.parentElement)row.parentElement.insertBefore(n,row.nextSibling);}
 }
 
 // ---------------- 통역 여러 엔진 ----------------
-const H619_ORDER=['groq','openai','deepseek','google','openrouter','meta','xai','anthropic','gemini'];
-const H619_LAB={groq:'⚡ Groq',openai:'🤖 OpenAI',deepseek:'💰 DeepSeek',google:'🌐 Google 번역',openrouter:'🌐 OpenRouter',meta:'✨ Meta Muse',xai:'⚡ Grok',anthropic:'🧠 Claude',gemini:'💎 Gemini'};
-const H619_MODEL={groq:'llama-3.3-70b-versatile',openai:'gpt-4o-mini',deepseek:'deepseek-chat',openrouter:'deepseek/deepseek-v4.1-flash-1017',meta:'muse-ember-1.0',xai:'grok-4.7',anthropic:'claude-haiku-5-5'};
-const H619_URL={groq:'https://api.groq.com/openai/v1/chat/completions',openai:'https://api.openai.com/v1/chat/completions',deepseek:'https://api.deepseek.com/v1/chat/completions',openrouter:'https://openrouter.ai/api/v1/chat/completions',meta:'https://api.meta.ai/v1/chat/completions',xai:'https://api.x.ai/v1/chat/completions'};
+const H619_ORDER=['cerebras','groq','openai','deepseek','google','openrouter','meta','xai','anthropic','gemini'];
+const H619_LAB={cerebras:'⚡ Cerebras 초고속',groq:'⚡ Groq',openai:'🤖 OpenAI',deepseek:'💰 DeepSeek',google:'🌐 Google 번역',openrouter:'🌐 OpenRouter',meta:'✨ Meta Muse',xai:'⚡ Grok',anthropic:'🧠 Claude',gemini:'💎 Gemini'};
+const H619_MODEL={cerebras:'gpt-oss-120b',groq:'llama-3.3-70b-versatile',openai:'gpt-4o-mini',deepseek:'deepseek-chat',openrouter:'deepseek/deepseek-v4.1-flash-1017',meta:'muse-ember-1.0',xai:'grok-4.7',anthropic:'claude-haiku-5-5'};
+const H619_URL={cerebras:'https://api.cerebras.ai/v1/chat/completions',groq:'https://api.groq.com/openai/v1/chat/completions',openai:'https://api.openai.com/v1/chat/completions',deepseek:'https://api.deepseek.com/v1/chat/completions',openrouter:'https://openrouter.ai/api/v1/chat/completions',meta:'https://api.meta.ai/v1/chat/completions',xai:'https://api.x.ai/v1/chat/completions'};
 const H619={last:null,cool:{}};
 function h619Has(p){if(p==='google')return !!(key('gtrans')||key('gemini'));return !!key(p);}
 function h619Mode(){let m=(CV.cfg&&CV.cfg.trEng)||'auto';if(m==='gtrans')m='google';return m;}
@@ -6518,7 +6537,9 @@ async function h619LLM(p,sys,text){
   }
   const k=key(p);if(!k)throw h619Err(p,401,'키 없음');
   const d=await h619Post(H619_URL[p],{'Authorization':'Bearer '+k},{model:H619_MODEL[p],temperature:0,messages:[{role:'system',content:sys},{role:'user',content:text}]},p);
-  const c=d.choices&&d.choices[0]&&d.choices[0].message;return h619Clean(c&&(typeof c.content==='string'?c.content:(Array.isArray(c.content)?c.content.map(x=>x.text||'').join(''):'')));
+  const c=d.choices&&d.choices[0]&&d.choices[0].message;let ct=c&&(typeof c.content==='string'?c.content:(Array.isArray(c.content)?c.content.map(x=>x.text||'').join(''):''));
+  if(p==='cerebras')ct=String(ct||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/^\s*<think>[\s\S]*$/i,'');
+  return h619Clean(ct);
 }
 async function h619Google(text,target,source){
   text=redact(String(text||'').trim());
@@ -7309,14 +7330,14 @@ function koReason(e){
   if(k==='nokey')return 'WaveSpeed 키가 없어요';
   if(s===401||s===403)return 'WaveSpeed 키가 올바르지 않아요';
   const msg=String((e&&e.message)||'');
-  if(s===402||/balance|credit|insufficient|quota|fund/i.test(msg))return 'WaveSpeed 잔액(크레딧)이 부족해요 (충전 후 다시 시도)'; // v61.16: 잔액 부족이 400 으로 오기도 함
+  if(s===402||/balance|credit|insufficient|quota|fund/i.test(msg))return 'WaveSpeed 잔액(크레딧)이 부족해요 (충전 후 다시 시도)'; // v61.17: 잔액 부족이 400 으로 오기도 함
   if(s===429)return 'WaveSpeed 사용 한도를 넘었어요';
   if(k==='timeout')return 'WaveSpeed 응답이 너무 늦어요';
   if(k==='net')return 'WaveSpeed에 연결하지 못했어요 (인터넷 또는 접속 차단)';
   if(k==='failed')return 'WaveSpeed 음성 만들기가 실패했어요';
   if(k==='noaudio')return 'WaveSpeed가 소리 파일을 주지 않았어요';
   if(k==='play')return 'WaveSpeed 소리를 재생하지 못했어요';
-  if(s===400){const m=msg.trim();if(m&&!/^HTTP\s*400$/i.test(m))return 'WaveSpeed 요청 오류 (400): '+(m.length>80?m.slice(0,80)+'…':m);} // v61.16
+  if(s===400){const m=msg.trim();if(m&&!/^HTTP\s*400$/i.test(m))return 'WaveSpeed 요청 오류 (400): '+(m.length>80?m.slice(0,80)+'…':m);} // v61.17
   return 'WaveSpeed 오류'+(s?' ('+s+')':'');
 }
 async function jfetch(url,opt,ms,sig){
@@ -7459,7 +7480,7 @@ function mount(){
   const use=()=>{if(CV&&CV.cfg){CV.cfg.ttsEng='wavespeed';try{cvSave();}catch(_){}}syncSel();};
   box.querySelector('#h6113WsUse').onclick=()=>{use();wsStat(wsKey()?'✓ 이제 WaveSpeed Qwen3 음성으로 읽습니다':'WaveSpeed 키를 먼저 넣어 주세요 (키 없으면 다른 음성으로 읽음)',wsKey()?'ok':'err');};
   box.querySelector('#h6113WsTest').onclick=()=>{use();try{ttsUnlock();}catch(_){}ttsSpeak('안녕하세요. 어디가 불편해서 오셨어요?','ko-KR');};
-  // v61.16: 💰 잔액 확인 (읽기 전용 · 무료)
+  // v61.17: 💰 잔액 확인 (읽기 전용 · 무료)
   const balBtn=box.querySelector('#h6113WsBal');
   if(balBtn)balBtn.onclick=async()=>{
     const key=wsKey();
@@ -7493,8 +7514,8 @@ function css(){if($('h6113Css'))return;const st=document.createElement('style');
  '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
  '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
  document.head.appendChild(st);}
-function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.16')sm.textContent='v61.16';
-  if(!/v61\.16/.test(document.title))document.title='비누제조기 v61.16 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.17')sm.textContent='v61.17';
+  if(!/v61\.16/.test(document.title))document.title='비누제조기 v61.17 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
 function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
@@ -7502,12 +7523,12 @@ window.__h6113={lang:wsLang,synth:h6113WsSynth,key:wsKey,voice:wsVoice,style:wsS
 })();
 
 
-// ===== v61.16: ⚙️ 세팅을 1→2→3→4 단계 순서로 (처음 보는 사람도 순서대로) =====
+// ===== v61.17: ⚙️ 세팅을 1→2→3→4 단계 순서로 (처음 보는 사람도 순서대로) =====
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const STEPS=[
- ['h6116Step1','1단계 · 필수 (처음 한 번)','🔑 AI 키 넣기 (Gemini 키)','환자 말 받아쓰기·번역·SOAP 만들기에 꼭 필요한 키입니다. 이 브라우저에만 저장됩니다.'],
+ ['h6116Step1','1단계 · 필수 (처음 한 번)','🔑 AI 키 넣기 (Gemini 키 · ⚡ Cerebras 선택)','환자 말 받아쓰기·번역·SOAP 만들기에 꼭 필요한 키입니다. 이 브라우저에만 저장됩니다. ⚡ Cerebras 키(선택)를 넣으면 SOAP 만들기와 외국인 통역이 아주 빨라집니다.'],
  ['h6116Step2','2단계 · 기본 확인','🩺 진료과 · 앱 이름 · 사용 모델','기본값이 맞춰져 있어 그대로 쓰셔도 됩니다. 바꿀 때만 수정하세요.'],
  ['h6116Step3','3단계 · 선택 · 음성','🔊 외국인 환자 읽어주기 · WaveSpeed Qwen3','외국인 환자에게 번역한 말을 소리로 읽어줄 때 쓰는 설정입니다. WaveSpeed 키를 넣으면 더 자연스러운 Qwen3 음성으로 읽고, 문제가 생기면 다른 음성으로 자동 전환됩니다.'],
  ['h6116Step4','4단계 · 관리','🧰 관리 · 고급 (필요할 때만)','다른 AI 키, 키 지우기, 설정 옮기기, 고급 설정은 필요할 때만 보세요.']
@@ -7587,7 +7608,8 @@ function layout(){
     put(ex,b4);
     const ew=$('h6116ExtraWrap');
     if(ew){const w=document.createTreeWalker(ew,NodeFilter.SHOW_TEXT);let n;const ns=[];while((n=w.nextNode()))ns.push(n);ns.forEach(t=>{if(/\b(TTS|STT|ASR)\b/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/Nari TTS · STT/g,'Nari 읽어주기 · 받아쓰기').replace(/\bTTS\b/g,'읽어주기').replace(/\bSTT\b/g,'받아쓰기').replace(/\bASR\b/g,'받아쓰기');});}
-    [...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&id!=='gemini')ew.appendChild(c);});
+    [...wrap.children].forEach(c=>{const inp=c.querySelector('input');const id=(inp&&inp.id||'').replace(/^key_/,'');if(id&&id!=='gemini'&&id!=='cerebras')ew.appendChild(c);});
+    try{const gc=document.getElementById('key_gemini'),cc=document.getElementById('key_cerebras');if(gc&&cc){const g1=gc.closest('.api-card'),c1=cc.closest('.api-card');if(g1&&c1&&g1.parentElement===wrap&&c1.previousElementSibling!==g1)g1.insertAdjacentElement('afterend',c1);}}catch(_){}
     if(!ew.dataset.h6116){ew.dataset.h6116='1';ew.addEventListener('change',ev=>{try{wrap.dispatchEvent(new Event('change',{bubbles:false}));}catch(_){}});}
     // 선택 키 입력 후 모델 목록 자동 갱신이 끊기지 않게: 원래 apiWrap 의 change 처리와 같게 전달
     let mg=$('h6116Manage');
@@ -7604,7 +7626,7 @@ function wireExtra(){
   ew.addEventListener('change',ev=>{
     const inp=ev.target;if(!inp||inp.tagName!=='INPUT')return;
     const pid=String(inp.id||'').replace(/^key_/,'');
-    try{const f=(window.__h617&&window.__h617.refreshAll);if(typeof f==='function'&&(inp.value||'').trim()&&(['gemini','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)||pid==='nari'))setTimeout(()=>{try{f(true,pid);}catch(_){}},250);}catch(_){}
+    try{const f=(window.__h617&&window.__h617.refreshAll);if(typeof f==='function'&&(inp.value||'').trim()&&(['gemini','cerebras','openai','meta','xai','anthropic','deepseek','openrouter'].includes(pid)||pid==='nari'))setTimeout(()=>{try{f(true,pid);}catch(_){}},250);}catch(_){}
   });
 }
 function run(){try{layout();}catch(e){console.warn('h6116 layout',e);}try{wireExtra();}catch(_){}}
