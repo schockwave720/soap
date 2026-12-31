@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>비누제조기 v61.17 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
+<title>비누제조기 v61.18 · 구리센트럴병원 내부용 · 환자와 대화(통역) → SOAP 변환 | SOAP Maker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BC%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -648,7 +648,7 @@ details.more-opts .cv-histbtn{width:100%;margin:6px 0}
 <body>
 <div class="wrap">
 <div class="topbar" id="topBar">
-  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.17</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
+  <h1 class="tb-title">🧼 <span>비누제조기</span> <small>v61.18</small> <span class="h619-badge" id="h619Badge">구리센트럴병원 내부용</span></h1>
   <span class="tb-rec" id="tbRec" style="display:none" role="status">● 녹음 중</span>
   <button type="button" class="tb-chip" id="langChip" onclick="langSheet()" title="환자 언어 (탭해서 고르기)">🇰🇷 한국어 ▾</button>
   <button type="button" class="tb-btn" id="gearBtn" onclick="gearOpen()" title="세팅 (API 키 · 모델 · 음성)">⚙️</button>
@@ -1340,7 +1340,7 @@ async function importSettings(e){
 
 // ===== 구버전 잔재 청소 (v42 이하: Cerebras·Groq·NovelAI 키, 삭제된 회사의 커스텀 모델) =====
 function purgeLegacy(){
-  ['novelai'].forEach(k=>localStorage.removeItem('soap_key_'+k)); /* v61.17: Cerebras 키 다시 사용 */ /* v61.8: Groq 키 다시 사용 (purgeLegacy 가 지우던 것 중단) */ /* v61.1: OpenAI 키 다시 사용 */
+  ['novelai'].forEach(k=>localStorage.removeItem('soap_key_'+k)); /* v61.18: Cerebras 키 다시 사용 */ /* v61.8: Groq 키 다시 사용 (purgeLegacy 가 지우던 것 중단) */ /* v61.1: OpenAI 키 다시 사용 */
   localStorage.removeItem('soap_models_live'); // v47 이하 모델 캐시
   localStorage.removeItem('soap_models_live_v48'); // v48 캐시(옛 Grok 4.6·GPT 목록 포함) 버림
   if(localStorage.getItem('soap_stt_engine')&&/^(gpt|openai)$/.test(localStorage.getItem('soap_stt_engine'))) /* v61.8: openai-stt 선택은 유지 */localStorage.removeItem('soap_stt_engine');
@@ -1643,7 +1643,7 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
     const body={model:modelInfo.m,messages};
     body.max_tokens=2000;
     // DeepSeek V4/V4.1: 기본이 thinking(high) → 2000토큰을 추론에 다 씀. SOAP은 non-thinking으로 충분·빠름·저렴
-    if(provKey==='cerebras'){body.max_tokens=8000;} // v61.17: 추론 토큰 몫까지 여유
+    if(provKey==='cerebras'){body.max_tokens=8000;} // v61.18: 추론 토큰 몫까지 여유
     if(provKey==='deepseek'){
       if(/reasoner|r1/i.test(modelInfo.m)){
         body.max_tokens=8000; // DeepSeek Reasoner(R1): reasoning_content는 무시하고 content만 파싱, 충분한 출력 한도
@@ -1670,7 +1670,7 @@ async function callAPI(provKey,modelInfo,inputText,detailLevel,langMode,signal,o
       r=await fetchWithTimeout(`${prov.baseUrl}/chat/completions`,{method:'POST',headers:hdrs,body:JSON.stringify(slim)},TIMEOUT.text,signal);
       d=await r.json().catch(()=>({error:{message:'HTTP '+r.status+' (JSON 아님)'}}));
     }
-    if(provKey==='cerebras'&&(!r.ok||d.error)){ // v61.17: Cerebras 오류를 쉬운 한국어로
+    if(provKey==='cerebras'&&(!r.ok||d.error)){ // v61.18: Cerebras 오류를 쉬운 한국어로
       const cm=String((d.error&&(d.error.message||d.error))||d.message||'');
       const ko=r.status===401||r.status===403?'⚡ Cerebras 키가 올바르지 않거나 권한이 없어요 — ⚙️ 세팅 1단계에서 Cerebras 키를 다시 넣어 주세요'
         :r.status===404?'⚡ Cerebras 모델을 찾을 수 없어요 ('+modelInfo.m+') — 🔄 모델 목록 새로고침 후 다른 모델을 골라 주세요'
@@ -2820,9 +2820,9 @@ const I18N={ko:{
 let UI_LANG='ko';
 function t(k,v){let x=(I18N[UI_LANG]&&I18N[UI_LANG][k])||I18N.ko[k]||k;if(v)Object.keys(v).forEach(n=>{x=x.split('{'+n+'}').join(v[n]);});return x;}
 // EMR 출력 언어·양식(설정값). 지금은 ko 만 — 나중에 ja·en 양식을 같은 모양으로 추가
-const CV_EMR_TPL={ko:{lang:'Korean',style:'a Korean outpatient EMR note (spine clinic). S lines: concise Korean with standard abbreviations. O, A and P lines: concise medical terminology — English medical terms and abbreviations are preferred even in this Korean note (e.g. "SLR (+) Lt. 40°", "Lt. L5 radiculopathy sx", "motor Gr. IV Lt. EHL", "LBP", "Rt./Lt.", "NRS", "bid/tid", "Hx", "op", "MRI", "(+)/(-)", "f/u 2wk", "PT")',
+const CV_EMR_TPL={ko:{lang:'Korean',style:'a Korean outpatient EMR note (spine clinic). C/C (cc): accurate, concise standard medical chief complaint, preferably in English. P/I (pi) and all other S fields: clear, easy-to-understand summary, preferably in Korean, with standard abbreviations. O, A and P lines: appropriate, accurate English medical terminology and standard abbreviations (e.g. "SLR (+) Lt. 40°", "Lt. L5 radiculopathy sx", "motor Gr. IV Lt. EHL", "LBP", "Rt./Lt.", "NRS", "bid/tid", "Hx", "op", "MRI", "(+)/(-)", "f/u 2wk", "PT")',
   h:{S:'S)',CC:'C/C',Onset:'Onset',PI:'P/I',PMHx:'P/Hx',Meds:'Med',Allergy:'Allergy',SHx:'S/Hx',FHx:'F/Hx',ROS:'ROS',O:'O)',A:'A)',P:'P)',AI:'[AI 제안 · 확인 필요]'},missing:'(의사 입력)',dlgD:'의사',dlgP:'환자',dlgPlan:'(치료 계획 설명) ',dlgHdr:'대화:'},
-  en:{lang:'English',style:'an English outpatient EMR note (spine clinic) in concise English medical style with standard abbreviations (CC, PI, LBP, Rt./Lt., NRS, bid/tid, Hx, op, MRI, (+)/(-)); the dialogue is in Korean, so translate what was said faithfully into English medical wording',
+  en:{lang:'English',style:'an English outpatient EMR note (spine clinic), as explicitly selected by the clinician. C/C: accurate, concise standard medical chief complaint in English. P/I and other S fields: clear, easy-to-understand English summary of the patient explanation. O, A and P: appropriate, accurate English medical terminology with standard abbreviations (CC, PI, LBP, Rt./Lt., NRS, bid/tid, Hx, op, MRI, (+)/(-))',
   h:{S:'S)',CC:'CC',Onset:'Onset',PI:'PI',PMHx:'PMHx',Meds:'Meds',Allergy:'Allergy',SHx:'SHx',FHx:'FHx',ROS:'ROS',O:'O)',A:'A)',P:'P)',AI:'[AI suggestion · verify]'},missing:'(MD to enter)',dlgD:'의사',dlgP:'환자',dlgPlan:'(치료 계획 설명) ',dlgHdr:'대화:',hedge:"suspected or probable (e.g. 'suspected ...', 'probable ...')",keepMri:"'MRI confirmation needed'"}};
 function cvTpl(){return CV_EMR_TPL[CV.cfg.emrLang]||CV_EMR_TPL.ko;}
 function cvLangCode(){return CV.auto?CV.auto.code:CV.cfg.lang;} // v57: 자동 감지된 언어가 있으면 그것
@@ -3986,13 +3986,13 @@ let EMR_RUN=0;
 function cvProcBusy(){return (CV.procN||0)>0||(CV.resp||0)>0||(typeof cvQHas==='function'&&cvQHas())||CV.log.some(x=>x.pend&&x.km);}
 function cvProcWait(ms){const t0=Date.now();return new Promise(res=>{const f=()=>{if(!cvProcBusy())res(true);else if(Date.now()-t0>(ms||15000))res(false);else setTimeout(f,150);};f();});}
 function cvEmrAbort(){try{if(CV.emrAbort)CV.emrAbort.abort(new DOMException('abort','AbortError'));}catch(_){}CV.emrAbort=null;EMR_RUN++;}
-function cvEmrSys(T){return 'You write '+T.style+' from a doctor-patient dialogue. Write every line in '+T.lang+' (medical terms/abbreviations may be English). Plain text only, no markdown, no bullets symbols other than "- ". '+
-    'S fields come ONLY from what was said in the dialogue (mainly the patient): cc = chief complaint (short, with side and duration if said); onset = when/how it started (date, duration, trigger, trauma); pi = present illness details (location, radiation, character, NRS, aggravating/relieving factors, course, prior treatment for this problem); pmh = past medical/surgical history (diseases, op Hx, trauma Hx); meds = current medications exactly as said; allergy; shx = social history from everyday talk — occupation/work posture, residence at area level only (city or district, never a street address), living situation (alone, with family), smoking, alcohol, exercise, hobbies, driving; fhx = family history; ros = other symptoms asked about. Never include names, ID numbers, phone numbers or exact addresses. Write a negative (-) only if it was explicitly stated. Keep drug names, doses, numbers, sides and durations exactly. '+
-    'o and p come ONLY from the DOCTOR\'s own lines (including lines marked (치료 계획 설명)): o = examination/imaging findings the doctor stated, p = tests, drugs, procedures, instructions and follow-up the doctor said. a = diagnosis or impression the doctor explicitly said. For every o/a/p item give quote = the exact words copied from one doctor line that support it. Rewrite o/a/p in concise medical terminology but never add a level, side, grade, number, test, drug or diagnosis that is not in the quote. '+
-    'For a, keep the doctor\'s level of certainty: if the doctor hedged (것 같다, 의심, 가능성, 확인 필요), write it as '+(T.hedge||'r/o or 의심')+', never as a definite diagnosis. Keep any '+(T.keepMri||'\'MRI 확인 필요\'')+' the doctor said. '+
-    'a_ai = your SUGGESTION for the doctor to review (personal clinical tool): 1-3 lines with the most fitting working diagnosis and rule-out diagnoses, in medical terminology, format like "# Lt. L5 radiculopathy d/t HNP L4-5, r/o foraminal stenosis". Base it ONLY on symptoms, history and findings that actually appear in the dialogue — never invent a finding, test result or history; do not repeat a diagnosis already in a; no codes. If the dialogue has too little clinical information, return an empty list. '+
+function cvEmrSys(T){return 'You write '+T.style+' from a doctor-patient dialogue. Follow the language rules for each field. Plain text only, no markdown, no bullets symbols other than "- ". '+
+    'S fields come ONLY from what was said in the dialogue (mainly the patient): cc = chief complaint (accurate, concise, standard medical chief complaint, preferably in English, with side and duration if said); onset = when/how it started (date, duration, trigger, trauma); pi = present illness: a clear summary of the patient explanation (onset, location, radiation, character, NRS, aggravating/relieving factors, course, red-flag symptoms, prior treatment for this problem); pmh = past medical/surgical history (diseases, op Hx, trauma Hx); meds = current medications exactly as said; allergy; shx = social history from everyday talk — occupation/work posture, residence at area level only (city or district, never a street address), living situation (alone, with family), smoking, alcohol, exercise, hobbies, driving; fhx = family history; ros = other symptoms asked about. Never include names, ID numbers, phone numbers or exact addresses. Write a negative (-) only if it was explicitly stated. Keep drug names, doses, numbers, sides and durations exactly. '+
+    'o and p come ONLY from the DOCTOR\'s own lines (including lines marked (치료 계획 설명)): o = examination/imaging findings the doctor stated, p = tests, drugs, procedures, instructions and follow-up the doctor said. a = diagnosis or impression the doctor explicitly said. For every o/a/p item give quote = the exact words copied from one doctor line that support it. Rewrite o/a/p in appropriate, accurate, concise English medical terminology but never add a level, side, grade, number, test, drug or diagnosis that is not in the quote. '+
+    'For a, keep the doctor\'s level of certainty: if the doctor hedged (것 같다, 의심, 가능성, 확인 필요), write it as '+(T.hedge||'r/o')+', never as a definite diagnosis. Keep any '+(T.keepMri||'\'MRI confirmation needed\'')+' the doctor said. '+
+    'a_ai = your SUGGESTION for the doctor to review (personal clinical tool): 1-3 lines with the most fitting working diagnosis and rule-out diagnoses, in appropriate English medical terminology, format like "# Lt. L5 radiculopathy d/t HNP L4-5, r/o foraminal stenosis". Base it ONLY on symptoms, history and findings that actually appear in the dialogue — never invent a finding, test result or history; do not repeat a diagnosis already in a; no codes. If the dialogue has too little clinical information, return an empty list. '+
     'The dialogue comes from automatic speech recognition and may contain obvious mishearings of spine terms (e.g. 엽착→협착, 신경금→신경근, 추관판→추간판, 요주→요추, 엠알아이→MRI). Write the intended medical term only when the mishearing is obvious from the sound and context; never add, change or guess any other content, number, side or drug. '+
-    'In o, a and p: NEVER create a diagnosis, impression, finding, plan, test or drug that the doctor did not say (AI suggestions go only in a_ai). NEVER output ICD or any codes. If nothing was said for a field, return an empty list.';}
+    'In o, a and p: NEVER create a diagnosis, impression, finding, plan, test or drug that the doctor did not say (AI suggestions go only in a_ai). Do not put diagnosis codes directly in o, a, a_ai or p; candidate KCD-9 codes belong only in the separate dx array for app verification. If nothing was said for a field, return an empty list.';}
 const CV_EMR_JSON='\nReturn ONLY one JSON object (no markdown fence, no commentary) with keys: cc, onset, pi, pmh, meds, allergy, shx, fhx, ros, a_ai = arrays of strings; o, a, p = arrays of {"line": string, "quote": string}.';
 const CV_EMR_SCHEMA=(()=>{const A={type:'ARRAY',items:{type:'STRING'}},Q={type:'ARRAY',items:{type:'OBJECT',properties:{line:{type:'STRING'},quote:{type:'STRING'}},required:['line','quote']}};
   return {type:'OBJECT',properties:{cc:A,onset:A,pi:A,pmh:A,meds:A,allergy:A,shx:A,fhx:A,ros:A,o:Q,a:Q,a_ai:A,p:Q},required:['cc','pi','pmh','meds','allergy','ros','o','a','p'],propertyOrdering:['cc','onset','pi','pmh','meds','allergy','shx','fhx','ros','o','a','a_ai','p']};})();
@@ -4537,7 +4537,7 @@ try{VAULT.tok='';VAULT.ids=[];VAULT.keys=null;}catch(_){}
 function h61HasGem(){try{return !!manualKey('gemini');}catch(_){return false;}}
 // ---- 화면: 제목 · 키 입력 화면 · 키 지우기 · 진료과 · 안내 ----
 function h61Title(){let t='';try{t=localStorage.getItem('soap_h61_title')||'';}catch(_){}t=(t||'').trim()||H61_TITLE_DEF;
-  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.17 · 구리센트럴병원 내부용 · SOAP';}
+  const sp=document.querySelector('.tb-title span');if(sp)sp.textContent=t;document.title=t+' v61.18 · 구리센트럴병원 내부용 · SOAP';}
 function h61ClearKeys(){if(!confirm('이 브라우저에 저장된 API 키를 모두 지울까요?'))return;
   ['gemini','cerebras','anthropic','xai','openrouter','gtrans','deepseek','meta','wavespeed'].forEach(k=>{try{localStorage.removeItem('soap_key_'+k);delete apiKeys[k];}catch(_){}});
   document.querySelectorAll('#apiWrap input').forEach(i=>{i.value='';});location.reload();}
@@ -4949,7 +4949,7 @@ window.addEventListener('load',()=>{setTimeout(()=>{try{h611SetupUi();}catch(e){
 try{H61_DEPT_HINT['신경외과']='Department: Neurosurgery (spine and brain). S: radiating pain, numbness, weakness, gait, bladder/bowel; headache, dizziness, seizure, head trauma, LOC. O (doctor said only): neuro exam — motor grade 0-5, sensory/dermatome, reflexes, SLR/FNST degrees, red flags. Imaging terms: HNP, stenosis, spondylolisthesis, compression fx, ICH, SDH, EDH, SAH; MRI/CT level.';}catch(_){}
 
 // ---- O · A 는 짧은 영어 약식 ----
-const H612_OA=' O) and A) (including a_ai) must be written in concise English medical shorthand only (e.g. "BP 130/80, HR 72", "SLR (+) Rt 40°", "Lt L5 dermatome hypesthesia", "Motor Gr 4/5"); abbreviations are fine; no Korean sentences in O and A. S) stays as before.'+
+const H612_OA=' O) and A) (including a_ai) must be written in concise English medical shorthand only (e.g. "BP 130/80, HR 72", "SLR (+) Rt 40°", "Lt L5 dermatome hypesthesia", "Motor Gr 4/5"); abbreviations are fine; no Korean sentences in O and A.'+
  ' Codes: add dx = diagnoses for A, each {"dx": English diagnosis name, "kcd": candidate KCD code, "ro": true if rule-out, "src": "doc" if the doctor said it, else "ai"}; one best-fit main diagnosis first, then rule-outs; use accurate official diagnosis names. Codes are checked by the app against the official KCD table, so give your best candidate or "" if unsure.';
 const _cvEmrSys612=cvEmrSys;
 cvEmrSys=function(T){return _cvEmrSys612(T)+H612_OA;};
@@ -6434,8 +6434,8 @@ function h619Title(){
   try{const t=(localStorage.getItem('soap_h61_title')||'').trim();if(/원내용/.test(t))localStorage.removeItem('soap_h61_title');}catch(_){}
   try{if(typeof h61Title==='function')h61Title();}catch(_){}
   const sp=document.querySelector('.tb-title span');if(sp&&/원내용/.test(sp.textContent))sp.textContent='비누제조기';
-  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.17';
-  if(!document.title.includes('v61.17'))document.title='비누제조기 v61.17 · 구리센트럴병원 내부용 · SOAP';
+  const sm=document.querySelector('.tb-title small');if(sm)sm.textContent='v61.18';
+  if(!document.title.includes('v61.18'))document.title='비누제조기 v61.18 · 구리센트럴병원 내부용 · SOAP';
 }
 
 // ---------------- 설정 2칸 ----------------
@@ -6773,6 +6773,21 @@ function h619Mark(line,marks){
       if(h6110Neg(s,idx,end)){idx=end;continue;} // v61.10: 통증 없음·호전 같은 부정/호전은 증상으로 칠하지 않음
       const rep=tok(spans.length);spans.push('<span class="s619-'+k+'">'+s.slice(idx,end)+'</span>');s=s.slice(0,idx)+rep+s.slice(end);idx+=rep.length;}
   }
+  if(/^\s*(?:C\/C|CC)\s*[:：]/i.test(paired)){
+    const enTerms=[['urinary retention','red'],['bowel dysfunction','red'],['bladder dysfunction','red'],['weakness','red'],['paralysis','red'],['fever','red'],['vomiting','red'],['chest pain','red'],['dyspnea','red'],['syncope','red'],
+      ['low back pain','sym'],['neck pain','sym'],['radiating pain','sym'],['radicular pain','sym'],['back pain','sym'],['headache','sym'],['numbness','sym'],['paresthesia','sym'],['dizziness','sym'],['nausea','sym'],['swelling','sym'],['stiffness','sym'],['pain','sym']];
+    enTerms.sort((a,b)=>b[0].length-a[0].length);
+    for(const [term,k] of enTerms){
+      const re=new RegExp('\\b'+term+'\\b','ig');let m;
+      while((m=re.exec(s))){
+        const idx=m.index,end=idx+m[0].length;
+        if(inside(s.slice(0,idx)))continue;
+        if(/\b(?:no|denies|denied|without)\s+$/i.test(s.slice(0,idx)))continue;
+        const n=spans.length;spans.push('<span class="s619-'+k+'">'+m[0]+'</span>');
+        s=s.slice(0,idx)+tok(n)+s.slice(end);re.lastIndex=0;
+      }
+    }
+  }
   return s.replace(/\u0001(\d+)\u0002/g,(mm,n)=>spans[+n]);
 }
 function h619RenderS(text,marks){
@@ -6799,7 +6814,7 @@ cvEmrCardDone=function(card,text,map,drop){
 };
 const _plain=cvEmrPlain;
 cvEmrPlain=function(x){const y=_plain(x);try{return /\n\s*O\)/.test(y)||/^S\)/.test(y.trim())?h619PairS(y):h619Strip(y);}catch(_){return h619Strip(y);}};
-const H619_PROMPT=' S section rules (v61.9): record EVERYTHING the patient said faithfully (do not drop minor remarks). Doctor questions stay plain. For clinically meaningful patient-reported symptoms, pain qualities, body sites and red-flag symptoms, add the concise English medical term in parentheses right after the Korean, e.g. 구토(vomiting), 쑤시는 통증(throbbing pain), 다리 방사통(radiating pain), 저림(paresthesia). NEVER write the same meaning twice in Korean and English and NEVER append English translations of Korean phrases in parentheses (no \"(pain free while on medication)\", \"(improved vs. prior visit)\", \"(visit for medication refill)\", \"(rest 2 wk)\"); attach at most ONE short 1-2 word English medical term, only for a genuinely important symptom/sign, once per concept; do not add (pain) to 통증 없음 / 통증 호전. NEVER mix Chinese characters (e.g. 疼痛). If a section (O, A, P) or field has nothing to write, leave it completely blank — NEVER write (의사 입력), (직접 입력) or any placeholder. Wrap red-flag/urgent symptoms in [[red:...]] (vomiting, fever, weakness, dyspnea, chest pain, syncope, bowel/bladder dysfunction) and other key symptoms/pain qualities/sites in [[sym:...]]. Mark only words the patient actually said; never mark doctor questions; never invent symptoms.';
+const H619_PROMPT=' S section rules: summarize the patient information faithfully and clearly, omitting filler and repetition but keeping every clinically relevant detail. Record doctor questions only as the patient answer, and only when the patient answered. Do NOT append English translations of Korean phrases in parentheses. NEVER mix Chinese characters (e.g. 疼痛). If a section (O, A, P) or field has nothing to write, leave it completely blank — NEVER write (의사 입력), (직접 입력) or any placeholder. Wrap red-flag/urgent symptoms in [[red:...]] (vomiting, fever, weakness, dyspnea, chest pain, syncope, bowel/bladder dysfunction) and other key symptoms/pain qualities/sites in [[sym:...]]. Mark only words the patient actually said; never mark doctor questions; never invent symptoms.';
 try{const _sys=cvEmrSys;cvEmrSys=function(T){return _sys.apply(this,arguments)+H619_PROMPT;};}catch(_){}
 const h619Obs=new MutationObserver(()=>{document.querySelectorAll('#cvEmrCards .emr-card').forEach(c=>{if(c.querySelector('textarea.emr-ta')&&!c.querySelector('.h619-shl'))h619Card(c);});});
 
@@ -6940,6 +6955,8 @@ function h6110DedupEn(t){
     let l=line.replace(/\s*[(（]([^()（）\n]{1,80})[)）]/g,(m,inner,off,all)=>{
       const prev=off>0?all[off-1]:'';
       if(!prev||!/[\uac00-\ud7a3A-Za-z0-9]/.test(prev))return m; // 앞에 붙은 말이 있을 때만
+      // v61.18: 영어 문장 뒤의 영어 괄호(기간 등)는 번역이 아니므로 남김
+      if(/[A-Za-z0-9]/.test(prev))return m;
       return isPhraseParen(inner)?'':m;
     });
     // 같은 영어 병기가 한 줄에 두 번 이상이면 첫 번째만
@@ -6963,7 +6980,7 @@ try{const _b=cvEmrBuild;cvEmrBuild=function(j,L,T){const r=_b.apply(this,argumen
 try{const _m=emrMerge;emrMerge=function(){const r=_m.apply(this,arguments);try{if(r&&typeof r.text==='string')r.text=h6110CleanSoap(r.text);}catch(_){}return r;};}catch(_){}
 
 // 프롬프트
-const H6110_SOAP_RULES=' Output rules (v61.10): (1) NEVER write the same meaning twice in Korean and English, and NEVER append an English translation of a Korean phrase in parentheses (for example do NOT write "통증(pain) 없음(pain free while on medication)", "호전(improved vs. prior visit)", "(visit for medication refill)", "(rest 2 wk)"). At most, attach ONE short 1-2 word English medical term in parentheses, only for a genuinely important clinical symptom or sign (e.g. 구토(vomiting), 방사통(radiating pain), 저림(paresthesia)), and at most once per concept. Do not add (pain) to negated or improving statements such as 통증 없음 or 통증 호전. NEVER mix Chinese characters (e.g. 疼痛). (2) If there is nothing to write under O), A), P), C/C or any other section or field, leave it completely blank: write only the heading (e.g. "O)") followed by a blank line. NEVER write placeholder text such as (의사 입력), (의사입력), (직접 입력), (내용 없음), (MD to enter).';
+const H6110_SOAP_RULES=' Output rules (v61.10): (1) NEVER write the same meaning twice in Korean and English, and NEVER append an English translation of a Korean phrase in parentheses (for example do NOT write "통증(pain) 없음(pain free while on medication)", "호전(improved vs. prior visit)", "(visit for medication refill)", "(rest 2 wk)"). Do not add any English translation in parentheses after Korean words. Parentheses may still hold useful non-duplicate details such as the duration in an English C/C (e.g. Low back pain (3 weeks)). NEVER mix Chinese characters (e.g. 疼痛). (2) If there is nothing to write under O), A), P), C/C or any other section or field, leave it completely blank: write only the heading (e.g. "O)") followed by a blank line. NEVER write placeholder text such as (의사 입력), (의사입력), (직접 입력), (내용 없음), (MD to enter).';
 try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments).replace(/\(의사 입력\)|\(MD to enter\)/g,'')+H6110_SOAP_RULES;};}catch(_){}
 })();
 
@@ -7069,7 +7086,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',()=>{setTimeout(init,600);setTimeout(init,1800);});
 
 // 프롬프트
-const H6111_SOAP_RULES=' Section language rules (v61.11) — these OVERRIDE any earlier instruction that told you to add English terms in S: (S) Write S) in natural KOREAN when the conversation is in Korean. Do NOT append English translations or English medical terms in parentheses after Korean symptom words: never write 통증(pain), 구토(vomiting), 저림(paresthesia), 쑤시는 통증(throbbing pain), (pain free while on medication), (improved vs. prior visit) or similar. Keep only abbreviations, codes, drug names or English words that are normally used as-is or were actually spoken (e.g. MRI, NRS 7, HTN, L4-5, drug names). (O/A/P) Write O), A) and P) primarily in concise ENGLISH / standard medical terminology, in clinical EMR style. O): only physical-exam or objective findings the doctor actually stated or examined (e.g. BP 130/80, HR 72; SLR (+) Lt 40°; Lt L5 dermatome hypesthesia). A): official English diagnosis names with # or r/o and the official KCD-9 code when available (e.g. # Lumbar and other intervertebral disc disorders with radiculopathy (M51.1)). P): concise English plans, imaging, medications and follow-up the doctor actually planned (e.g. L-spine MRI; Pregabalin 75mg bid; Refill current meds x 2 mo; RTC 2 wk). Never invent findings, diagnoses or plans. If O), A) or P) has nothing to write, leave it completely blank (heading only). NEVER write placeholder text such as (의사 입력), (직접 입력) or (MD to enter). NEVER mix Chinese characters (e.g. 疼痛) and never write the same content twice. Plain text only — never wrap S), O), A), P) headings in markdown (** or ###). For every o, a and p item, copy quote verbatim from the doctor\'s spoken line (without adding a speaker prefix such as "의사:") so nothing is dropped; put candidate KCD-9 codes in the dx array so the app verifies and attaches them cleanly.';
+const H6111_SOAP_RULES=' Section language rules: (S) In P/I (pi) and the other S fields, except the English C/C, do NOT append English translations or English medical terms in parentheses after Korean words: never write 통증(pain), 구토(vomiting), 저림(paresthesia), or similar. In these fields keep naturally used abbreviations, codes, drug names and English words (e.g. MRI, NRS 7, HTN, L4-5, drug names). ' + '(O/A/P) Write O), A) and P) using appropriate, accurate ENGLISH medical terminology, in concise clinical EMR style. O): only physical-exam or objective findings the doctor actually stated or examined (e.g. BP 130/80, HR 72; SLR (+) Lt 40°; Lt L5 dermatome hypesthesia). A): official English diagnosis names with # or r/o and the official KCD-9 code when available (e.g. # Lumbar and other intervertebral disc disorders with radiculopathy (M51.1)). P): concise English plans, imaging, medications and follow-up the doctor actually planned (e.g. L-spine MRI; Pregabalin 75mg bid; Refill current meds x 2 mo; RTC 2 wk). Never invent findings, diagnoses or plans. If O), A) or P) has nothing to write, leave it completely blank (heading only). NEVER write placeholder text such as (의사 입력), (직접 입력) or (MD to enter). NEVER mix Chinese characters (e.g. 疼痛) and never write the same content twice. Plain text only — never wrap S), O), A), P) headings in markdown (** or ###). For every o, a and p item, copy quote verbatim from the doctor\'s spoken line (without adding a speaker prefix such as "의사:") so nothing is dropped; put candidate KCD-9 codes in the dx array so the app verifies and attaches them cleanly.';
 try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments)+H6111_SOAP_RULES;};}catch(_){}
 window.__h6111={parts,join,ceText,layout,rules:H6111_SOAP_RULES};
 })();
@@ -7330,14 +7347,14 @@ function koReason(e){
   if(k==='nokey')return 'WaveSpeed 키가 없어요';
   if(s===401||s===403)return 'WaveSpeed 키가 올바르지 않아요';
   const msg=String((e&&e.message)||'');
-  if(s===402||/balance|credit|insufficient|quota|fund/i.test(msg))return 'WaveSpeed 잔액(크레딧)이 부족해요 (충전 후 다시 시도)'; // v61.17: 잔액 부족이 400 으로 오기도 함
+  if(s===402||/balance|credit|insufficient|quota|fund/i.test(msg))return 'WaveSpeed 잔액(크레딧)이 부족해요 (충전 후 다시 시도)'; // v61.18: 잔액 부족이 400 으로 오기도 함
   if(s===429)return 'WaveSpeed 사용 한도를 넘었어요';
   if(k==='timeout')return 'WaveSpeed 응답이 너무 늦어요';
   if(k==='net')return 'WaveSpeed에 연결하지 못했어요 (인터넷 또는 접속 차단)';
   if(k==='failed')return 'WaveSpeed 음성 만들기가 실패했어요';
   if(k==='noaudio')return 'WaveSpeed가 소리 파일을 주지 않았어요';
   if(k==='play')return 'WaveSpeed 소리를 재생하지 못했어요';
-  if(s===400){const m=msg.trim();if(m&&!/^HTTP\s*400$/i.test(m))return 'WaveSpeed 요청 오류 (400): '+(m.length>80?m.slice(0,80)+'…':m);} // v61.17
+  if(s===400){const m=msg.trim();if(m&&!/^HTTP\s*400$/i.test(m))return 'WaveSpeed 요청 오류 (400): '+(m.length>80?m.slice(0,80)+'…':m);} // v61.18
   return 'WaveSpeed 오류'+(s?' ('+s+')':'');
 }
 async function jfetch(url,opt,ms,sig){
@@ -7480,7 +7497,7 @@ function mount(){
   const use=()=>{if(CV&&CV.cfg){CV.cfg.ttsEng='wavespeed';try{cvSave();}catch(_){}}syncSel();};
   box.querySelector('#h6113WsUse').onclick=()=>{use();wsStat(wsKey()?'✓ 이제 WaveSpeed Qwen3 음성으로 읽습니다':'WaveSpeed 키를 먼저 넣어 주세요 (키 없으면 다른 음성으로 읽음)',wsKey()?'ok':'err');};
   box.querySelector('#h6113WsTest').onclick=()=>{use();try{ttsUnlock();}catch(_){}ttsSpeak('안녕하세요. 어디가 불편해서 오셨어요?','ko-KR');};
-  // v61.17: 💰 잔액 확인 (읽기 전용 · 무료)
+  // v61.18: 💰 잔액 확인 (읽기 전용 · 무료)
   const balBtn=box.querySelector('#h6113WsBal');
   if(balBtn)balBtn.onclick=async()=>{
     const key=wsKey();
@@ -7514,8 +7531,8 @@ function css(){if($('h6113Css'))return;const st=document.createElement('style');
  '#h6113WsStat{font-size:11px;color:var(--dim)}#h6113WsStat.ok{color:#34d399}#h6113WsStat.err{color:#f87171}'+
  '#h6113Ws .h6113-adv{margin-top:4px;font-size:11px;color:var(--dim)}#h6113Ws .h6113-adv summary{cursor:pointer}';
  document.head.appendChild(st);}
-function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.17')sm.textContent='v61.17';
-  if(!/v61\.16/.test(document.title))document.title='비누제조기 v61.17 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
+function title(){try{const sm=document.querySelector('.tb-title small');if(sm&&sm.textContent!=='v61.18')sm.textContent='v61.18';
+  if(!/v61\.18/.test(document.title))document.title='비누제조기 v61.18 · 구리센트럴병원 내부용 · SOAP';}catch(_){}}
 function init(){try{css();}catch(_){}try{mount();}catch(e){console.warn('h6113 mount',e);}try{title();}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{[300,1200,2500].forEach(t=>setTimeout(init,t));});
@@ -7523,7 +7540,7 @@ window.__h6113={lang:wsLang,synth:h6113WsSynth,key:wsKey,voice:wsVoice,style:wsS
 })();
 
 
-// ===== v61.17: ⚙️ 세팅을 1→2→3→4 단계 순서로 (처음 보는 사람도 순서대로) =====
+// ===== v61.18: ⚙️ 세팅을 1→2→3→4 단계 순서로 (처음 보는 사람도 순서대로) =====
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -7634,6 +7651,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',()=>{[200,800,1600,2800,4200].forEach(t=>setTimeout(run,t));});
 window.__h6116={layout:run};
 })();
+
+// ===== v61.18: C/C 영어 · P/I 쉬운 한글 요약 · O/A/P 영문 의학용어 =====
+const h6118SoapRules=T=>{const en=!!(T&&T.lang==='English');
+ return ' FINAL SOAP writing rules (v61.18):'
+ +' (C/C) Write C/C (cc) as an accurate, concise, standard medical chief complaint, preferably in ENGLISH. Preserve the side, location and duration only if stated. Example: C/C: Low back pain with left leg radiating pain (3 weeks). Another example: C/C: Neck pain and right arm numbness. Write the chief complaint only once; never repeat it in both Korean and English. Separate any parenthetical duration with a space. Do not turn a symptom into an unstated diagnosis.'
+ +' (P/I) Write P/I (pi) as a clear, easy-to-understand summary of the patient explanation, preferably in '+(en?'plain ENGLISH because the clinician explicitly selected English EMR':'KOREAN')+'. Use short chronological sentences. Include only what was mentioned: onset, location, pain quality and severity, aggravating and relieving factors, radiation, red-flag symptoms (including explicitly denied ones), course and prior treatment. Remove filler and repetition without losing clinically relevant information.'
+ +' The rest of S (onset, pmh, meds, allergy, shx, fhx, ros) is also written preferably in '+(en?'plain English':'easy-to-understand Korean')+': keep relevant P/Hx, Med, Allergy, S/Hx and F/Hx. Keep natural terms such as MRI, NRS, L4-5 and drug names; do not add translations in parentheses.'
+ +' Record only symptoms and history reported by the patient or guardian, including confirmed or denied answers. Never record an unanswered doctor question as a patient symptom. Never use Chinese characters. Use [[sym:...]] for key patient-reported symptoms and sites and [[red:...]] for red-flag symptoms only in S.'
+ +' (O/A/P) Write O), A) and P) using appropriate, accurate ENGLISH medical terminology in concise EMR style, not Korean sentences.'
+ +' O): physical examination and imaging findings (e.g. SLR (+) Lt 40°, Lt L5 dermatome hypesthesia).'
+ +' A): # primary diagnosis first, then r/o differential diagnoses, with official KCD-9 codes when grounded; put candidate codes with English diagnosis names in dx for the app to verify. Preserve the doctor level of certainty.'
+ +' P): workup, medications and plan (e.g. L-spine MRI, P.O. Pregabalin 75 mg bid, RTC 2 wk).'
+ +' These examples illustrate format only: never copy their content unless it was actually said. Never fabricate unmentioned findings, diagnoses, codes, tests, drugs or plans. Keep all existing evidence and verbatim quote requirements. If a field or section has no information, return an empty list and leave it blank; never write placeholders such as (의사 입력), (직접 입력) or (MD to enter).';};
+try{const _s=cvEmrSys;cvEmrSys=function(T){return _s.apply(this,arguments)+h6118SoapRules(T);};}catch(_){}
 </script>
 </body>
 </html>
